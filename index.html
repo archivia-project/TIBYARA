@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8f3">
+<meta name="description" content="TIBYARA - A World of Islamic Knowledge.">
+<title>TIBYARA — A World of Islamic Knowledge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f6f8f3;
+  --surface:#fff;
+  --text:#193b30;
+  --muted:#718078;
+  --primary:#205b43;
+  --soft:#e9f0e9;
+  --border:#e5ebe5;
+  --gold:#c4a66b;
+}
+body.dark {
+  --bg:#101a16;
+  --surface:#192720;
+  --text:#edf4ee;
+  --muted:#aab9ae;
+  --primary:#b5d3bc;
+  --soft:#253a2e;
+  --border:#304137;
+  --gold:#d5bc87;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans","Noto Sans Bengali",sans-serif;
+  transition:.25s;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{
+  height:76px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.navbar{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  flex-shrink:0;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  color:var(--primary);
+}
+.logo span{color:var(--gold)}
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:600;
+}
+.navlinks a:hover{color:var(--primary)}
+.actions{display:flex;gap:9px;align-items:center}
+.control{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:10px;
+  padding:9px 12px;
+}
+
+/* HERO */
+.hero{
+  padding:28px 0 55px;
+}
+.hero-wallpaper{
+  min-height:430px;
+  border-radius:24px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    linear-gradient(rgba(7,34,23,.48),rgba(7,34,23,.62)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85");
+  background-position:center;
+  background-size:cover;
+  padding:55px 7%;
+}
+.hero-content{
+  width:100%;
+  max-width:790px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:18px;
+}
+.hero-logo{
+  color:#fff;
+  font-size:clamp(38px,6vw,64px);
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:5px;
+  white-space:nowrap;
+  text-shadow:0 3px 18px rgba(0,0,0,.45);
+}
+.hero-logo span{color:#e6c98c}
+.hero-subtitle{
+  color:#f3f5ed;
+  font-size:16px;
+  line-height:1.7;
+}
+.search-box{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#fff;
+  border-radius:14px;
+  padding:7px 8px 7px 19px;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.5);
+}
+.search-box .search-icon{
+  font-size:21px;
+  color:#527363;
+}
+.search-box input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  font-size:14px;
+  padding:12px 0;
+  background:transparent;
+  color:#193b30;
+  font-family:inherit;
+}
+.search-box button{
+  border:0;
+  background:#205b43;
+  color:white;
+  border-radius:10px;
+  padding:12px 22px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.hero-note{
+  color:#f0e7d1;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+/* SECTIONS */
+.section{padding:24px 0 45px}
+.section-head{margin-bottom:23px}
+.section-head h2{font-size:27px}
+.section-head p{color:var(--muted);font-size:14px;margin-top:5px}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+}
+.category{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px 20px;
+  transition:.2s;
+}
+.category:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+.category-icon{
+  height:48px;width:48px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--soft);
+  color:var(--primary);
+  font-size:23px;
+  margin-bottom:15px;
+}
+.category h3{font-size:16px;margin-bottom:5px}
+.category p{font-size:13px;color:var(--muted)}
+.daily{
+  background:var(--soft);
+  border:1px solid var(--border);
+  padding:35px 25px;
+  border-radius:19px;
+  text-align:center;
+}
+.daily .arabic{
+  font-size:32px;
+  line-height:1.9;
+  margin-bottom:10px;
+  font-family:serif;
+}
+.daily p{color:var(--muted);font-size:14px}
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+footer strong{color:var(--primary);font-size:19px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .navlinks{display:none}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  header{height:68px}
+  .container{width:91%}
+  .logo{font-size:22px;letter-spacing:1px}
+  .control{padding:8px;font-size:12px}
+  .hero{padding-top:16px}
+  .hero-wallpaper{min-height:390px;padding:35px 6%;border-radius:17px}
+  .hero-logo{font-size:clamp(30px,9vw,43px);letter-spacing:3px}
+  .hero-subtitle{font-size:14px}
+  .search-box{gap:8px;padding-left:12px}
+  .search-box input{font-size:12px}
+  .search-box button{padding:11px 12px;font-size:12px}
+  .category-grid{gap:10px}
+  .category{padding:18px 13px}
+  .section-head h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">TIBY<span>ARA</span></a>
+
+    <nav class="navlinks">
+      <a href="#">Home</a>
+      <a href="#explore" data-en="Explore" data-bn="অন্বেষণ">Explore</a>
+      <a href="#daily" data-en="Daily Reminder" data-bn="দৈনিক স্মরণ">Daily Reminder</a>
+      <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
+    </nav>
+
+    <div class="actions">
+      <button class="control" id="languageBtn" onclick="toggleLanguage()">বাংলা</button>
+      <button class="control" id="themeBtn" onclick="toggleTheme()">☾</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-wallpaper">
+      <div class="hero-content">
+
+        <div class="hero-logo">TIBY<span>ARA</span></div>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          A World of Islamic Knowledge
+        </p>
+
+        <form class="search-box" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="globalSearch"
+            placeholder="Search Quran, Nasheed, Books, Dua..."
+            aria-label="Search TIBYARA"
+          >
+          <button type="submit" id="searchButton">Search</button>
+        </form>
+
+        <p class="hero-note" id="heroNote">
+          Explore • Learn • Discover
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="explore">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="exploreTitle">Explore TIBYARA</h2>
+      <p id="exploreText">Everything you need, in one peaceful place.</p>
+    </div>
+
+    <div class="category-grid">
+
+      <a href="#quran" class="category">
+        <div class="category-icon">۞</div>
+        <h3 data-en="Al-Quran" data-bn="আল-কুরআন">Al-Quran</h3>
+        <p data-en="Read, listen and learn." data-bn="পড়ুন, শুনুন ও শিখুন।">Read, listen and learn.</p>
+      </a>
+
+      <a href="#nasheed" class="category">
+        <div class="category-icon">♫</div>
+        <h3 data-en="Nasheed" data-bn="নাশিদ">Nasheed</h3>
+        <p data-en="Discover beautiful Nasheeds." data-bn="বিভিন্ন নাশিদ খুঁজে নিন।">Discover beautiful Nasheeds.</p>
+      </a>
+
+      <a href="#books" class="category">
+        <div class="category-icon">▤</div>
+        <h3 data-en="Islamic Books" data-bn="ইসলামিক বই">Islamic Books</h3>
+        <p data-en="Explore the world of books." data-bn="ইসলামিক বইয়ের সংগ্রহ।">Explore the world of books.</p>
+      </a>
+
+      <a href="#dua" class="category">
+        <div class="category-icon">♡</div>
+        <h3 data-en="Dua & Ayah" data-bn="দোয়া ও আয়াত">Dua & Ayah</h3>
+        <p data-en="Daily duas and Quranic verses." data-bn="দৈনন্দিন দোয়া ও কুরআনের আয়াত।">Daily duas and Quranic verses.</p>
+      </a>
+
+      <a href="#lectures" class="category">
+        <div class="category-icon">◉</div>
+        <h3 data-en="Waz & Lectures" data-bn="ওয়াজ ও লেকচার">Waz & Lectures</h3>
+        <p data-en="Learn from Islamic scholars." data-bn="ইসলামিক স্কলারদের আলোচনা।">Learn from Islamic scholars.</p>
+      </a>
+
+      <a href="#articles" class="category">
+        <div class="category-icon">✎</div>
+        <h3 data-en="Articles" data-bn="ইসলামিক প্রবন্ধ">Articles</h3>
+        <p data-en="Read and gain knowledge." data-bn="পড়ুন ও জ্ঞান অর্জন করুন।">Read and gain knowledge.</p>
+      </a>
+
+      <a href="#tools" class="category">
+        <div class="category-icon">☪</div>
+        <h3 data-en="Islamic Tools" data-bn="ইসলামিক টুলস">Islamic Tools</h3>
+        <p data-en="Useful tools for everyday life." data-bn="দৈনন্দিন জীবনের প্রয়োজনীয় টুলস।">Useful tools for everyday life.</p>
+      </a>
+
+      <a href="#collection" class="category">
+        <div class="category-icon">☆</div>
+        <h3 data-en="My Collection" data-bn="আমার সংগ্রহ">My Collection</h3>
+        <p data-en="Your saved personal library." data-bn="আপনার সংরক্ষিত কনটেন্ট।">Your saved personal library.</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="daily">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="dailyTitle">Daily Reminder</h2>
+      <p id="dailySubtitle">A moment to reflect.</p>
+    </div>
+
+    <div class="daily">
+      <div class="arabic" dir="rtl" lang="ar">
+        فَإِنَّ مَعَ الْعُسْرِ يُسْرًا
+      </div>
+      <p id="verseMeaning">For indeed, with hardship comes ease.</p>
+      <p style="margin-top:10px">Surah Ash-Sharh, 94:5</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="aboutTitle">About TIBYARA</h2>
+      <p id="aboutText">A peaceful digital space for Islamic learning, discovery and inspiration.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>TIBYARA</strong>
+    <p id="footerText">A World of Islamic Knowledge</p>
+    <p style="margin-top:10px">© <span id="year"></span> TIBYARA. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  en:{
+    heroSubtitle:"A World of Islamic Knowledge",
+    searchPlaceholder:"Search Quran, Nasheed, Books, Dua...",
+    searchButton:"Search",
+    heroNote:"Explore • Learn • Discover",
+    exploreTitle:"Explore TIBYARA",
+    exploreText:"Everything you need, in one peaceful place.",
+    dailyTitle:"Daily Reminder",
+    dailySubtitle:"A moment to reflect.",
+    verseMeaning:"For indeed, with hardship comes ease.",
+    aboutTitle:"About TIBYARA",
+    aboutText:"A peaceful digital space for Islamic learning, discovery and inspiration.",
+    footerText:"A World of Islamic Knowledge"
+  },
+  bn:{
+    heroSubtitle:"ইসলামিক জ্ঞানের এক বিশ্ব",
+    searchPlaceholder:"কুরআন, নাশিদ, বই, দোয়া খুঁজুন...",
+    searchButton:"খুঁজুন",
+    heroNote:"অন্বেষণ • শিক্ষা • আবিষ্কার",
+    exploreTitle:"TIBYARA অন্বেষণ করুন",
+    exploreText:"আপনার প্রয়োজনীয় সবকিছু, একটি শান্ত পরিবেশে।",
+    dailyTitle:"দৈনিক স্মরণ",
+    dailySubtitle:"একটু ভাবুন, একটু শিখুন।",
+    verseMeaning:"নিশ্চয়ই কষ্টের সাথে স্বস্তি রয়েছে।",
+    aboutTitle:"TIBYARA সম্পর্কে",
+    aboutText:"ইসলামিক শিক্ষা, জ্ঞান ও অনুপ্রেরণার একটি শান্ত ডিজিটাল ঠিকানা।",
+    footerText:"ইসলামিক জ্ঞানের এক বিশ্ব"
+  }
+};
+
+let currentLanguage="en";
+
+function toggleLanguage(){
+  currentLanguage=currentLanguage==="en"?"bn":"en";
+  const data=translations[currentLanguage];
+
+  Object.keys(data).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent=data[id];
+  });
+
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    el.textContent=el.dataset[currentLanguage];
+  });
+
+  document.getElementById("globalSearch").placeholder=data.searchPlaceholder;
+  document.getElementById("languageBtn").textContent=
+    currentLanguage==="en"?"বাংলা":"English";
+
+  document.documentElement.lang=currentLanguage;
+  localStorage.setItem("tibyara-language",currentLanguage);
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const isDark=document.body.classList.contains("dark");
+
+  document.getElementById("themeBtn").textContent=isDark?"☀":"☾";
+  document.querySelector('meta[name="theme-color"]').content=
+    isDark?"#101a16":"#f6f8f3";
+
+  localStorage.setItem("tibyara-theme",isDark?"dark":"light");
+}
+
+function loadPreferences(){
+  if(localStorage.getItem("tibyara-theme")==="dark"){
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent="☀";
+    document.querySelector('meta[name="theme-color"]').content="#101a16";
+  }
+
+  if(localStorage.getItem("tibyara-language")==="bn"){
+    toggleLanguage();
+  }
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("searchForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const query=document.getElementById("globalSearch").value.trim();
+  if(query){
+    alert(currentLanguage==="bn"
+      ?"সার্চ সিস্টেম পরবর্তী ধাপে চালু করা হবে।"
+      :"Search functionality will be activated in the next phase.");
+  }
+});
+
+loadPreferences();
+</script>
+
+</body>
+</html>
