@@ -225,9 +225,9 @@ if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSura
 // For every surah except Al-Fatiha and At-Tawbah, keep it only in the separate heading.
 let arabicAyahText=ayah.text;
 if(index===0&&surah.number!==1&&surah.number!==9){
- const normalizedStart=arabicAyahText.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\\s+/g,"");
+ const normalizedStart=arabicAyahText.normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\s+/g,"");
  if(normalizedStart.startsWith("بسماللهالرحمنالرحيم")){
-  arabicAyahText=arabicAyahText.trim().split(/\\s+/).slice(4).join(" ");
+  arabicAyahText=arabicAyahText.trim().split(/\s+/).slice(4).join(" ");
   if(!arabicAyahText)throw new Error("Opening Bismillah was present but the first ayah text was empty after separation");
  }
 }
