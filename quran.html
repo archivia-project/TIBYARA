@@ -106,7 +106,7 @@ $("accuracyNote").textContent=t.note;$("footerLine").textContent=t.footer;$("sur
 }
 function renderSurahs(query=""){
 const t=copy[lang],list=$("surahList");list.innerHTML="";
-const normalize=value=>value.toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[\\u064B-\\u065F\\u0670]/g,"").replace(/[\\s\\-’'\x60_.]/g,"").replace(/[^\\p{L}\\p{N}]/gu,"");
+const normalize=value=>value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\s\-’'_.]/g,"").replace(/[^\p{L}\p{N}]/gu,"");
 const q=normalize(query.trim());
 const filtered=surahs.filter(s=>{
 const local=lang==="bn"?bnNames[s.number-1]:s.englishName;
