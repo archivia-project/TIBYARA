@@ -11,16 +11,26 @@
 .section-nav .nav-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--soft);color:var(--gold);font-size:15px;line-height:1}
 .section-nav a.active .nav-icon{background:var(--primary);color:#fff}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-nav .nav-icon{width:23px;height:23px}}
+
+/* CUSTOM TIBYARA SECTION LOGOS */
+.section-nav{background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:4}
+.section-nav-inner{width:min(1120px,91%);margin:auto;display:flex;align-items:center;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.section-nav a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px;border:1px solid transparent;border-radius:11px;color:var(--muted);font-size:12px;font-weight:700;transition:.2s}
+.section-nav a:hover,.section-nav a.active{background:var(--soft);border-color:var(--border);color:var(--primary)}
+.section-logo{width:25px;height:25px;object-fit:contain;flex-shrink:0}
+.category-icon img{width:34px;height:34px;object-fit:contain;display:block}
+.category-icon{display:grid;place-items:center}
+@media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
 </style></head><body><header><div class="container nav"><a href="./index.html" class="logo">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" id="homeBtn">← হোম</a><button class="control" id="langBtn">English</button><button class="control" id="themeBtn" aria-label="Toggle theme">☾</button></div></div></header>
 <nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
-<a href="./quran.html" class="" ><span class="nav-icon" aria-hidden="true">۞</span><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
-<a href="./nasheed.html" class="" ><span class="nav-icon" aria-hidden="true">♫</span><span data-en="Nasheed" data-bn="নাশিদ">নাশিদ</span></a>
-<a href="./books.html" class="" ><span class="nav-icon" aria-hidden="true">▤</span><span data-en="Books" data-bn="বই">বই</span></a>
-<a href="./dua.html" class="" ><span class="nav-icon" aria-hidden="true">♡</span><span data-en="Dua & Ayah" data-bn="দোয়া ও আয়াত">দোয়া ও আয়াত</span></a>
-<a href="./lectures.html" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">◉</span><span data-en="Lectures" data-bn="ওয়াজ ও লেকচার">ওয়াজ ও লেকচার</span></a>
-<a href="./articles.html" class="" ><span class="nav-icon" aria-hidden="true">✎</span><span data-en="Articles" data-bn="প্রবন্ধ">প্রবন্ধ</span></a>
-<a href="./tools.html" class="" ><span class="nav-icon" aria-hidden="true">☪</span><span data-en="Tools" data-bn="ইসলামিক টুলস">ইসলামিক টুলস</span></a>
-<a href="./collection.html" class="" ><span class="nav-icon" aria-hidden="true">☆</span><span data-en="My Collection" data-bn="আমার সংগ্রহ">আমার সংগ্রহ</span></a>
+<a href="./quran.html" class="" ><img class="section-logo" src="./assets/icons/quran.svg" alt=""><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
+<a href="./nasheed.html" class="" ><img class="section-logo" src="./assets/icons/nasheed.svg" alt=""><span data-en="Nasheed" data-bn="নাশিদ">নাশিদ</span></a>
+<a href="./books.html" class="" ><img class="section-logo" src="./assets/icons/books.svg" alt=""><span data-en="Books" data-bn="বই">বই</span></a>
+<a href="./dua.html" class="" ><img class="section-logo" src="./assets/icons/dua.svg" alt=""><span data-en="Dua & Ayah" data-bn="দোয়া ও আয়াত">দোয়া ও আয়াত</span></a>
+<a href="./lectures.html" class="active" aria-current="page"><img class="section-logo" src="./assets/icons/lectures.svg" alt=""><span data-en="Lectures" data-bn="ওয়াজ ও লেকচার">ওয়াজ ও লেকচার</span></a>
+<a href="./articles.html" class="" ><img class="section-logo" src="./assets/icons/articles.svg" alt=""><span data-en="Articles" data-bn="প্রবন্ধ">প্রবন্ধ</span></a>
+<a href="./tools.html" class="" ><img class="section-logo" src="./assets/icons/tools.svg" alt=""><span data-en="Tools" data-bn="ইসলামিক টুলস">ইসলামিক টুলস</span></a>
+<a href="./collection.html" class="" ><img class="section-logo" src="./assets/icons/collection.svg" alt=""><span data-en="My Collection" data-bn="আমার সংগ্রহ">আমার সংগ্রহ</span></a>
 </div></nav>
 
 <main class="container"><section class="hero"><div class="eyebrow">TIBYARA • LECTURES</div><h1 id="pageTitle">ওয়াজ ও লেকচার</h1><p id="pageSub">পরিচিত বক্তাদের ইসলামিক আলোচনা ও শিক্ষামূলক কনটেন্ট।</p><div class="ornament"></div></section><section class="feature"><h2 id="featureTitle">বিশ্বস্ত সূত্র থেকে শিখুন</h2><p id="featureBody">বক্তা ও বিষয় অনুযায়ী আলোচনা সাজানো হবে এবং সূত্র উল্লেখ থাকবে। অনুমতি থাকলে অডিও ও ভিডিও চালানোর ব্যবস্থা থাকবে।</p></section><section class="grid"><article class="mini"><div class="mini-no">01</div><h3 data-en="Scholars" data-bn="আলেম ও বক্তা">আলেম ও বক্তা</h3><p data-en="Browse talks by identified speakers." data-bn="বক্তার নাম অনুযায়ী আলোচনা দেখুন।">বক্তার নাম অনুযায়ী আলোচনা দেখুন।</p></article><article class="mini"><div class="mini-no">02</div><h3 data-en="Topics" data-bn="বিষয়সমূহ">বিষয়সমূহ</h3><p data-en="Find lectures by subject." data-bn="বিষয় অনুযায়ী লেকচার খুঁজুন।">বিষয় অনুযায়ী লেকচার খুঁজুন।</p></article><article class="mini"><div class="mini-no">03</div><h3 data-en="Audio &amp; Video" data-bn="অডিও ও ভিডিও">অডিও ও ভিডিও</h3><p data-en="Play media on the website when permitted." data-bn="অনুমতি থাকলে ওয়েবসাইটেই শুনুন ও দেখুন।">অনুমতি থাকলে ওয়েবসাইটেই শুনুন ও দেখুন।</p></article></section></main><footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
