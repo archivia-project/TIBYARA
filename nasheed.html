@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8f3">
+<meta name="description" content="Explore the TIBYARA Nasheed Library.">
+<title>Nasheed Library | TIBYARA</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f3;--surface:#fff;--text:#193b30;--muted:#718078;--primary:#205b43;--soft:#e9f0e9;--border:#e5ebe5;--gold:#c4a66b;--shadow:0 12px 35px rgba(25,59,48,.06)}
+body.dark{--bg:#101a16;--surface:#192720;--text:#edf4ee;--muted:#aab9ae;--primary:#b5d3bc;--soft:#253a2e;--border:#304137;--gold:#d5bc87;--shadow:0 12px 35px rgba(0,0,0,.14)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:"DM Sans","Noto Sans Bengali",sans-serif;transition:.25s}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1120px,91%);margin:auto}
+header{height:74px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:25px;font-weight:800;letter-spacing:1.2px;color:var(--primary)}.logo span{color:var(--gold)}.nav-right{display:flex;gap:9px;align-items:center}.control{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:600;font-size:13px}
+main{padding:34px 0 65px}.intro{text-align:center;padding:30px 15px 34px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}h1{font-size:clamp(27px,5vw,40px);margin:10px 0 8px}.intro p{color:var(--muted);font-size:14px;line-height:1.8}
+.library{background:var(--surface);border:1px solid var(--border);border-radius:19px;box-shadow:var(--shadow);padding:clamp(22px,5vw,42px);min-height:340px}.library-top{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}.seal{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:16px;color:var(--gold);font-size:27px}.library-top h2{font-size:19px;margin-bottom:5px}.library-top p{font-size:13px;color:var(--muted);line-height:1.7}
+.empty{text-align:center;padding:62px 12px 45px}.music{font-size:46px;color:var(--gold);margin-bottom:13px}.empty h3{font-size:19px;margin-bottom:9px}.empty p{max-width:500px;margin:auto;color:var(--muted);font-size:13px;line-height:1.9}
+.note{margin-top:18px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--soft);font-size:12px;color:var(--muted);line-height:1.8}
+footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:var(--muted);font-size:12px}footer strong{color:var(--primary);font-size:17px}
+@media(max-width:520px){header{height:66px}.logo{font-size:21px}.control{padding:8px 9px;font-size:11px}.intro{padding-top:22px}.library{padding:20px}.library-top{align-items:flex-start}.empty{padding:48px 5px 35px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a href="./index.html" class="logo">TIBY<span>ARA</span></a>
+<div class="nav-right"><a class="control" href="./index.html" id="backHome">← হোম</a><button class="control" id="languageBtn" type="button">English</button><button class="control" id="themeBtn" type="button" aria-label="Toggle theme">☾</button></div>
+</div></header>
+<main class="container">
+<section class="intro">
+<div class="eyebrow" id="eyebrow">TIBYARA AUDIO LIBRARY</div>
+<h1 id="pageTitle">নাশিদ লাইব্রেরি</h1>
+<p id="pageSubtitle">নাশিদ খুঁজুন ও TIBYARA-তে শুনুন</p>
+</section>
+<section class="library">
+<div class="library-top"><div class="seal">♫</div><div><h2 id="libraryTitle">Nasheed Collection</h2><p id="librarySubtitle">Your selected Nasheeds will be organized here.</p></div></div>
+<div class="empty"><div class="music">♫</div><h3 id="emptyTitle">আপনার নাশিদ লাইব্রেরি প্রস্তুত হচ্ছে</h3><p id="emptyText">এখনো কোনো নাশিদ যোগ করা হয়নি। আপনি অডিও ফাইলের ফোল্ডার তৈরি করে পছন্দের নাশিদ নির্বাচন করার পর এখানে যুক্ত করতে পারবেন।</p></div>
+<div class="note" id="note">অডিও ফাইল যোগ করার পর এই পেজেই প্লেয়ার তৈরি করা হবে, যাতে ওয়েবসাইটের ভেতরেই নাশিদ শোনা যায়।</div>
+</section>
+</main>
+<footer><strong>TIBYARA</strong><p id="footerLine">A World of Islamic Knowledge</p></footer>
+<script>
+const text={
+bn:{home:"← হোম",language:"English",eyebrow:"TIBYARA অডিও লাইব্রেরি",title:"নাশিদ লাইব্রেরি",subtitle:"নাশিদ খুঁজুন ও TIBYARA-তে শুনুন",library:"নাশিদের সংগ্রহ",librarySub:"আপনার নির্বাচিত নাশিদগুলো এখানে সাজানো হবে।",emptyTitle:"আপনার নাশিদ লাইব্রেরি প্রস্তুত হচ্ছে",emptyText:"এখনো কোনো নাশিদ যোগ করা হয়নি। আপনি অডিও ফাইলের ফোল্ডার তৈরি করে পছন্দের নাশিদ নির্বাচন করার পর এখানে যুক্ত করতে পারবেন।",note:"অডিও ফাইল যোগ করার পর এই পেজেই প্লেয়ার তৈরি করা হবে, যাতে ওয়েবসাইটের ভেতরেই নাশিদ শোনা যায়।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},
+en:{home:"← Home",language:"বাংলা",eyebrow:"TIBYARA AUDIO LIBRARY",title:"Nasheed Library",subtitle:"Explore Nasheeds and listen on TIBYARA",library:"Nasheed Collection",librarySub:"Your selected Nasheeds will be organized here.",emptyTitle:"Your Nasheed Library is getting ready",emptyText:"No Nasheeds have been added yet. Once you create your audio folder and choose the Nasheeds, they can be added here.",note:"After the audio files are added, an in-page player will be created so visitors can listen without leaving this website.",footer:"A World of Islamic Knowledge"}
+};
+let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
+function renderLanguage(){const t=text[lang];document.documentElement.lang=lang;document.getElementById("backHome").textContent=t.home;document.getElementById("languageBtn").textContent=t.language;document.getElementById("eyebrow").textContent=t.eyebrow;document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSubtitle").textContent=t.subtitle;document.getElementById("libraryTitle").textContent=t.library;document.getElementById("librarySubtitle").textContent=t.librarySub;document.getElementById("emptyTitle").textContent=t.emptyTitle;document.getElementById("emptyText").textContent=t.emptyText;document.getElementById("note").textContent=t.note;document.getElementById("footerLine").textContent=t.footer;}
+document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");});
+if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}
+renderLanguage();
+</script>
+</body>
+</html>
