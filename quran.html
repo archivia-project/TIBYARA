@@ -248,7 +248,7 @@ card.append(head,arabicText,divider,translationText);root.appendChild(card);
 });
 if(currentRequest!==requestSequence)return;
 $("readingContent").replaceWith(root);
-$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Tanzil-এর Uthmani edition (AlQuran Cloud API) • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। সূরা আল-ফাতিহায় বিসমিল্লাহ ১ নম্বর আয়াত; সূরা আত-তাওবায় শুরুতে বিসমিল্লাহ নেই। অন্য সূরায় API-এর প্রথম আয়াতে বিসমিল্লাহ থাকলে সেটি অপরিবর্তিত রাখা হয়, না থাকলে আলাদা শিরোনামে দেখানো হয়।":"Arabic text: Tanzil Uthmani edition (AlQuran Cloud API) • English translation: Saheeh International (en.sahih). In Al-Fatiha, Bismillah is Ayah 1; At-Tawbah begins without it. For other surahs, the source text is preserved unchanged; Bismillah is shown separately only when it is not already included in the first ayah.";
+$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠের উৎস: Tanzil Uthmani edition (AlQuran Cloud API) • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali).":"Arabic text source: Tanzil Uthmani edition (AlQuran Cloud API) • English translation: Saheeh International (en.sahih).";
 applyReaderFont();
 }catch(error){
 if(currentRequest!==requestSequence)return;
