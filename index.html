@@ -289,6 +289,16 @@ footer strong{color:var(--primary);font-size:19px}
 .navlinks a:nth-child(3)::before{content:"✧";color:var(--gold);font-size:15px}
 .navlinks a:nth-child(4)::before{content:"ⓘ";color:var(--gold);font-size:14px}
 .category-icon{border:1px solid var(--border);box-shadow:inset 0 0 0 3px rgba(196,166,107,.07)}
+
+/* CUSTOM TIBYARA SECTION LOGOS */
+.section-nav{background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:4}
+.section-nav-inner{width:min(1120px,91%);margin:auto;display:flex;align-items:center;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.section-nav a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px;border:1px solid transparent;border-radius:11px;color:var(--muted);font-size:12px;font-weight:700;transition:.2s}
+.section-nav a:hover,.section-nav a.active{background:var(--soft);border-color:var(--border);color:var(--primary)}
+.section-logo{width:25px;height:25px;object-fit:contain;flex-shrink:0}
+.category-icon img{width:34px;height:34px;object-fit:contain;display:block}
+.category-icon{display:grid;place-items:center}
+@media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
 </style>
 </head>
 
@@ -322,6 +332,17 @@ footer strong{color:var(--primary);font-size:19px}
     </div>
   </div>
 </header>
+<nav class="section-nav" aria-label="TIBYARA sections"><div class="section-nav-inner">
+<a href="./quran.html" class="" ><img class="section-logo" src="./assets/icons/quran.svg" alt=""><span data-en="Al-Quran" data-bn="আল-কুরআন">আল-কুরআন</span></a>
+<a href="./nasheed.html" class="" ><img class="section-logo" src="./assets/icons/nasheed.svg" alt=""><span data-en="Nasheed" data-bn="নাশিদ">নাশিদ</span></a>
+<a href="./books.html" class="" ><img class="section-logo" src="./assets/icons/books.svg" alt=""><span data-en="Books" data-bn="বই">বই</span></a>
+<a href="./dua.html" class="" ><img class="section-logo" src="./assets/icons/dua.svg" alt=""><span data-en="Dua & Ayah" data-bn="দোয়া ও আয়াত">দোয়া ও আয়াত</span></a>
+<a href="./lectures.html" class="" ><img class="section-logo" src="./assets/icons/lectures.svg" alt=""><span data-en="Waz & Lectures" data-bn="ওয়াজ ও লেকচার">ওয়াজ ও লেকচার</span></a>
+<a href="./articles.html" class="" ><img class="section-logo" src="./assets/icons/articles.svg" alt=""><span data-en="Articles" data-bn="প্রবন্ধ">প্রবন্ধ</span></a>
+<a href="./tools.html" class="" ><img class="section-logo" src="./assets/icons/tools.svg" alt=""><span data-en="Islamic Tools" data-bn="ইসলামিক টুলস">ইসলামিক টুলস</span></a>
+<a href="./collection.html" class="" ><img class="section-logo" src="./assets/icons/collection.svg" alt=""><span data-en="My Collection" data-bn="আমার সংগ্রহ">আমার সংগ্রহ</span></a>
+</div></nav>
+
 
 <main>
 
@@ -366,49 +387,49 @@ footer strong{color:var(--primary);font-size:19px}
     <div class="category-grid">
 
       <a href="./quran.html" class="category">
-        <div class="category-icon">۞</div>
+        <div class="category-icon"><img src="./assets/icons/quran.svg" alt=""></div>
         <h3 data-en="Al-Quran" data-bn="আল-কুরআন">Al-Quran</h3>
         <p data-en="Read, listen and learn." data-bn="পড়ুন, শুনুন ও শিখুন।">Read, listen and learn.</p>
       </a>
 
       <a href="./nasheed.html" class="category">
-        <div class="category-icon">♫</div>
+        <div class="category-icon"><img src="./assets/icons/nasheed.svg" alt=""></div>
         <h3 data-en="Nasheed" data-bn="নাশিদ">Nasheed</h3>
         <p data-en="Discover beautiful Nasheeds." data-bn="বিভিন্ন নাশিদ খুঁজে নিন।">Discover beautiful Nasheeds.</p>
       </a>
 
       <a href="./books.html" class="category">
-        <div class="category-icon">▤</div>
+        <div class="category-icon"><img src="./assets/icons/books.svg" alt=""></div>
         <h3 data-en="Islamic Books" data-bn="ইসলামিক বই">Islamic Books</h3>
         <p data-en="Explore the world of books." data-bn="ইসলামিক বইয়ের সংগ্রহ।">Explore the world of books.</p>
       </a>
 
       <a href="./dua.html" class="category">
-        <div class="category-icon">♡</div>
+        <div class="category-icon"><img src="./assets/icons/dua.svg" alt=""></div>
         <h3 data-en="Dua & Ayah" data-bn="দোয়া ও আয়াত">Dua & Ayah</h3>
         <p data-en="Daily duas and Quranic verses." data-bn="দৈনন্দিন দোয়া ও কুরআনের আয়াত।">Daily duas and Quranic verses.</p>
       </a>
 
       <a href="./lectures.html" class="category">
-        <div class="category-icon">◉</div>
+        <div class="category-icon"><img src="./assets/icons/lectures.svg" alt=""></div>
         <h3 data-en="Waz & Lectures" data-bn="ওয়াজ ও লেকচার">Waz & Lectures</h3>
         <p data-en="Learn from Islamic scholars." data-bn="ইসলামিক স্কলারদের আলোচনা।">Learn from Islamic scholars.</p>
       </a>
 
       <a href="./articles.html" class="category">
-        <div class="category-icon">✎</div>
+        <div class="category-icon"><img src="./assets/icons/articles.svg" alt=""></div>
         <h3 data-en="Articles" data-bn="ইসলামিক প্রবন্ধ">Articles</h3>
         <p data-en="Read and gain knowledge." data-bn="পড়ুন ও জ্ঞান অর্জন করুন।">Read and gain knowledge.</p>
       </a>
 
       <a href="./tools.html" class="category">
-        <div class="category-icon">☪</div>
+        <div class="category-icon"><img src="./assets/icons/tools.svg" alt=""></div>
         <h3 data-en="Islamic Tools" data-bn="ইসলামিক টুলস">Islamic Tools</h3>
         <p data-en="Useful tools for everyday life." data-bn="দৈনন্দিন জীবনের প্রয়োজনীয় টুলস।">Useful tools for everyday life.</p>
       </a>
 
       <a href="./collection.html" class="category">
-        <div class="category-icon">☆</div>
+        <div class="category-icon"><img src="./assets/icons/collection.svg" alt=""></div>
         <h3 data-en="My Collection" data-bn="আমার সংগ্রহ">My Collection</h3>
         <p data-en="Your saved personal library." data-bn="আপনার সংরক্ষিত কনটেন্ট।">Your saved personal library.</p>
       </a>
