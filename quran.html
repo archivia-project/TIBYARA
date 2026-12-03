@@ -216,10 +216,18 @@ if(arabic.edition?.identifier!=="quran-uthmani"||translation.edition?.identifier
 if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
 const firstGlobalAyah=surahs.slice(0,surah.number-1).reduce((total,item)=>total+item.numberOfAyahs,0)+1;
 const normalizeArabic=value=>value.normalize("NFD").replace(/\p{M}|\u0640/gu,"").replace(/[ٱأإآ]/g,"ا").replace(/\s+/g,"");
-const firstAyahHasBasmala=surah.number!==1&&surah.number!==9&&normalizeArabic(arabic.ayahs[0]?.text||"").includes("بسماللهالرحمنالرحيم");
+function removeBasmalaPrefix(value){
+const target="بسماللهالرحمنالرحيم";let normalized="",endIndex=0;
+for(const [index,char] of Array.from(value).entries()){
+const cleaned=normalizeArabic(char);normalized+=cleaned;if(normalized.length>=target.length){endIndex=Array.from(value).slice(0,index+1).join("").length;break;}
+}
+if(!normalized.startsWith(target))return value;
+return value.slice(endIndex).replace(/^\s+/,"");
+}
+const showSeparateBasmala=surah.number!==1&&surah.number!==9;
 const root=document.createElement("div");root.id="readingContent";root.className="verses";
 root.style.fontSize=readerFontSize+"%";
-if(surah.number!==1&&surah.number!==9&&!firstAyahHasBasmala){
+if(showSeparateBasmala){
 const basmala=document.createElement("div");basmala.className="basmala-heading";
 const basmalaArabic=document.createElement("p");basmalaArabic.lang="ar";basmalaArabic.dir="rtl";basmalaArabic.textContent="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 basmala.appendChild(basmalaArabic);root.appendChild(basmala);
@@ -228,8 +236,8 @@ arabic.ayahs.forEach((ayah,index)=>{
 const translated=translation.ayahs[index];
 const expectedGlobalNumber=firstGlobalAyah+index;
 if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1||ayah.number!==expectedGlobalNumber||translated.number!==expectedGlobalNumber||!ayah.text||!translated.text)throw new Error("Ayah sequence or text validation failed");
-// Preserve the Arabic source exactly as returned. Never remove or rewrite Quranic words.
-const arabicAyahText=ayah.text;
+// For surahs with a separate opening Bismillah, move it out of the first ayah display if the API includes it there.
+const arabicAyahText=index===0&&showSeparateBasmala?removeBasmalaPrefix(ayah.text):ayah.text;
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
