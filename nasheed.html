@@ -69,7 +69,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-caption{padding:18px 20px 20px}
 .video-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--gold)}
-.video-caption h3{font-size:18px;margin:7px 0 9px}
+.video-caption h3{margin:9px 0 12px}.nasheed-title{display:flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1.55}.arabic-title [lang="ar"]{font-family:serif;font-size:clamp(25px,4vw,31px);font-weight:800;color:var(--primary);direction:rtl}.arabic-title .title-english{font-size:clamp(19px,3vw,23px);font-weight:800;letter-spacing:.15px;color:var(--gold)}.bangla-title{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(21px,3.5vw,26px);font-weight:800;color:var(--primary)}
 .video-caption a{font-size:12px;font-weight:700;color:var(--primary)}
 
 </style>
@@ -120,13 +120,13 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     <div class="video-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/o2W8_mvLuxU" title="TIBYARA Arabic Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
-    <div class="video-caption"><span class="video-kicker">TIBYARA • ARABIC NASHEED</span><h3 id="arabicVideoTitle">আরবি নাশিদ ০১</h3><a href="https://youtu.be/o2W8_mvLuxU" target="_blank" rel="noopener noreferrer" id="arabicYoutubeLink">YouTube-এ দেখুন ↗</a></div>
+    <div class="video-caption"><span class="video-kicker">TIBYARA • ARABIC NASHEED</span><h3 class="nasheed-title arabic-title"><span lang="ar" dir="rtl">نشيد طويل الشوق</span><span class="title-english">Nasheed Taweel Alshawq</span></h3><a href="https://youtu.be/o2W8_mvLuxU" target="_blank" rel="noopener noreferrer" id="arabicYoutubeLink">YouTube-এ দেখুন ↗</a></div>
   </article>
   <article class="video-card" id="banglaVideo" hidden>
     <div class="video-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/N_P3VbNvZ3Y" title="TIBYARA Bangla Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
-    <div class="video-caption"><span class="video-kicker">TIBYARA • BANGLA NASHEED</span><h3 id="videoTitle">বাংলা নাশিদ ০১</h3><a href="https://youtu.be/N_P3VbNvZ3Y" target="_blank" rel="noopener noreferrer" id="youtubeLink">YouTube-এ দেখুন ↗</a></div>
+    <div class="video-caption"><span class="video-kicker">TIBYARA • BANGLA NASHEED</span><h3 class="nasheed-title bangla-title" id="videoTitle">বৃষ্টি ঝরে আঁধার প্রান্তরে</h3><a href="https://youtu.be/N_P3VbNvZ3Y" target="_blank" rel="noopener noreferrer" id="youtubeLink">YouTube-এ দেখুন ↗</a></div>
   </article>
   <div class="empty-state">
     <div class="empty-symbol">♫</div>
@@ -167,9 +167,7 @@ function renderCategory(){
  document.getElementById("banglaVideo").hidden=!bangla;
  document.getElementById("arabicVideo").hidden=bangla;
  document.querySelector(".empty-state").hidden=true;
- document.getElementById("arabicVideoTitle").textContent=lang==="bn"?"আরবি নাশিদ ০১":"Arabic Nasheed 01";
  document.getElementById("arabicYoutubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
- document.getElementById("videoTitle").textContent=lang==="bn"?"বাংলা নাশিদ ০১":"Bangla Nasheed 01";
  document.getElementById("youtubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
 }
 document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
