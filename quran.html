@@ -215,15 +215,6 @@ const expectedEdition=lang==="bn"?"bn.bengali":"en.sahih";
 if(arabic.edition?.identifier!=="quran-uthmani"||translation.edition?.identifier!==expectedEdition)throw new Error("Unexpected Quran edition");
 if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
 const firstGlobalAyah=surahs.slice(0,surah.number-1).reduce((total,item)=>total+item.numberOfAyahs,0)+1;
-const normalizeArabic=value=>value.normalize("NFD").replace(/\p{M}|\u0640/gu,"").replace(/[ٱأإآ]/g,"ا").replace(/\s+/g,"");
-function removeBasmalaPrefix(value){
-const target="بسماللهالرحمنالرحيم";let normalized="",endIndex=0;
-for(const [index,char] of Array.from(value).entries()){
-const cleaned=normalizeArabic(char);normalized+=cleaned;if(normalized.length>=target.length){endIndex=Array.from(value).slice(0,index+1).join("").length;break;}
-}
-if(!normalized.startsWith(target))return value;
-return value.slice(endIndex).replace(/^\s+/,"");
-}
 const showSeparateBasmala=surah.number!==1&&surah.number!==9;
 const root=document.createElement("div");root.id="readingContent";root.className="verses";
 root.style.fontSize=readerFontSize+"%";
@@ -237,7 +228,7 @@ const translated=translation.ayahs[index];
 const expectedGlobalNumber=firstGlobalAyah+index;
 if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1||ayah.number!==expectedGlobalNumber||translated.number!==expectedGlobalNumber||!ayah.text||!translated.text)throw new Error("Ayah sequence or text validation failed");
 // For surahs with a separate opening Bismillah, move it out of the first ayah display if the API includes it there.
-const arabicAyahText=index===0&&showSeparateBasmala?removeBasmalaPrefix(ayah.text):ayah.text;
+const arabicAyahText=ayah.text; // Preserve the API Uthmani ayah text exactly as supplied.
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
@@ -248,7 +239,7 @@ card.append(head,arabicText,divider,translationText);root.appendChild(card);
 });
 if(currentRequest!==requestSequence)return;
 $("readingContent").replaceWith(root);
-$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠের উৎস: Tanzil Uthmani edition (AlQuran Cloud API) • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali).":"Arabic text source: Tanzil Uthmani edition (AlQuran Cloud API) • English translation: Saheeh International (en.sahih).";
+$("accuracyNote").innerHTML=lang==="bn"?'আরবি পাঠের উৎস: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Uthmani edition</a> (AlQuran Cloud API) • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali).' :'Arabic text source: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Uthmani edition</a> (AlQuran Cloud API) • English translation: Saheeh International (en.sahih).';
 applyReaderFont();
 }catch(error){
 if(currentRequest!==requestSequence)return;
