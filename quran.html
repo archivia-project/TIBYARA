@@ -215,7 +215,7 @@ const expectedEdition=lang==="bn"?"bn.bengali":"en.sahih";
 if(arabic.edition?.identifier!=="quran-uthmani"||translation.edition?.identifier!==expectedEdition)throw new Error("Unexpected Quran edition");
 if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
 const firstGlobalAyah=surahs.slice(0,surah.number-1).reduce((total,item)=>total+item.numberOfAyahs,0)+1;
-const normalizeArabic=value=>value.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\\s+/g,"");
+const normalizeArabic=value=>value.normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\s+/g,"");
 const firstAyahHasBasmala=surah.number!==1&&surah.number!==9&&normalizeArabic(arabic.ayahs[0]?.text||"").startsWith("بسماللهالرحمنالرحيم");
 const root=document.createElement("div");root.id="readingContent";root.className="verses";
 root.style.fontSize=readerFontSize+"%";
