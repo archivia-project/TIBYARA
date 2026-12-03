@@ -116,6 +116,12 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     <span class="library-emblem" id="libraryEmblem">ب</span>
     <div><div class="eyebrow" id="libraryEyebrow">BANGLA NASHEEDS</div><h2 id="libraryTitle">বাংলা নাশিদ</h2><p id="librarySubtitle">বাংলা ভাষার নির্বাচিত নাশিদ</p></div>
   </div>
+  <article class="video-card" id="arabicVideo" hidden>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/o2W8_mvLuxU" title="TIBYARA Arabic Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-caption"><span class="video-kicker">TIBYARA • ARABIC NASHEED</span><h3 id="arabicVideoTitle">আরবি নাশিদ ০১</h3><a href="https://youtu.be/o2W8_mvLuxU" target="_blank" rel="noopener noreferrer" id="arabicYoutubeLink">YouTube-এ দেখুন ↗</a></div>
+  </article>
   <article class="video-card" id="banglaVideo" hidden>
     <div class="video-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/N_P3VbNvZ3Y" title="TIBYARA Bangla Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -159,7 +165,10 @@ function renderCategory(){
  document.getElementById("emptyTitle").textContent=t.emptyTitle;
  document.getElementById("emptyText").textContent=bangla?t.banglaEmpty:t.arabicEmpty;
  document.getElementById("banglaVideo").hidden=!bangla;
- document.querySelector(".empty-state").hidden=bangla;
+ document.getElementById("arabicVideo").hidden=bangla;
+ document.querySelector(".empty-state").hidden=true;
+ document.getElementById("arabicVideoTitle").textContent=lang==="bn"?"আরবি নাশিদ ০১":"Arabic Nasheed 01";
+ document.getElementById("arabicYoutubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
  document.getElementById("videoTitle").textContent=lang==="bn"?"বাংলা নাশিদ ০১":"Bangla Nasheed 01";
  document.getElementById("youtubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
 }
