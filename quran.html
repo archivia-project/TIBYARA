@@ -72,6 +72,14 @@ body.dark .verse-translation{color:#e0c58f}
 .reader-error{color:#9b684b}
 @media(max-width:520px){.verse-card{padding:16px}.verse-arabic{font-size:29px}.verse-translation{font-size:14px}}
 
+
+.basmala-heading{margin:22px 0 4px;padding:22px 16px 18px;text-align:center;border:1px solid #d8c59b;border-radius:16px;background:linear-gradient(135deg,#edf4ed,#f8f5e9)}
+.basmala-heading p{font-family:"Amiri",serif;font-size:clamp(31px,4.5vw,43px);line-height:1.9;color:#205b43;direction:rtl}
+.basmala-heading small{display:block;margin-top:5px;color:#8b744b;font-size:11px;letter-spacing:.3px}
+body.dark .basmala-heading{background:linear-gradient(135deg,#20392b,#302e22);border-color:#6d6246}
+body.dark .basmala-heading p{color:#a9d0b0}
+body.dark .basmala-heading small{color:#d7c18e}
+
 </style>
 </head>
 <body>
@@ -175,9 +183,14 @@ const arabic=payload.data[0],translation=payload.data[1];
 if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
 const root=document.createElement("div");root.id="readingContent";root.className="verses";
 root.style.fontSize=readerFontSize+"%";
+if(surah.number!==1&&surah.number!==9){
+const basmala=document.createElement("div");basmala.className="basmala-heading";
+const basmalaArabic=document.createElement("p");basmalaArabic.lang="ar";basmalaArabic.dir="rtl";basmalaArabic.textContent="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+basmala.appendChild(basmalaArabic);root.appendChild(basmala);
+}
 arabic.ayahs.forEach((ayah,index)=>{
 const translated=translation.ayahs[index];
-if(!translated||translated.numberInSurah!==ayah.numberInSurah)throw new Error("Ayah sequence mismatch");
+if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1)throw new Error("Ayah sequence mismatch");
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
@@ -188,7 +201,7 @@ card.append(head,arabicText,divider,translationText);root.appendChild(card);
 });
 if(currentRequest!==requestSequence)return;
 $("readingContent").replaceWith(root);
-$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Uthmani edition • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। অনুবাদটি অর্থের ব্যাখ্যা; আরবি মূল পাঠের বিকল্প নয়।":"Arabic text: Uthmani edition • English translation: Saheeh International (en.sahih). A translation is an interpretation of meaning, not a replacement for the Arabic original.";
+$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Uthmani edition • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। সূরা আল-ফাতিহায় বিসমিল্লাহ ১ নম্বর আয়াত; সূরা আত-তাওবায় শুরুতে বিসমিল্লাহ নেই। অন্য সূরাগুলোর শুরুতে বিসমিল্লাহ আলাদা শিরোনাম হিসেবে দেখানো হয়, আয়াত নম্বর হিসেবে নয়।":"Arabic text: Uthmani edition • English translation: Saheeh International (en.sahih). In Al-Fatiha, Bismillah is Ayah 1; At-Tawbah begins without it. For other surahs, the opening Bismillah is shown separately and is not numbered as an ayah.";
 applyReaderFont();
 }catch(error){
 if(currentRequest!==requestSequence)return;
