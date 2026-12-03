@@ -32,8 +32,8 @@ h1{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(27px,5vw,40px);mar
 .panel{padding:18px;position:sticky;top:92px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .panel-head h2{font-size:17px}.count{font-size:11px;color:var(--muted);background:var(--soft);padding:5px 9px;border-radius:20px}
-.search{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:12px 13px;border-radius:11px;outline:none;margin-bottom:13px}
-.search:focus{border-color:var(--gold)}
+.search{width:100%;border:1px solid #a9c8af;background:#dcebdd;color:#194b35;padding:12px 13px;border-radius:11px;outline:none;margin-bottom:13px;transition:background .2s,border-color .2s}.search::placeholder{color:#54745d}.search:focus{border-color:#6f9e7b;background:#d2e6d5;box-shadow:0 0 0 3px rgba(70,125,82,.12)}
+body.dark .search{background:#20392b;border-color:#456b50;color:#edf4ee}body.dark .search::placeholder{color:#b1c8b5}body.dark .search:focus{background:#284633;border-color:#82ad8a}
 .surah-list{display:grid;gap:7px;max-height:570px;overflow:auto;padding-right:3px}
 .surah-item{display:flex;align-items:center;gap:11px;text-align:left;width:100%;border:1px solid transparent;background:transparent;color:var(--text);padding:10px;border-radius:12px}
 .surah-item:hover,.surah-item.active{background:var(--soft);border-color:var(--border)}
