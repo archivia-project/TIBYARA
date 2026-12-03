@@ -63,6 +63,15 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 [hidden]{display:none!important}
 @media(max-width:650px){.category-grid{grid-template-columns:1fr;gap:13px}.category-card{min-height:125px;padding:20px;gap:15px}.category-mark{width:57px;height:57px;flex-basis:57px}.category-copy strong{font-size:17px}.library-heading h2{font-size:20px}}
 
+
+.video-card{overflow:hidden;margin-top:26px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0b1711}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-caption{padding:18px 20px 20px}
+.video-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--gold)}
+.video-caption h3{font-size:18px;margin:7px 0 9px}
+.video-caption a{font-size:12px;font-weight:700;color:var(--primary)}
+
 </style>
 </head>
 <body>
@@ -107,6 +116,12 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     <span class="library-emblem" id="libraryEmblem">ب</span>
     <div><div class="eyebrow" id="libraryEyebrow">BANGLA NASHEEDS</div><h2 id="libraryTitle">বাংলা নাশিদ</h2><p id="librarySubtitle">বাংলা ভাষার নির্বাচিত নাশিদ</p></div>
   </div>
+  <article class="video-card" id="banglaVideo" hidden>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/N_P3VbNvZ3Y" title="TIBYARA Bangla Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-caption"><span class="video-kicker">TIBYARA • BANGLA NASHEED</span><h3 id="videoTitle">বাংলা নাশিদ ০১</h3><a href="https://youtu.be/N_P3VbNvZ3Y" target="_blank" rel="noopener noreferrer" id="youtubeLink">YouTube-এ দেখুন ↗</a></div>
+  </article>
   <div class="empty-state">
     <div class="empty-symbol">♫</div>
     <h3 id="emptyTitle">নাশিদ শিগগিরই যুক্ত হবে</h3>
@@ -143,6 +158,10 @@ function renderCategory(){
  document.getElementById("librarySubtitle").textContent=bangla?t.banglaSub:t.arabicSub;
  document.getElementById("emptyTitle").textContent=t.emptyTitle;
  document.getElementById("emptyText").textContent=bangla?t.banglaEmpty:t.arabicEmpty;
+ document.getElementById("banglaVideo").hidden=!bangla;
+ document.querySelector(".empty-state").hidden=bangla;
+ document.getElementById("videoTitle").textContent=lang==="bn"?"বাংলা নাশিদ ০১":"Bangla Nasheed 01";
+ document.getElementById("youtubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
 }
 document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
 document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");});
