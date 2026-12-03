@@ -71,6 +71,10 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .video-kicker{display:inline-block;font-size:13px;letter-spacing:2.2px;font-weight:800;color:var(--gold)}
 .video-caption h3{margin:9px 0 12px}.nasheed-title{display:flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1.55}.arabic-title [lang="ar"]{font-family:serif;font-size:clamp(25px,4vw,31px);font-weight:800;color:var(--primary);direction:rtl}.arabic-title .title-english{font-size:clamp(19px,3vw,23px);font-weight:800;letter-spacing:.15px;color:var(--gold)}.bangla-title{font-family:"Noto Sans Bengali",sans-serif;font-size:clamp(21px,3.5vw,26px);font-weight:800;color:var(--primary)}
 .video-caption a{font-size:12px;font-weight:700;color:var(--primary)}
+.nasheed-search{width:100%;margin:22px 0 4px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .2s}
+.nasheed-search:focus{border-color:var(--gold)}
+.search-empty{display:none;padding:28px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+
 
 </style>
 </head>
@@ -116,6 +120,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     <span class="library-emblem" id="libraryEmblem">ب</span>
     <div><div class="eyebrow" id="libraryEyebrow">BANGLA NASHEEDS</div><h2 id="libraryTitle">বাংলা নাশিদ</h2><p id="librarySubtitle">বাংলা ভাষার নির্বাচিত নাশিদ</p></div>
   </div>
+  <input class="nasheed-search" id="nasheedSearch" type="search" placeholder="নাশিদের নাম লিখে খুঁজুন..." aria-label="Search Nasheeds">
   <article class="video-card" id="arabicVideo" hidden>
     <div class="video-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/o2W8_mvLuxU" title="TIBYARA Arabic Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -128,6 +133,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     </div>
     <div class="video-caption"><span class="video-kicker">TIBYARA • BANGLA NASHEED</span><h3 class="nasheed-title bangla-title" id="videoTitle">বৃষ্টি ঝরে আঁধার প্রান্তরে</h3></div>
   </article>
+  <div class="search-empty" id="searchEmpty" role="status">কোনো নাশিদ পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>
   <div class="empty-state">
     <div class="empty-symbol">♫</div>
     <h3 id="emptyTitle">নাশিদ শিগগিরই যুক্ত হবে</h3>
@@ -138,8 +144,8 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 <footer><strong>TIBYARA</strong><p id="footerLine">A World of Islamic Knowledge</p></footer>
 <script>
 const labels={
- bn:{home:"← হোম",language:"English",eyebrow:"TIBYARA অডিও লাইব্রেরি",title:"নাশিদ লাইব্রেরি",subtitle:"আপনার পছন্দের ভাষার নাশিদ বেছে নিন",back:"← সব নাশিদ বিভাগ",bangla:"বাংলা নাশিদ",arabic:"আরবি নাশিদ",banglaSub:"বাংলা ভাষার নির্বাচিত নাশিদ",arabicSub:"আরবি ভাষার নির্বাচিত নাশিদ",banglaEyebrow:"বাংলা নাশিদ",arabicEyebrow:"আরবি নাশিদ",emptyTitle:"নাশিদ শিগগিরই যুক্ত হবে",banglaEmpty:"এই বিভাগে নির্বাচিত বাংলা নাশিদ যোগ করা হবে।",arabicEmpty:"এই বিভাগে নির্বাচিত আরবি নাশিদ যোগ করা হবে।"},
- en:{home:"← Home",language:"বাংলা",eyebrow:"TIBYARA AUDIO LIBRARY",title:"Nasheed Library",subtitle:"Choose your preferred Nasheed language",back:"← All Nasheed Categories",bangla:"Bangla Nasheeds",arabic:"Arabic Nasheeds",banglaSub:"Selected Nasheeds in Bangla",arabicSub:"Selected Nasheeds in Arabic",banglaEyebrow:"BANGLA NASHEEDS",arabicEyebrow:"ARABIC NASHEEDS",emptyTitle:"Nasheeds will be added soon",banglaEmpty:"Selected Bangla Nasheeds will be added to this collection.",arabicEmpty:"Selected Arabic Nasheeds will be added to this collection."}
+ bn:{home:"← হোম",language:"English",eyebrow:"TIBYARA অডিও লাইব্রেরি",title:"নাশিদ লাইব্রেরি",subtitle:"আপনার পছন্দের ভাষার নাশিদ বেছে নিন",back:"← সব নাশিদ বিভাগ",searchPlaceholder:"নাশিদের নাম লিখে খুঁজুন...",noResults:"কোনো নাশিদ পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।",bangla:"বাংলা নাশিদ",arabic:"আরবি নাশিদ",banglaSub:"বাংলা ভাষার নির্বাচিত নাশিদ",arabicSub:"আরবি ভাষার নির্বাচিত নাশিদ",banglaEyebrow:"বাংলা নাশিদ",arabicEyebrow:"আরবি নাশিদ",emptyTitle:"নাশিদ শিগগিরই যুক্ত হবে",banglaEmpty:"এই বিভাগে নির্বাচিত বাংলা নাশিদ যোগ করা হবে।",arabicEmpty:"এই বিভাগে নির্বাচিত আরবি নাশিদ যোগ করা হবে।"},
+ en:{home:"← Home",language:"বাংলা",eyebrow:"TIBYARA AUDIO LIBRARY",title:"Nasheed Library",subtitle:"Choose your preferred Nasheed language",back:"← All Nasheed Categories",searchPlaceholder:"Search Nasheed titles...",noResults:"No Nasheed found. Try another title.",bangla:"Bangla Nasheeds",arabic:"Arabic Nasheeds",banglaSub:"Selected Nasheeds in Bangla",arabicSub:"Selected Nasheeds in Arabic",banglaEyebrow:"BANGLA NASHEEDS",arabicEyebrow:"ARABIC NASHEEDS",emptyTitle:"Nasheeds will be added soon",banglaEmpty:"Selected Bangla Nasheeds will be added to this collection.",arabicEmpty:"Selected Arabic Nasheeds will be added to this collection."}
 };
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
 let activeCategory=null;
@@ -151,10 +157,13 @@ function renderLanguage(){
  document.getElementById("pageTitle").textContent=t.title;
  document.getElementById("pageSubtitle").textContent=t.subtitle;
  document.getElementById("backCategories").textContent=t.back;
+ document.getElementById("nasheedSearch").placeholder=t.searchPlaceholder;
+ document.getElementById("nasheedSearch").setAttribute("aria-label",t.searchPlaceholder);
+ document.getElementById("searchEmpty").textContent=t.noResults;
  document.querySelectorAll("[data-bn][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
  if(activeCategory) renderCategory();
 }
-function openCategory(category){activeCategory=category;document.getElementById("categoryGrid").hidden=true;document.getElementById("categoryLibrary").hidden=false;renderCategory();window.scrollTo({top:0,behavior:"smooth"});}
+function openCategory(category){activeCategory=category;document.getElementById("categoryGrid").hidden=true;document.getElementById("categoryLibrary").hidden=false;document.getElementById("nasheedSearch").value="";renderCategory();window.scrollTo({top:0,behavior:"smooth"});}
 function showCategories(){activeCategory=null;document.getElementById("categoryLibrary").hidden=true;document.getElementById("categoryGrid").hidden=false;window.scrollTo({top:0,behavior:"smooth"});}
 function renderCategory(){
  const t=labels[lang],bangla=activeCategory==="bn";
@@ -167,8 +176,16 @@ function renderCategory(){
  document.getElementById("banglaVideo").hidden=!bangla;
  document.getElementById("arabicVideo").hidden=bangla;
  document.querySelector(".empty-state").hidden=true;
- document.getElementById("arabicYoutubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
- document.getElementById("youtubeLink").textContent=lang==="bn"?"YouTube-এ দেখুন ↗":"Watch on YouTube ↗";
+ filterNasheeds();
+}
+document.getElementById("nasheedSearch").addEventListener("input",filterNasheeds);
+function filterNasheeds(){
+ const query=document.getElementById("nasheedSearch").value.trim().toLocaleLowerCase();
+ const card=document.getElementById(activeCategory==="bn"?"banglaVideo":"arabicVideo");
+ const haystack=activeCategory==="bn"?"বৃষ্টি ঝরে আঁধার প্রান্তরে brishti jhore adhare prantore":"نشيد طويل الشوق nasheed taweel alshawq";
+ const match=haystack.toLocaleLowerCase().includes(query);
+ card.hidden=!match;
+ document.getElementById("searchEmpty").style.display=match?"none":"block";
 }
 document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
 document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");});
