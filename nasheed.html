@@ -174,10 +174,10 @@ const nasheeds = {
   {id:"raat",title:"কত রাত উবে গেছে জীবনের হায়",artist:"Hujaifa",video:"7BkpQeGzND0",search:"koto rat ube geche jiboner hay"},
   {id:"sukh",title:"যেখানে সুখের নেইকো শেষ",artist:"Mir Mumin",video:"UVhycZ7DNno",search:"jekhane sukher neiko shesh"},
   {id:"umar",title:"আমরা সবাই কেন উমার হইনা?",artist:"Rifat Ahmed",video:"4Js426_d4lU",search:"amra shobai keno umar hoina"},
-  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",search:"brishti jhore adhare prantore"}
+  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",audio:"./assets/audio/bristi-jhore-adhar-prantore.mp3",search:"brishti jhore adhare prantore"}
  ],
  ar: [
-  {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",video:"sG_qlhDSrWQ",search:"haza salam"},
+  {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",video:"sG_qlhDSrWQ",audio:"./assets/audio/haza-salam.mp3",search:"haza salam"},
   {id:"love-life",title:"حب وحياة",latin:"Love and Life",artist:"Baraa Masoud",artistAr:"براء مسعود",video:"JDQ0p64xrlQ",search:"love and life hubb wa hayat"},
   {id:"adheeman",title:"يا عظيما",latin:"Nasheed Ya Adheeman",artist:"Ahmed Bukhatir",artistAr:"أحمد بوخاطر",video:"71hi9H6fZuc",search:"ya adheeman"},
   {id:"faslon",title:"فاصلوں کو تکلف ہے ہم سے اگر",latin:"Faslon Ko Takalluf Hai Humse Agar",artist:"Syed Iqbal Azeem",artistAr:"سید اقبال عظیم",video:"GZkbK1NXuas",search:"faslon takalluf syed iqbal azeem urdu"},
@@ -217,6 +217,7 @@ function cardMarkup(item,index,category){
  const description=lang==="bn"?(isArabic?"আরবি / উর্দু নাশিদ • নির্বাচিত সংগ্রহ":"বাংলা নাশিদ • নির্বাচিত সংগ্রহ"):(isArabic?"Arabic / Urdu Nasheed • Curated collection":"Bangla Nasheed • Curated collection");
  const play=lang==="bn"?"▶ নাশিদ শুনুন (ভিডিও)":"▶ Listen to Nasheed (Video)";
  const audio=lang==="bn"?"♫ নাশিদ শুনুন (অডিও)":"♫ Listen to Nasheed (Audio)";
+ const audioReady=Boolean(item.audio);
  const coming=lang==="bn"?"এই নাশিদের অডিও ফাইল পরে যোগ করা হবে।":"Audio file will be added later.";
  const frameTitle=(item.latin||item.title).replace(/"/g,"");
  return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'">'+
@@ -227,7 +228,7 @@ function cardMarkup(item,index,category){
   '<h3 class="nasheed-title '+(isArabic?"arabic-title":"")+'">'+title+'</h3>'+
   '<p class="artist-credit">'+artist+artistAr+'</p><p class="card-description">'+description+'</p>'+
   '<div class="nasheed-actions"><button class="play-nasheed" type="button" data-player="'+item.id+'-player">'+play+'</button><button class="audio-nasheed" type="button" data-audio-info="'+item.id+'-audio">'+audio+'</button></div>'+
-  '<p class="audio-coming-soon" id="'+item.id+'-audio" hidden>'+coming+'</p></div>'+
+  '<div class="audio-coming-soon" id="'+item.id+'-audio" hidden>'+(audioReady?'<audio controls preload="none" style="width:100%"><source src="'+item.audio+'" type="audio/mpeg">Your browser does not support audio playback.</audio>':coming)+'</div></div>'+
   '<div class="video-frame" id="'+item.id+'-player" hidden><iframe src="https://www.youtube-nocookie.com/embed/'+item.video+'" title="'+frameTitle+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>';
 }
 function renderCategory(){
@@ -243,6 +244,7 @@ function renderCategory(){
  document.querySelector(".empty-state").hidden=true;
  document.querySelectorAll(".audio-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
   const info=document.getElementById(btn.dataset.audioInfo);info.hidden=!info.hidden;
+  const audio=info.querySelector("audio");if(audio&&!info.hidden)audio.play().catch(()=>{});if(audio&&info.hidden)audio.pause();
  }));
  document.querySelectorAll(".play-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
   const player=document.getElementById(btn.dataset.player),opening=player.hidden;player.hidden=!opening;
