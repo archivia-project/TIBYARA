@@ -40,6 +40,29 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .category-icon img{width:34px;height:34px;object-fit:contain;display:block}
 .category-icon{display:grid;place-items:center}
 @media(max-width:650px){.section-nav-inner{gap:4px;padding:8px 0}.section-nav a{padding:7px 9px;font-size:11px}.section-logo{width:23px;height:23px}}
+
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:4px auto 35px;max-width:900px}
+.category-card{position:relative;display:flex;align-items:center;gap:19px;text-align:left;width:100%;min-height:160px;padding:27px;border:1px solid var(--border);border-radius:21px;background:linear-gradient(145deg,var(--surface),var(--soft));color:var(--text);box-shadow:var(--shadow);transition:transform .22s,border-color .22s,box-shadow .22s}
+.category-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 42px rgba(25,59,48,.11)}
+.category-mark{width:67px;height:67px;flex:0 0 67px;display:grid;place-items:center;border-radius:19px;background:var(--primary);color:#fff;font-family:"Noto Sans Bengali",serif;font-size:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.arabic-mark{font-family:serif;font-size:23px;color:#f0dfb9}
+.category-copy{display:flex;flex-direction:column;gap:8px;padding-right:20px}
+.category-copy strong{font-size:19px;font-weight:800}
+.category-copy small{font-size:12px;line-height:1.8;color:var(--muted)}
+.category-arrow{position:absolute;right:22px;top:20px;color:var(--gold);font-size:20px}
+.category-library{max-width:900px;margin:4px auto 35px;padding:clamp(22px,5vw,38px);background:var(--surface);border:1px solid var(--border);border-radius:21px;box-shadow:var(--shadow);min-height:320px}
+.back-categories{border:1px solid var(--border);background:var(--soft);color:var(--primary);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;margin-bottom:28px}
+.library-heading{display:flex;align-items:center;gap:17px;padding-bottom:23px;border-bottom:1px solid var(--border)}
+.library-emblem{width:58px;height:58px;display:grid;place-items:center;background:var(--primary);color:white;border-radius:17px;font-size:27px;font-family:"Noto Sans Bengali",serif}
+.library-heading h2{font-size:23px;margin:5px 0}
+.library-heading p{color:var(--muted);font-size:13px}
+.empty-state{text-align:center;padding:54px 12px 34px}
+.empty-symbol{font-size:42px;color:var(--gold);margin-bottom:12px}
+.empty-state h3{font-size:18px;margin-bottom:9px}
+.empty-state p{color:var(--muted);font-size:13px;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:650px){.category-grid{grid-template-columns:1fr;gap:13px}.category-card{min-height:125px;padding:20px;gap:15px}.category-mark{width:57px;height:57px;flex-basis:57px}.category-copy strong{font-size:17px}.library-heading h2{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -62,17 +85,65 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 <section class="intro">
 <div class="eyebrow" id="eyebrow">TIBYARA AUDIO LIBRARY</div>
 <h1 id="pageTitle">নাশিদ লাইব্রেরি</h1>
-<p id="pageSubtitle">নাশিদ খুঁজুন ও TIBYARA-তে শুনুন</p>
+<p id="pageSubtitle">আপনার পছন্দের ভাষার নাশিদ বেছে নিন</p>
+</section>
+
+<section class="category-grid" id="categoryGrid" aria-label="Nasheed categories">
+<button class="category-card" type="button" onclick="openCategory('bn')">
+  <span class="category-mark">ب</span>
+  <span class="category-copy"><strong data-bn="বাংলা নাশিদ" data-en="Bangla Nasheeds">বাংলা নাশিদ</strong><small data-bn="বাংলা ভাষার নাশিদের সংগ্রহ" data-en="A collection of Bangla-language Nasheeds">বাংলা ভাষার নাশিদের সংগ্রহ</small></span>
+  <span class="category-arrow">↗</span>
+</button>
+<button class="category-card" type="button" onclick="openCategory('ar')">
+  <span class="category-mark arabic-mark" lang="ar">نشيد</span>
+  <span class="category-copy"><strong data-bn="আরবি নাশিদ" data-en="Arabic Nasheeds">আরবি নাশিদ</strong><small data-bn="আরবি ভাষার নাশিদের সংগ্রহ" data-en="A collection of Arabic-language Nasheeds">আরবি ভাষার নাশিদের সংগ্রহ</small></span>
+  <span class="category-arrow">↗</span>
+</button>
+</section>
+
+<section class="category-library" id="categoryLibrary" hidden>
+  <button class="back-categories" type="button" onclick="showCategories()" id="backCategories">← সব নাশিদ বিভাগ</button>
+  <div class="library-heading">
+    <span class="library-emblem" id="libraryEmblem">ب</span>
+    <div><div class="eyebrow" id="libraryEyebrow">BANGLA NASHEEDS</div><h2 id="libraryTitle">বাংলা নাশিদ</h2><p id="librarySubtitle">বাংলা ভাষার নির্বাচিত নাশিদ</p></div>
+  </div>
+  <div class="empty-state">
+    <div class="empty-symbol">♫</div>
+    <h3 id="emptyTitle">নাশিদ শিগগিরই যুক্ত হবে</h3>
+    <p id="emptyText">এই বিভাগে নির্বাচিত বাংলা নাশিদ যোগ করা হবে।</p>
+  </div>
 </section>
 </main>
 <footer><strong>TIBYARA</strong><p id="footerLine">A World of Islamic Knowledge</p></footer>
 <script>
-const text={
-bn:{home:"← হোম",language:"English",eyebrow:"TIBYARA অডিও লাইব্রেরি",title:"নাশিদ লাইব্রেরি",subtitle:"নাশিদ খুঁজুন ও TIBYARA-তে শুনুন",library:"নাশিদের সংগ্রহ",librarySub:"আপনার নির্বাচিত নাশিদগুলো এখানে সাজানো হবে।",emptyTitle:"আপনার নাশিদ লাইব্রেরি প্রস্তুত হচ্ছে",emptyText:"এখনো কোনো নাশিদ যোগ করা হয়নি। আপনি অডিও ফাইলের ফোল্ডার তৈরি করে পছন্দের নাশিদ নির্বাচন করার পর এখানে যুক্ত করতে পারবেন।",note:"অডিও ফাইল যোগ করার পর এই পেজেই প্লেয়ার তৈরি করা হবে, যাতে ওয়েবসাইটের ভেতরেই নাশিদ শোনা যায়।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},
-en:{home:"← Home",language:"বাংলা",eyebrow:"TIBYARA AUDIO LIBRARY",title:"Nasheed Library",subtitle:"Explore Nasheeds and listen on TIBYARA",library:"Nasheed Collection",librarySub:"Your selected Nasheeds will be organized here.",emptyTitle:"Your Nasheed Library is getting ready",emptyText:"No Nasheeds have been added yet. Once you create your audio folder and choose the Nasheeds, they can be added here.",note:"After the audio files are added, an in-page player will be created so visitors can listen without leaving this website.",footer:"A World of Islamic Knowledge"}
+const labels={
+ bn:{home:"← হোম",language:"English",eyebrow:"TIBYARA অডিও লাইব্রেরি",title:"নাশিদ লাইব্রেরি",subtitle:"আপনার পছন্দের ভাষার নাশিদ বেছে নিন",back:"← সব নাশিদ বিভাগ",bangla:"বাংলা নাশিদ",arabic:"আরবি নাশিদ",banglaSub:"বাংলা ভাষার নির্বাচিত নাশিদ",arabicSub:"আরবি ভাষার নির্বাচিত নাশিদ",banglaEyebrow:"বাংলা নাশিদ",arabicEyebrow:"আরবি নাশিদ",emptyTitle:"নাশিদ শিগগিরই যুক্ত হবে",banglaEmpty:"এই বিভাগে নির্বাচিত বাংলা নাশিদ যোগ করা হবে।",arabicEmpty:"এই বিভাগে নির্বাচিত আরবি নাশিদ যোগ করা হবে।"},
+ en:{home:"← Home",language:"বাংলা",eyebrow:"TIBYARA AUDIO LIBRARY",title:"Nasheed Library",subtitle:"Choose your preferred Nasheed language",back:"← All Nasheed Categories",bangla:"Bangla Nasheeds",arabic:"Arabic Nasheeds",banglaSub:"Selected Nasheeds in Bangla",arabicSub:"Selected Nasheeds in Arabic",banglaEyebrow:"BANGLA NASHEEDS",arabicEyebrow:"ARABIC NASHEEDS",emptyTitle:"Nasheeds will be added soon",banglaEmpty:"Selected Bangla Nasheeds will be added to this collection.",arabicEmpty:"Selected Arabic Nasheeds will be added to this collection."}
 };
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
-function renderLanguage(){const t=text[lang];document.documentElement.lang=lang;document.getElementById("backHome").textContent=t.home;document.getElementById("languageBtn").textContent=t.language;document.getElementById("eyebrow").textContent=t.eyebrow;document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSubtitle").textContent=t.subtitle;document.getElementById("libraryTitle").textContent=t.library;document.getElementById("librarySubtitle").textContent=t.librarySub;document.getElementById("emptyTitle").textContent=t.emptyTitle;document.getElementById("emptyText").textContent=t.emptyText;document.getElementById("note").textContent=t.note;document.getElementById("footerLine").textContent=t.footer;}
+let activeCategory=null;
+function renderLanguage(){
+ const t=labels[lang];document.documentElement.lang=lang;
+ document.getElementById("backHome").textContent=t.home;
+ document.getElementById("languageBtn").textContent=t.language;
+ document.getElementById("eyebrow").textContent=t.eyebrow;
+ document.getElementById("pageTitle").textContent=t.title;
+ document.getElementById("pageSubtitle").textContent=t.subtitle;
+ document.getElementById("backCategories").textContent=t.back;
+ document.querySelectorAll("[data-bn][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ if(activeCategory) renderCategory();
+}
+function openCategory(category){activeCategory=category;document.getElementById("categoryGrid").hidden=true;document.getElementById("categoryLibrary").hidden=false;renderCategory();window.scrollTo({top:0,behavior:"smooth"});}
+function showCategories(){activeCategory=null;document.getElementById("categoryLibrary").hidden=true;document.getElementById("categoryGrid").hidden=false;window.scrollTo({top:0,behavior:"smooth"});}
+function renderCategory(){
+ const t=labels[lang],bangla=activeCategory==="bn";
+ document.getElementById("libraryEmblem").textContent=bangla?"ب":"نشيد";
+ document.getElementById("libraryEyebrow").textContent=bangla?t.banglaEyebrow:t.arabicEyebrow;
+ document.getElementById("libraryTitle").textContent=bangla?t.bangla:t.arabic;
+ document.getElementById("librarySubtitle").textContent=bangla?t.banglaSub:t.arabicSub;
+ document.getElementById("emptyTitle").textContent=t.emptyTitle;
+ document.getElementById("emptyText").textContent=bangla?t.banglaEmpty:t.arabicEmpty;
+}
 document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
 document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");});
 if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}
