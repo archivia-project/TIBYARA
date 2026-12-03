@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"Amiri Quran";src:url("https://cdn.globalquran.com/fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:swap}</style>
 <style>
 :root{--bg:#f6f8f3;--surface:#fff;--text:#193b30;--muted:#718078;--primary:#205b43;--soft:#e9f0e9;--border:#e5ebe5;--gold:#c4a66b;--shadow:0 12px 35px rgba(25,59,48,.06)}
 body.dark{--bg:#101a16;--surface:#192720;--text:#edf4ee;--muted:#aab9ae;--primary:#b5d3bc;--soft:#253a2e;--border:#304137;--gold:#d5bc87;--shadow:0 12px 35px rgba(0,0,0,.14)}
@@ -39,7 +40,7 @@ body.dark .search{background:#20392b;border-color:#456b50;color:#edf4ee}body.dar
 .surah-item:hover,.surah-item.active{background:var(--soft);border-color:var(--border)}
 .surah-number{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--muted);flex-shrink:0}
 .surah-info{min-width:0;flex:1}.surah-info strong{display:block;font-size:13px}.surah-info small{color:var(--muted);font-size:11px}
-.surah-ar{font-family:"Amiri",serif;font-size:20px;color:var(--primary);direction:rtl}
+.surah-ar{font-family:"Amiri Quran","Amiri",serif;font-size:22px;color:var(--primary);direction:rtl}
 .reader{padding:clamp(18px,4vw,32px);min-height:470px}
 .reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:18px}
 .reader-title{display:flex;align-items:center;gap:12px}.surah-seal{width:45px;height:45px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:800}
@@ -62,7 +63,7 @@ body.dark .verse-card{background:linear-gradient(135deg,#1b2b22,#202f26);border-
 .verse-head{display:flex;justify-content:flex-end;margin-bottom:12px}
 .verse-number{min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:50%;border:1px solid #b9cdbd;background:#e6efe6;color:#205b43;font-size:12px;font-weight:800}
 body.dark .verse-number{background:#294333;border-color:#55745c;color:#d5e8d8}
-.verse-arabic{font-family:"Amiri",serif;font-size:clamp(29px,4vw,38px);line-height:2.05;text-align:right;direction:rtl;color:#205b43;font-weight:700;letter-spacing:0}
+.verse-arabic{font-family:"Amiri Quran","Amiri",serif;font-size:clamp(32px,4.4vw,42px);line-height:2.2;text-align:right;direction:rtl;color:#205b43;font-weight:700;letter-spacing:0}
 body.dark .verse-arabic{color:#9dc8a8}
 .verse-divider{height:1px;background:linear-gradient(90deg,transparent,#d8c59b,transparent);margin:14px 0}
 .verse-translation{font-family:"Noto Sans Bengali","DM Sans",sans-serif;font-size:15px;line-height:2.05;color:#80643a;font-weight:500}
@@ -70,11 +71,11 @@ body.dark .verse-translation{color:#e0c58f}
 .verse-translation[lang="en"]{font-family:"DM Sans",sans-serif;line-height:1.9}
 .reader-loading,.reader-error{padding:42px 12px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
 .reader-error{color:#9b684b}
-@media(max-width:520px){.verse-card{padding:16px}.verse-arabic{font-size:29px}.verse-translation{font-size:14px}}
+@media(max-width:520px){.verse-card{padding:16px}.verse-arabic{font-size:32px;line-height:2.25}.verse-translation{font-size:14px}}
 
 
 .basmala-heading{margin:22px 0 4px;padding:22px 16px 18px;text-align:center;border:1px solid #d8c59b;border-radius:16px;background:linear-gradient(135deg,#edf4ed,#f8f5e9)}
-.basmala-heading p{font-family:"Amiri",serif;font-size:clamp(31px,4.5vw,43px);line-height:1.9;color:#205b43;direction:rtl}
+.basmala-heading p{font-family:"Amiri Quran","Amiri",serif;font-size:clamp(34px,4.8vw,46px);line-height:2.1;color:#205b43;direction:rtl}
 .basmala-heading small{display:block;margin-top:5px;color:#8b744b;font-size:11px;letter-spacing:.3px}
 body.dark .basmala-heading{background:linear-gradient(135deg,#20392b,#302e22);border-color:#6d6246}
 body.dark .basmala-heading p{color:#a9d0b0}
