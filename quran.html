@@ -211,27 +211,25 @@ if(!response.ok)throw new Error("Quran API request failed");
 const payload=await response.json();
 if(payload.code!==200||!Array.isArray(payload.data)||payload.data.length!==2)throw new Error("Unexpected Quran response");
 const arabic=payload.data[0],translation=payload.data[1];
+const expectedEdition=lang==="bn"?"bn.bengali":"en.sahih";
+if(arabic.edition?.identifier!=="quran-uthmani"||translation.edition?.identifier!==expectedEdition)throw new Error("Unexpected Quran edition");
 if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
+const firstGlobalAyah=surahs.slice(0,surah.number-1).reduce((total,item)=>total+item.numberOfAyahs,0)+1;
+const normalizeArabic=value=>value.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\\s+/g,"");
+const firstAyahHasBasmala=surah.number!==1&&surah.number!==9&&normalizeArabic(arabic.ayahs[0]?.text||"").startsWith("بسماللهالرحمنالرحيم");
 const root=document.createElement("div");root.id="readingContent";root.className="verses";
 root.style.fontSize=readerFontSize+"%";
-if(surah.number!==1&&surah.number!==9){
+if(surah.number!==1&&surah.number!==9&&!firstAyahHasBasmala){
 const basmala=document.createElement("div");basmala.className="basmala-heading";
 const basmalaArabic=document.createElement("p");basmalaArabic.lang="ar";basmalaArabic.dir="rtl";basmalaArabic.textContent="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 basmala.appendChild(basmalaArabic);root.appendChild(basmala);
 }
 arabic.ayahs.forEach((ayah,index)=>{
 const translated=translation.ayahs[index];
-if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1)throw new Error("Ayah sequence mismatch");
-// Some Arabic edition responses may prefix the opening Bismillah to the first ayah.
-// For every surah except Al-Fatiha and At-Tawbah, keep it only in the separate heading.
-let arabicAyahText=ayah.text;
-if(index===0&&surah.number!==1&&surah.number!==9){
- const normalizedStart=arabicAyahText.normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\s+/g,"");
- if(normalizedStart.startsWith("بسماللهالرحمنالرحيم")){
-  arabicAyahText=arabicAyahText.trim().split(/\s+/).slice(4).join(" ");
-  if(!arabicAyahText)throw new Error("Opening Bismillah was present but the first ayah text was empty after separation");
- }
-}
+const expectedGlobalNumber=firstGlobalAyah+index;
+if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1||ayah.number!==expectedGlobalNumber||translated.number!==expectedGlobalNumber||!ayah.text||!translated.text)throw new Error("Ayah sequence or text validation failed");
+// Preserve the Arabic source exactly as returned. Never remove or rewrite Quranic words.
+const arabicAyahText=ayah.text;
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
@@ -242,7 +240,7 @@ card.append(head,arabicText,divider,translationText);root.appendChild(card);
 });
 if(currentRequest!==requestSequence)return;
 $("readingContent").replaceWith(root);
-$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Uthmani edition • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। সূরা আল-ফাতিহায় বিসমিল্লাহ ১ নম্বর আয়াত; সূরা আত-তাওবায় শুরুতে বিসমিল্লাহ নেই। অন্য সূরাগুলোর শুরুতে বিসমিল্লাহ আলাদা শিরোনাম হিসেবে দেখানো হয়, আয়াত নম্বর হিসেবে নয়।":"Arabic text: Uthmani edition • English translation: Saheeh International (en.sahih). In Al-Fatiha, Bismillah is Ayah 1; At-Tawbah begins without it. For other surahs, the opening Bismillah is shown separately and is not numbered as an ayah.";
+$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Tanzil-এর Uthmani edition (AlQuran Cloud API) • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। সূরা আল-ফাতিহায় বিসমিল্লাহ ১ নম্বর আয়াত; সূরা আত-তাওবায় শুরুতে বিসমিল্লাহ নেই। অন্য সূরায় API-এর প্রথম আয়াতে বিসমিল্লাহ থাকলে সেটি অপরিবর্তিত রাখা হয়, না থাকলে আলাদা শিরোনামে দেখানো হয়।":"Arabic text: Tanzil Uthmani edition (AlQuran Cloud API) • English translation: Saheeh International (en.sahih). In Al-Fatiha, Bismillah is Ayah 1; At-Tawbah begins without it. For other surahs, the source text is preserved unchanged; Bismillah is shown separately only when it is not already included in the first ayah.";
 applyReaderFont();
 }catch(error){
 if(currentRequest!==requestSequence)return;
