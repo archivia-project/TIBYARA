@@ -90,10 +90,8 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .artist-credit{display:inline-flex;align-items:center;gap:7px;margin:0 0 11px;padding:6px 10px;border:1px solid rgba(196,166,107,.48);border-radius:999px;background:linear-gradient(120deg,rgba(196,166,107,.13),rgba(110,146,117,.08));color:var(--primary);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.artist-credit::before{content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(196,166,107,.13)}
 .card-description{font-size:12px;color:var(--muted);margin:0 0 17px}
 .nasheed-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
-.play-nasheed,.audio-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
-.audio-nasheed{background:transparent;color:var(--primary);border-color:var(--gold)}
-.play-nasheed:hover,.audio-nasheed:hover{transform:translateY(-2px);opacity:.92}
-.audio-coming-soon{margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.7}
+.play-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
+.play-nasheed:hover{transform:translateY(-2px);opacity:.92}
 .premium-nasheed-card .video-frame{grid-column:1/-1}
 @media(max-width:620px){.premium-nasheed-card{grid-template-columns:1fr}.cover-art{min-height:185px}.premium-nasheed-card .video-caption{padding:19px}.premium-nasheed-card .video-frame{grid-column:auto}}
 .nasheed-list-card{display:grid;grid-template-columns:minmax(150px,.62fr) 1.38fr;overflow:hidden;margin-top:20px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
@@ -216,8 +214,6 @@ function cardMarkup(item,index,category){
  const artistAr=isArabic&&item.artistAr?'<span class="artist-script" lang="ar" dir="rtl">'+item.artistAr+'</span>':"";
  const description=lang==="bn"?(isArabic?"আরবি / উর্দু নাশিদ • নির্বাচিত সংগ্রহ":"বাংলা নাশিদ • নির্বাচিত সংগ্রহ"):(isArabic?"Arabic / Urdu Nasheed • Curated collection":"Bangla Nasheed • Curated collection");
  const play=lang==="bn"?"▶ নাশিদ শুনুন (ভিডিও)":"▶ Listen to Nasheed (Video)";
- const audio=lang==="bn"?"♫ নাশিদ শুনুন (অডিও)":"♫ Listen to Nasheed (Audio)";
- const coming=lang==="bn"?"এই নাশিদের অডিও ফাইল পরে যোগ করা হবে।":"Audio file will be added later.";
  const frameTitle=(item.latin||item.title).replace(/"/g,"");
  return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'">'+
   '<div class="cover-art '+(isArabic?"cover-arabic":"cover-bangla")+'"><span class="cover-brand">TIBYARA</span>'+
@@ -226,8 +222,7 @@ function cardMarkup(item,index,category){
   '<div class="video-caption"><span class="video-kicker">TIBYARA • '+(isArabic?"NASHEED":"BANGLA NASHEED")+'</span>'+
   '<h3 class="nasheed-title '+(isArabic?"arabic-title":"")+'">'+title+'</h3>'+
   '<p class="artist-credit">'+artist+artistAr+'</p><p class="card-description">'+description+'</p>'+
-  '<div class="nasheed-actions"><button class="play-nasheed" type="button" data-player="'+item.id+'-player">'+play+'</button><button class="audio-nasheed" type="button" data-audio-info="'+item.id+'-audio">'+audio+'</button></div>'+
-  '<p class="audio-coming-soon" id="'+item.id+'-audio" hidden>'+coming+'</p></div>'+
+  '<div class="nasheed-actions"><button class="play-nasheed" type="button" data-player="'+item.id+'-player">'+play+'</button></div></div>'+
   '<div class="video-frame" id="'+item.id+'-player" hidden><iframe src="https://www.youtube-nocookie.com/embed/'+item.video+'" title="'+frameTitle+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>';
 }
 function renderCategory(){
@@ -245,9 +240,6 @@ function renderCategory(){
   const player=document.getElementById(btn.dataset.player),opening=player.hidden;player.hidden=!opening;
   btn.textContent=opening?(lang==="bn"?"▲ প্লেয়ার বন্ধ করুন":"▲ Hide player"):(lang==="bn"?"▶ নাশিদ শুনুন (ভিডিও)":"▶ Listen to Nasheed (Video)");
   if(opening)player.scrollIntoView({behavior:"smooth",block:"nearest"});
- }));
- document.querySelectorAll(".audio-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
-  const info=document.getElementById(btn.dataset.audioInfo);info.hidden=!info.hidden;
  }));
  filterNasheeds();
 }
