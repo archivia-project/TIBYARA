@@ -88,8 +88,11 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .cover-index{position:absolute;right:24px;bottom:23px;font-size:11px;letter-spacing:2px;color:#789078}
 .premium-nasheed-card .video-caption{padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .card-description{font-size:12px;color:var(--muted);margin:0 0 17px}
-.play-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 17px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
-.play-nasheed:hover{transform:translateY(-2px);opacity:.92}
+.nasheed-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.play-nasheed,.audio-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
+.audio-nasheed{background:transparent;color:var(--primary);border-color:var(--gold)}
+.play-nasheed:hover,.audio-nasheed:hover{transform:translateY(-2px);opacity:.92}
+.audio-coming-soon{margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.7}
 .premium-nasheed-card .video-frame{grid-column:1/-1}
 @media(max-width:620px){.premium-nasheed-card{grid-template-columns:1fr}.cover-art{min-height:185px}.premium-nasheed-card .video-caption{padding:19px}.premium-nasheed-card .video-frame{grid-column:auto}}
 
@@ -149,7 +152,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
       <span class="video-kicker">TIBYARA • ARABIC NASHEED</span>
       <h3 class="nasheed-title arabic-title"><span lang="ar" dir="rtl">نشيد طويل الشوق</span><span class="title-english">Nasheed Taweel Alshawq</span></h3>
       <p class="card-description" data-bn="আরবি নাশিদ • নির্বাচিত সংগ্রহ" data-en="Arabic Nasheed • Curated collection">আরবি নাশিদ • নির্বাচিত সংগ্রহ</p>
-      <button class="play-nasheed" type="button" data-player="arabicPlayer" data-bn="▶ নাশিদ শুনুন" data-en="▶ Listen to Nasheed">▶ নাশিদ শুনুন</button>
+      <div class="nasheed-actions"><button class="play-nasheed" type="button" data-player="arabicPlayer" data-bn="▶ নাশিদ শুনুন (ভিডিও)" data-en="▶ Listen to Nasheed (Video)">▶ নাশিদ শুনুন (ভিডিও)</button><button class="audio-nasheed" type="button" data-audio-info="arabicAudioInfo" data-bn="♫ নাশিদ শুনুন (অডিও)" data-en="♫ Listen to Nasheed (Audio)">♫ নাশিদ শুনুন (অডিও)</button></div><p class="audio-coming-soon" id="arabicAudioInfo" hidden>এই নাশিদের অডিও ফাইল শিগগিরই যোগ করা হবে।<span lang="en"> Audio file coming soon.</span></p>
     </div>
     <div class="video-frame" id="arabicPlayer" hidden>
       <iframe src="https://www.youtube-nocookie.com/embed/o2W8_mvLuxU" title="TIBYARA Arabic Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -164,7 +167,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
       <span class="video-kicker">TIBYARA • BANGLA NASHEED</span>
       <h3 class="nasheed-title bangla-title" id="videoTitle">বৃষ্টি ঝরে আঁধার প্রান্তরে</h3>
       <p class="card-description" data-bn="বাংলা নাশিদ • নির্বাচিত সংগ্রহ" data-en="Bangla Nasheed • Curated collection">বাংলা নাশিদ • নির্বাচিত সংগ্রহ</p>
-      <button class="play-nasheed" type="button" data-player="banglaPlayer" data-bn="▶ নাশিদ শুনুন" data-en="▶ Listen to Nasheed">▶ নাশিদ শুনুন</button>
+      <div class="nasheed-actions"><button class="play-nasheed" type="button" data-player="banglaPlayer" data-bn="▶ নাশিদ শুনুন (ভিডিও)" data-en="▶ Listen to Nasheed (Video)">▶ নাশিদ শুনুন (ভিডিও)</button><button class="audio-nasheed" type="button" data-audio-info="banglaAudioInfo" data-bn="♫ নাশিদ শুনুন (অডিও)" data-en="♫ Listen to Nasheed (Audio)">♫ নাশিদ শুনুন (অডিও)</button></div><p class="audio-coming-soon" id="banglaAudioInfo" hidden>এই নাশিদের অডিও ফাইল শিগগিরই যোগ করা হবে।<span lang="en"> Audio file coming soon.</span></p>
     </div>
     <div class="video-frame" id="banglaPlayer" hidden>
       <iframe src="https://www.youtube-nocookie.com/embed/N_P3VbNvZ3Y" title="TIBYARA Bangla Nasheed 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -198,7 +201,7 @@ function renderLanguage(){
  document.getElementById("nasheedSearch").setAttribute("aria-label",t.searchPlaceholder);
  document.getElementById("searchEmpty").textContent=t.noResults;
  document.querySelectorAll("[data-bn][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
- document.querySelectorAll(".play-nasheed").forEach(btn=>{if(!btn.dataset.open)btn.textContent=btn.dataset[lang];});
+ document.querySelectorAll(".play-nasheed,.audio-nasheed").forEach(btn=>{if(!btn.dataset.open)btn.textContent=btn.dataset[lang];});
 
  if(activeCategory) renderCategory();
 }
@@ -218,6 +221,7 @@ function renderCategory(){
  filterNasheeds();
 }
 document.getElementById("nasheedSearch").addEventListener("input",filterNasheeds);
+document.querySelectorAll(".audio-nasheed").forEach(btn=>{btn.addEventListener("click",()=>{const info=document.getElementById(btn.dataset.audioInfo);info.hidden=!info.hidden;});});
 document.querySelectorAll(".play-nasheed").forEach(btn=>{
  btn.addEventListener("click",()=>{
   const player=document.getElementById(btn.dataset.player);
