@@ -81,8 +81,9 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .cover-arabic{background-image:radial-gradient(ellipse at 14% 20%,rgba(117,148,119,.2),transparent 40%),radial-gradient(ellipse at 88% 82%,rgba(117,148,119,.14),transparent 42%),linear-gradient(135deg,#eef1e6,#dce8dc 58%,#f3f0e5)}
 .cover-bangla{background-image:radial-gradient(ellipse at 12% 80%,rgba(117,148,119,.18),transparent 40%),radial-gradient(ellipse at 90% 18%,rgba(193,174,127,.18),transparent 40%),linear-gradient(135deg,#f1f0e4,#dfe9dc 58%,#e9eee2)}
 .cover-brand{font-size:11px;font-weight:800;letter-spacing:3px;color:#456b51}
-.cover-ornament{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);font-family:serif;font-size:76px;color:#78977a;opacity:.82;text-shadow:0 2px 12px rgba(255,255,255,.35)}
-.cover-bangla .cover-ornament{font-size:72px;letter-spacing:0}
+.cover-ornament{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:108px;height:108px;display:grid;place-items:center;color:#6e9275;opacity:.92;filter:drop-shadow(0 3px 8px rgba(255,255,255,.45))}
+.botanical-emblem svg{width:100%;height:100%;overflow:visible}
+.cover-bangla .cover-ornament{width:112px;height:112px}
 .cover-language{font-size:10px;letter-spacing:2.3px;font-weight:800;color:#607c62}
 .cover-index{position:absolute;right:24px;bottom:23px;font-size:11px;letter-spacing:2px;color:#789078}
 .premium-nasheed-card .video-caption{padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
@@ -141,7 +142,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
   <input class="nasheed-search" id="nasheedSearch" type="search" placeholder="নাশিদের নাম লিখে খুঁজুন..." aria-label="Search Nasheeds">
   <article class="video-card premium-nasheed-card" id="arabicVideo" hidden>
     <div class="cover-art cover-arabic">
-      <span class="cover-brand">TIBYARA</span><span class="cover-ornament" aria-hidden="true">❧</span>
+      <span class="cover-brand">TIBYARA</span><span class="cover-ornament botanical-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" xmlns="http://www.w3.org/2000/svg"><path d="M60 96 C58 74 62 48 60 22 M60 70 C43 68 31 57 25 43 C42 43 54 52 60 70 M60 56 C76 54 88 43 94 29 C77 29 66 39 60 56 M59 83 C45 82 35 75 29 64 C43 63 53 70 59 83 M61 83 C75 82 85 75 91 64 C77 63 67 70 61 83" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 22 C55 16 56 10 60 6 C64 10 65 16 60 22Z" fill="currentColor" opacity=".85"/></svg></span>
       <span class="cover-language">ARABIC NASHEED</span><span class="cover-index">01</span>
     </div>
     <div class="video-caption">
@@ -156,7 +157,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
   </article>
   <article class="video-card premium-nasheed-card" id="banglaVideo" hidden>
     <div class="cover-art cover-bangla">
-      <span class="cover-brand">TIBYARA</span><span class="cover-ornament" aria-hidden="true">❧</span>
+      <span class="cover-brand">TIBYARA</span><span class="cover-ornament botanical-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" role="presentation" xmlns="http://www.w3.org/2000/svg"><path d="M60 96 C58 74 62 48 60 22 M60 70 C43 68 31 57 25 43 C42 43 54 52 60 70 M60 56 C76 54 88 43 94 29 C77 29 66 39 60 56 M59 83 C45 82 35 75 29 64 C43 63 53 70 59 83 M61 83 C75 82 85 75 91 64 C77 63 67 70 61 83" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 22 C55 16 56 10 60 6 C64 10 65 16 60 22Z" fill="currentColor" opacity=".85"/></svg></span>
       <span class="cover-language">BANGLA NASHEED</span><span class="cover-index">01</span>
     </div>
     <div class="video-caption">
