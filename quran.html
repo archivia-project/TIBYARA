@@ -221,10 +221,20 @@ basmala.appendChild(basmalaArabic);root.appendChild(basmala);
 arabic.ayahs.forEach((ayah,index)=>{
 const translated=translation.ayahs[index];
 if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1)throw new Error("Ayah sequence mismatch");
+// Some Arabic edition responses may prefix the opening Bismillah to the first ayah.
+// For every surah except Al-Fatiha and At-Tawbah, keep it only in the separate heading.
+let arabicAyahText=ayah.text;
+if(index===0&&surah.number!==1&&surah.number!==9){
+ const normalizedStart=arabicAyahText.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/\\s+/g,"");
+ if(normalizedStart.startsWith("بسماللهالرحمنالرحيم")){
+  arabicAyahText=arabicAyahText.trim().split(/\\s+/).slice(4).join(" ");
+  if(!arabicAyahText)throw new Error("Opening Bismillah was present but the first ayah text was empty after separation");
+ }
+}
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
-const arabicText=document.createElement("p");arabicText.className="verse-arabic";arabicText.lang="ar";arabicText.dir="rtl";arabicText.textContent=ayah.text;
+const arabicText=document.createElement("p");arabicText.className="verse-arabic";arabicText.lang="ar";arabicText.dir="rtl";arabicText.textContent=arabicAyahText;
 const divider=document.createElement("div");divider.className="verse-divider";
 const translationText=document.createElement("p");translationText.className="verse-translation";translationText.lang=lang==="bn"?"bn":"en";translationText.dir="ltr";translationText.textContent=translated.text;
 card.append(head,arabicText,divider,translationText);root.appendChild(card);
