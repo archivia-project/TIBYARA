@@ -54,6 +54,24 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 footer strong{color:var(--primary);font-size:17px}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.panel{position:static}.surah-list{max-height:310px;grid-template-columns:repeat(2,minmax(0,1fr))}.reader{min-height:350px}}
 @media(max-width:520px){header{height:66px}.logo{font-size:21px}.back,.control{padding:8px 9px;font-size:11px}.intro{padding-top:22px}.surah-list{grid-template-columns:1fr 1fr}.surah-item{gap:7px;padding:8px 6px}.surah-ar{font-size:17px}.reader-title h2{font-size:17px}}
+
+/* Quran reading palette: deep forest Arabic, warm gold translation */
+.verses{display:grid;gap:15px;margin-top:22px}
+.verse-card{padding:20px 21px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,#fbfcf8,#f4f7ef);box-shadow:0 5px 18px rgba(24,66,46,.045)}
+body.dark .verse-card{background:linear-gradient(135deg,#1b2b22,#202f26);border-color:#34483a}
+.verse-head{display:flex;justify-content:flex-end;margin-bottom:12px}
+.verse-number{min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:50%;border:1px solid #b9cdbd;background:#e6efe6;color:#205b43;font-size:12px;font-weight:800}
+body.dark .verse-number{background:#294333;border-color:#55745c;color:#d5e8d8}
+.verse-arabic{font-family:"Amiri",serif;font-size:clamp(29px,4vw,38px);line-height:2.05;text-align:right;direction:rtl;color:#205b43;font-weight:700;letter-spacing:0}
+body.dark .verse-arabic{color:#9dc8a8}
+.verse-divider{height:1px;background:linear-gradient(90deg,transparent,#d8c59b,transparent);margin:14px 0}
+.verse-translation{font-family:"Noto Sans Bengali","DM Sans",sans-serif;font-size:15px;line-height:2.05;color:#80643a;font-weight:500}
+body.dark .verse-translation{color:#e0c58f}
+.verse-translation[lang="en"]{font-family:"DM Sans",sans-serif;line-height:1.9}
+.reader-loading,.reader-error{padding:42px 12px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.reader-error{color:#9b684b}
+@media(max-width:520px){.verse-card{padding:16px}.verse-arabic{font-size:29px}.verse-translation{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -89,8 +107,8 @@ footer strong{color:var(--primary);font-size:17px}
 <script>
 const bnNames=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়াহ","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়াহ","আল-হাদিদ","আল-মুজাদালাহ","আল-হাশর","আল-মুমতাহিনাহ","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
 const copy={
-bn:{eyebrow:"পবিত্র আল-কুরআন",title:"আল-কুরআন",subtitle:"পড়ুন, বুঝুন এবং হৃদয়ে ধারণ করুন",home:"← হোম",language:"English",heading:"সূরার তালিকা",count:"১১৪টি সূরা",search:"সূরা খুঁজুন...",fontLabel:"লেখার আকার",reader:"আল-কুরআন",readerSub:"একটি সূরা নির্বাচন করুন",mode:"আরবি + বাংলা অর্থ",emptyTitle:"আপনার পাঠ শুরু করুন",emptyText:"তালিকা থেকে একটি সূরা নির্বাচন করুন। আরবি সবসময় মূল অবস্থায় থাকবে এবং আপনার নির্বাচিত ভাষা অনুযায়ী অনুবাদ দেখানো হবে।",note:"সূরার তালিকা ও মৌলিক তথ্য AlQuran Cloud-এর Quran metadata থেকে লোড হয়। সম্পূর্ণ আয়াত ও অনুবাদ যুক্ত করার কাজ পরবর্তী ধাপে করা হবে।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব",loading:"সূরার তালিকা লোড হচ্ছে...",error:"সূরার তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",meccan:"মক্কী",medinan:"মাদানী",ayah:"আয়াত"},
-en:{eyebrow:"THE HOLY QURAN",title:"The Holy Quran",subtitle:"Read, reflect and understand",home:"← Home",language:"বাংলা",heading:"Surah Directory",count:"114 Surahs",search:"Search surah...",fontLabel:"Font size",reader:"The Holy Quran",readerSub:"Select a surah to begin",mode:"Arabic + English Translation",emptyTitle:"Begin your reading",emptyText:"Choose a surah from the list. The original Arabic will always remain visible, while the translation follows your selected language.",note:"The surah directory and basic metadata are loaded from AlQuran Cloud Quran metadata. Full verses and translations will be added in a later step.",footer:"A World of Islamic Knowledge",loading:"Loading surah directory...",error:"Could not load the surah directory. Check your internet connection and try again.",meccan:"Meccan",medinan:"Medinan",ayah:"Ayahs"}
+bn:{eyebrow:"পবিত্র আল-কুরআন",title:"আল-কুরআন",subtitle:"পড়ুন, বুঝুন এবং হৃদয়ে ধারণ করুন",home:"← হোম",language:"English",heading:"সূরার তালিকা",count:"১১৪টি সূরা",search:"সূরা খুঁজুন...",fontLabel:"লেখার আকার",reader:"আল-কুরআন",readerSub:"একটি সূরা নির্বাচন করুন",mode:"আরবি + বাংলা অর্থ",emptyTitle:"আপনার পাঠ শুরু করুন",emptyText:"তালিকা থেকে একটি সূরা নির্বাচন করুন। আরবি সবসময় মূল অবস্থায় থাকবে এবং আপনার নির্বাচিত ভাষা অনুযায়ী অনুবাদ দেখানো হবে।",note:"আরবি পাঠ ও নির্বাচিত ভাষার অনুবাদ AlQuran Cloud-এর নির্দিষ্ট edition থেকে একসাথে লোড হয়।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব",loading:"সূরার তালিকা লোড হচ্ছে...",error:"সূরার তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",meccan:"মক্কী",medinan:"মাদানী",ayah:"আয়াত"},
+en:{eyebrow:"THE HOLY QURAN",title:"The Holy Quran",subtitle:"Read, reflect and understand",home:"← Home",language:"বাংলা",heading:"Surah Directory",count:"114 Surahs",search:"Search surah...",fontLabel:"Font size",reader:"The Holy Quran",readerSub:"Select a surah to begin",mode:"Arabic + English Translation",emptyTitle:"Begin your reading",emptyText:"Choose a surah from the list. The original Arabic will always remain visible, while the translation follows your selected language.",note:"Arabic text and the selected translation are loaded together from verified AlQuran Cloud editions.",footer:"A World of Islamic Knowledge",loading:"Loading surah directory...",error:"Could not load the surah directory. Check your internet connection and try again.",meccan:"Meccan",medinan:"Medinan",ayah:"Ayahs"}
 };
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
 let surahs=[];
@@ -104,6 +122,8 @@ $("surahCount").textContent=t.count;$("readerHeading").textContent=t.reader;$("r
 $("translationMode").textContent=t.mode;$("fontLabel").textContent=t.fontLabel;$("emptyTitle").textContent=t.emptyTitle;$("emptyText").textContent=t.emptyText;
 $("accuracyNote").textContent=t.note;$("footerLine").textContent=t.footer;$("surahSearch").placeholder=t.search;
 }
+let selectedSurahNumber=null;
+let requestSequence=0;
 function renderSurahs(query=""){
 const t=copy[lang],list=$("surahList");list.innerHTML="";
 const normalize=value=>value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[\s\-’'_.]/g,"").replace(/[^\p{L}\p{N}]/gu,"");
@@ -127,12 +147,55 @@ btn.querySelector(".surah-ar").textContent=s.name;
 btn.addEventListener("click",()=>{
 document.querySelectorAll(".surah-item").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
+selectedSurahNumber=s.number;
 $("readerHeading").textContent=localName;
 $("readerSub").textContent=type+" • "+s.numberOfAyahs.toLocaleString(lang==="bn"?"bn-BD":"en-US")+" "+t.ayah+" • "+number;
+loadSurahVerses(s);
 });
 list.appendChild(btn);
 });
 }
+
+function showReaderMessage(kind,message){
+const box=document.createElement("div");box.className=kind==="error"?"reader-error":"reader-loading";box.textContent=message;
+$("readingContent").replaceWith(box);box.id="readingContent";
+}
+async function loadSurahVerses(surah){
+const currentRequest=++requestSequence;
+const t=copy[lang];
+showReaderMessage("loading",lang==="bn"?"আয়াত ও অনুবাদ লোড হচ্ছে...":"Loading verses and translation...");
+try{
+const edition=lang==="bn"?"bn.bengali":"en.sahih";
+const url="https://api.alquran.cloud/v1/surah/"+surah.number+"/editions/quran-uthmani,"+edition;
+const response=await fetch(url);
+if(!response.ok)throw new Error("Quran API request failed");
+const payload=await response.json();
+if(payload.code!==200||!Array.isArray(payload.data)||payload.data.length!==2)throw new Error("Unexpected Quran response");
+const arabic=payload.data[0],translation=payload.data[1];
+if(!Array.isArray(arabic.ayahs)||!Array.isArray(translation.ayahs)||arabic.ayahs.length!==surah.numberOfAyahs||translation.ayahs.length!==surah.numberOfAyahs)throw new Error("Ayah count mismatch");
+const root=document.createElement("div");root.id="readingContent";root.className="verses";
+root.style.fontSize=readerFontSize+"%";
+arabic.ayahs.forEach((ayah,index)=>{
+const translated=translation.ayahs[index];
+if(!translated||translated.numberInSurah!==ayah.numberInSurah)throw new Error("Ayah sequence mismatch");
+const card=document.createElement("article");card.className="verse-card";
+const head=document.createElement("div");head.className="verse-head";
+const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
+const arabicText=document.createElement("p");arabicText.className="verse-arabic";arabicText.lang="ar";arabicText.dir="rtl";arabicText.textContent=ayah.text;
+const divider=document.createElement("div");divider.className="verse-divider";
+const translationText=document.createElement("p");translationText.className="verse-translation";translationText.lang=lang==="bn"?"bn":"en";translationText.dir="ltr";translationText.textContent=translated.text;
+card.append(head,arabicText,divider,translationText);root.appendChild(card);
+});
+if(currentRequest!==requestSequence)return;
+$("readingContent").replaceWith(root);
+$("accuracyNote").textContent=lang==="bn"?"আরবি পাঠ: Uthmani edition • বাংলা অনুবাদ: মুহিউদ্দীন খান (bn.bengali)। অনুবাদটি অর্থের ব্যাখ্যা; আরবি মূল পাঠের বিকল্প নয়।":"Arabic text: Uthmani edition • English translation: Saheeh International (en.sahih). A translation is an interpretation of meaning, not a replacement for the Arabic original.";
+applyReaderFont();
+}catch(error){
+if(currentRequest!==requestSequence)return;
+showReaderMessage("error",lang==="bn"?"এই মুহূর্তে আয়াত লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। কোনো অসম্পূর্ণ বা ভুল পাঠ দেখানো হয়নি।":"Verses could not be loaded right now. Check your internet connection and try again. No incomplete text has been displayed.");
+}
+}
+
 async function loadSurahs(){
 $("surahList").textContent=copy[lang].loading;
 try{
@@ -144,7 +207,7 @@ surahs=payload.data;
 renderSurahs($("surahSearch").value);
 }catch(error){$("surahList").textContent=copy[lang].error;}
 }
-$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value)});
+$("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);setText();renderSurahs($("surahSearch").value);if(selectedSurahNumber){const chosen=surahs.find(s=>s.number===selectedSurahNumber);if(chosen){$("readerHeading").textContent=lang==="bn"?bnNames[chosen.number-1]:chosen.englishName;loadSurahVerses(chosen);}}});
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");document.querySelector('meta[name="theme-color"]').content=dark?"#101a16":"#f6f8f3"});
 $("surahSearch").addEventListener("input",e=>renderSurahs(e.target.value));
 if(localStorage.getItem("tibyara-theme")==="dark"){$("themeBtn").textContent="☀";document.body.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#101a16"}
