@@ -228,7 +228,25 @@ const translated=translation.ayahs[index];
 const expectedGlobalNumber=firstGlobalAyah+index;
 if(!translated||translated.numberInSurah!==ayah.numberInSurah||ayah.numberInSurah!==index+1||ayah.number!==expectedGlobalNumber||translated.number!==expectedGlobalNumber||!ayah.text||!translated.text)throw new Error("Ayah sequence or text validation failed");
 // For surahs with a separate opening Bismillah, move it out of the first ayah display if the API includes it there.
-const arabicAyahText=ayah.text; // Preserve the API Uthmani ayah text exactly as supplied.
+let arabicAyahText=ayah.text;
+if(showSeparateBasmala&&index===0){
+ // Remove the opening Bismillah from the first ayah only when the API includes it.
+ // Normalize Arabic diacritics for matching, but keep the original remaining Uthmani text unchanged.
+ const rawStart=arabicAyahText.length-arabicAyahText.trimStart().length;
+ const source=arabicAyahText.slice(rawStart);
+ let normalized="",rawEnds=[];
+ for(let offset=0;offset<source.length;){
+  const character=String.fromCodePoint(source.codePointAt(offset));
+  const end=offset+character.length;
+  const plain=character.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,"").replace(/[ٱأإآ]/g,"ا");
+  for(const part of plain){normalized+=part;rawEnds.push(end);}
+  offset=end;
+ }
+ const basmala="بسم الله الرحمن الرحيم";
+ if(normalized.startsWith(basmala)&&(!normalized[basmala.length]||/\\s/u.test(normalized[basmala.length]))){
+  arabicAyahText=arabicAyahText.slice(rawStart+rawEnds[basmala.length-1]).trimStart();
+ }
+}
 const card=document.createElement("article");card.className="verse-card";
 const head=document.createElement("div");head.className="verse-head";
 const number=document.createElement("span");number.className="verse-number";number.textContent=ayah.numberInSurah.toLocaleString(lang==="bn"?"bn-BD":"en-US");head.appendChild(number);
