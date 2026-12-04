@@ -238,12 +238,12 @@ if(showSeparateBasmala&&index===0){
  for(let offset=0;offset<source.length;){
   const character=String.fromCodePoint(source.codePointAt(offset));
   const end=offset+character.length;
-  const plain=character.normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,"").replace(/[ٱأإآ]/g,"ا");
+  const plain=character.normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/[ٱأإآ]/g,"ا");
   for(const part of plain){normalized+=part;rawEnds.push(end);}
   offset=end;
  }
  const basmala="بسم الله الرحمن الرحيم";
- if(normalized.startsWith(basmala)&&(!normalized[basmala.length]||/\\s/u.test(normalized[basmala.length]))){
+ if(normalized.startsWith(basmala)&&(!normalized[basmala.length]||/\s/u.test(normalized[basmala.length]))){
   arabicAyahText=arabicAyahText.slice(rawStart+rawEnds[basmala.length-1]).trimStart();
  }
 }
