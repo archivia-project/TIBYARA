@@ -421,7 +421,7 @@ function cardMarkup(item,index,category){
  const artistAr=isArabic&&item.artistAr?'<span class="artist-script" lang="ar" dir="rtl">'+item.artistAr+'</span>':"";
  const description=lang==="bn"?(isArabic?"আরবি / উর্দু নাশিদ • নির্বাচিত সংগ্রহ":"বাংলা নাশিদ • নির্বাচিত সংগ্রহ"):(isArabic?"Arabic / Urdu Nasheed • Curated collection":"Bangla Nasheed • Curated collection");
  const play=lang==="bn"?"▶ নাশিদ দেখুন (ভিডিও)":"▶ Watch Nasheed (Video)";
- const audio=lang==="bn"?"♫ অডিও চালান":"♫ Play Audio";
+ const audio=lang==="bn"?"অডিও চালান":"Play Audio";
  const frameTitle=(item.latin||item.title).replace(/"/g,"");
  return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'">'+
   '<div class="cover-art '+(isArabic?"cover-arabic":"cover-bangla")+'"><span class="cover-brand">TIBYARA</span>'+
