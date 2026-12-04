@@ -114,6 +114,14 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .play-nasheed,.audio-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
 .audio-nasheed{background:transparent;color:var(--primary);border-color:var(--gold)}
 .play-nasheed:hover,.audio-nasheed:hover{transform:translateY(-2px);opacity:.92}
+.video-nasheed{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 21px;border:1px solid rgba(211,183,125,.78);border-radius:12px;background:linear-gradient(135deg,#285b40 0%,#17432f 58%,#102f22 100%);color:#fff;font-size:12px;font-weight:800;letter-spacing:.25px;box-shadow:0 7px 18px rgba(25,75,48,.2),inset 0 1px rgba(255,255,255,.16);transition:transform .22s,box-shadow .22s,border-color .22s,filter .22s}
+.video-nasheed:before{content:"";width:7px;height:7px;border-radius:50%;background:#e2c98f;box-shadow:0 0 0 4px rgba(226,201,143,.14)}
+.video-nasheed:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.09);border-radius:9px;pointer-events:none}
+.video-nasheed:hover{transform:translateY(-3px);border-color:#e2c98f;box-shadow:0 12px 25px rgba(25,75,48,.28),0 0 0 3px rgba(196,166,107,.1),inset 0 1px rgba(255,255,255,.2);filter:brightness(1.08)}
+.video-nasheed:active{transform:translateY(-1px)}
+.video-nasheed:focus-visible{outline:3px solid rgba(196,166,107,.48);outline-offset:3px}
+body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#193728);box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.15)}
+
 .audio-coming-soon{margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.7}
 .premium-nasheed-card .video-frame{grid-column:1/-1}
 @media(max-width:620px){.premium-nasheed-card{grid-template-columns:1fr}.cover-art{min-height:185px}.premium-nasheed-card .video-caption{padding:19px}.premium-nasheed-card .video-frame{grid-column:auto}}
