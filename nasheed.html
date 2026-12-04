@@ -68,7 +68,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .audio-skip small{position:absolute;font-size:8px;font-weight:800;left:50%;top:53%;transform:translate(-50%,-50%);color:#f1f5ed}
 .audio-volume-row{display:flex;align-items:center;gap:12px;color:#c9d4c8;font-size:10px;letter-spacing:1px}
 .audio-volume-row input{width:100%;max-width:150px;height:4px}
-.video-player-shell{width:min(900px,100%);padding:26px}.video-track-info{text-align:left;margin:20px 0 14px}.premium-video{display:block;width:100%;max-height:min(62vh,620px);aspect-ratio:16/9;background:#050b07;border:1px solid rgba(211,183,125,.35);border-radius:16px;object-fit:contain}.video-player-shell .player-footnote{text-align:center}@media(max-width:520px){.video-player-shell{padding:22px 15px}.premium-video{border-radius:11px}}
+.video-player-overlay{padding:clamp(10px,2.2vw,28px);background:radial-gradient(ellipse at 50% 0%,rgba(49,100,65,.28),transparent 48%),rgba(2,10,6,.94);backdrop-filter:blur(18px)}.video-player-shell{display:block!important;width:min(1180px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(18px,3vw,34px);border:1px solid rgba(211,183,125,.48);border-radius:26px;background:radial-gradient(ellipse at 50% 0%,rgba(76,125,88,.34),transparent 48%),linear-gradient(155deg,#172b20,#07120c 78%);box-shadow:0 35px 120px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.06);text-align:left}.video-brandbar{padding-right:52px;margin-bottom:clamp(15px,2.2vw,24px)}.video-brandbar .player-brand{display:inline-flex;align-items:center;gap:8px}.video-brandbar .player-brand-leaf{width:34px;height:34px;color:#c9d9b8;filter:drop-shadow(0 2px 9px rgba(183,211,157,.25))}.video-brandbar .player-brand span{color:#d3b77d}.video-player-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 2px 14px}.video-player-heading .player-kicker{color:#d8c18e;font-size:9px;letter-spacing:2px;font-weight:800}.video-player-heading h2{margin:5px 0 0;font-size:clamp(17px,2.2vw,25px);color:#f3f5ed}.video-player-heading p{margin:0 0 3px;color:#b9c9b8;font-size:12px}.video-stage{padding:8px;border:1px solid rgba(211,183,125,.42);border-radius:20px;background:linear-gradient(135deg,rgba(211,183,125,.12),rgba(255,255,255,.025));box-shadow:0 18px 50px rgba(0,0,0,.32)}.premium-video{display:block;width:100%;height:auto;max-height:calc(100dvh - 210px);min-height:220px;aspect-ratio:16/9;background:#020704;border:1px solid rgba(255,255,255,.08);border-radius:13px;object-fit:contain}.video-player-footer{display:flex;justify-content:space-between;gap:12px;margin:14px 3px 0;color:#9eaf9f;font-size:9px;letter-spacing:.8px}.video-player-footer span:first-child{color:#d4bd89;font-weight:800}@media(max-width:620px){.video-player-shell{padding:18px 13px;border-radius:19px}.video-brandbar{padding-bottom:12px;margin-bottom:13px}.video-brandbar .player-brand{font-size:20px}.video-player-heading{display:block}.video-player-heading p{margin-top:6px}.video-stage{padding:4px;border-radius:13px}.premium-video{min-height:180px;max-height:66vh;border-radius:9px}.video-player-footer{flex-direction:column;gap:5px;font-size:8px}}
 @media(max-width:480px){.player-brand{font-size:19px}.player-brand-tag{font-size:7px}.audio-main-controls{gap:9px}.audio-play-toggle{width:58px;height:58px}.audio-track-step{width:34px;height:34px}}
 @media(max-width:480px){.audio-player-shell{padding:25px 19px;border-radius:23px}.player-cover{margin:23px auto 19px}.player-track-info h2{font-size:19px}}
 .category-library{max-width:900px;margin:4px auto 35px;padding:clamp(22px,5vw,38px);background:var(--surface);border:1px solid var(--border);border-radius:21px;box-shadow:var(--shadow);min-height:320px}
@@ -277,10 +277,10 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 <div class="audio-player-overlay video-player-overlay" id="videoPlayerOverlay" hidden role="dialog" aria-modal="true" aria-label="TIBYARA Video Player">
   <div class="audio-player-shell video-player-shell">
     <button class="audio-player-close" type="button" onclick="closeVideoPlayer()" aria-label="Close video player">×</button>
-    <div class="player-brandbar"><a class="player-brand" href="./index.html">TIBYARA<span>.</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
-    <div class="player-track-info video-track-info"><div class="player-kicker">NOW PLAYING</div><h2 id="videoTrackTitle">Nasheed</h2><p id="videoTrackArtist">Artist</p></div>
-    <video id="premiumVideo" class="premium-video" controls playsinline preload="metadata"></video>
-    <div class="player-footnote">A peaceful viewing experience · TIBYARA</div>
+    <div class="player-brandbar video-brandbar"><a class="player-brand" href="./index.html"><svg class="player-brand-leaf" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TIBY<span>ARA</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
+    <div class="video-player-heading"><div class="player-kicker">NOW PLAYING · TIBYARA VIDEO</div><h2 id="videoTrackTitle">Nasheed</h2><p id="videoTrackArtist">Artist</p></div>
+    <div class="video-stage"><video id="premiumVideo" class="premium-video" controls playsinline preload="metadata"></video></div>
+    <div class="video-player-footer"><span>✦ CURATED NASHEED COLLECTION</span><span> A peaceful viewing experience · TIBYARA</span></div>
   </div>
 </div>
 </main>
@@ -292,11 +292,12 @@ const labels={
 };
 const nasheeds = {
  bn: [
+  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",videoFile:"./assets/video/bristi-jhore-adhar-prantore-full-version-mir-mumin-brsstti-jhre-aandhaar-praantre-miir-mumin-ytmp4.savetube.vip.mp4",audio:"./assets/audio/Bristi jhore adhar prantore  Full Version  Mir Mumin  বৃষ্টি ঝরে আঁধার প্রান্তরে  মীর মুমিন.mp3",search:"brishti jhore adhare prantore"},
   {id:"fulbagicha",title:"থাকবো পড়ে ফুল বাগিচায়",artist:"Mir Mumin",video:"l_wAFpf9_Ls",search:"thakbo pore phul bagichay"},
   {id:"raat",title:"কত রাত উবে গেছে জীবনের হায়",artist:"Hujaifa",video:"7BkpQeGzND0",search:"koto rat ube geche jiboner hay"},
   {id:"sukh",title:"যেখানে সুখের নেইকো শেষ",artist:"Mir Mumin",video:"UVhycZ7DNno",search:"jekhane sukher neiko shesh"},
   {id:"umar",title:"আমরা সবাই কেন উমার হইনা?",artist:"Rifat Ahmed",video:"4Js426_d4lU",search:"amra shobai keno umar hoina"},
-  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",videoFile:"./assets/video/bristi-jhore-adhar-prantore-full-version-mir-mumin-brsstti-jhre-aandhaar-praantre-miir-mumin-ytmp4.savetube.vip.mp4",audio:"./assets/audio/Bristi jhore adhar prantore  Full Version  Mir Mumin  বৃষ্টি ঝরে আঁধার প্রান্তরে  মীর মুমিন.mp3",search:"brishti jhore adhare prantore"}
+  
  ],
  ar: [
   {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",video:"sG_qlhDSrWQ",search:"haza salam"},
