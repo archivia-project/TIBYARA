@@ -7,8 +7,9 @@ import {onAuthStateChanged,updateProfile,sendEmailVerification,updatePassword,Em
  const providers=()=>currentUser?.providerData?.map(p=>p.providerId)||[];
  const hasPassword=()=>providers().includes("password");
  const theme=()=>{const dark=localStorage.getItem("tibyara-theme")==="dark";document.body.classList.toggle("dark",dark);const b=$("themeBtn");if(b)b.textContent=dark?"☀":"☾";};
- $("themeBtn")?.addEventListener("click",()=>{localStorage.setItem("tibyara-theme",document.body.classList.contains("dark")?"light":"dark");theme();});theme();
- $("langBtn")?.addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-bn]").forEach(el=>el.textContent=el.dataset[lang]);$("langBtn").textContent=lang==="en"?"বাংলা":"English";localStorage.setItem("tibyara-language",lang);});
+ const applyLanguage=()=>{document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-bn]").forEach(el=>el.textContent=el.dataset[lang]);$("langBtn").textContent=lang==="en"?"বাংলা":"English";};
+ $("themeBtn")?.addEventListener("click",()=>{localStorage.setItem("tibyara-theme",document.body.classList.contains("dark")?"light":"dark");theme();});theme();applyLanguage();
+ $("langBtn")?.addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";applyLanguage();localStorage.setItem("tibyara-language",lang);});
  onAuthStateChanged(auth,user=>{
   if(!user){location.replace("./login.html");return;}
   currentUser=user;
