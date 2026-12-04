@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8f3"><meta name="description" content="Manage your TIBYARA account.">
+<title>My Account | TIBYARA</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f3;--surface:#fff;--text:#193b30;--muted:#718078;--primary:#205b43;--soft:#e9f0e9;--border:#e5ebe5;--gold:#c4a66b;--shadow:0 18px 50px rgba(25,59,48,.07)}
+body.dark{--bg:#101a16;--surface:#192720;--text:#edf4ee;--muted:#aab9ae;--primary:#b5d3bc;--soft:#253a2e;--border:#304137;--gold:#d5bc87;--shadow:0 18px 50px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans","Noto Sans Bengali",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+header{height:72px;background:var(--surface);border-bottom:1px solid var(--border)}.nav{width:min(1040px,92%);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:800;letter-spacing:1px;color:var(--primary)}.logo span{color:var(--gold)}.actions{display:flex;gap:8px}.control{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:9px 12px;font-size:12px;font-weight:700}
+main{width:min(900px,92%);margin:48px auto 70px}.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:var(--gold)}h1{font-size:clamp(30px,5vw,44px);margin:10px 0 8px}.lead{color:var(--muted);line-height:1.7;margin:0 0 25px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:clamp(20px,4vw,30px);box-shadow:var(--shadow);margin:16px 0}.profile-head{display:flex;align-items:center;gap:17px}.avatar{width:62px;height:62px;border-radius:18px;background:var(--soft);display:grid;place-items:center;color:var(--primary);font-size:25px;font-weight:800}.profile-head h2{margin:0 0 5px;font-size:20px}.muted{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.status{margin-top:17px;padding:12px 14px;border-radius:11px;background:var(--soft);border:1px solid var(--border);font-size:13px;line-height:1.6;display:none}.status.show{display:block}.status.error{border-color:#d99a91;color:#a33d31}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin:0 0 14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input{width:100%;height:45px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,166,107,.12)}h2.section-title{font-size:17px;margin:0 0 18px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--primary);color:#fff;font-size:12px;font-weight:800}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--soft);color:var(--primary);border:1px solid var(--border)}.btn.danger{background:#9b3932}.actions-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}.meta div{padding:13px;border-radius:11px;background:var(--soft)}.meta small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.meta strong{font-size:13px;overflow-wrap:anywhere}.danger-zone{border-color:rgba(170,65,55,.35)}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header{height:65px}.logo{font-size:21px}.control{padding:8px 9px}main{margin-top:32px}.grid,.meta{grid-template-columns:1fr}.profile-head{align-items:flex-start}}
+</style>
+<script type="module" src="./account.js"></script>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="./index.html">TIBY<span>ARA</span></a><div class="actions"><a class="control" href="./index.html" data-en="← Home" data-bn="← হোম">← Home</a><button class="control" id="langBtn" type="button">বাংলা</button><button class="control" id="themeBtn" type="button" aria-label="Toggle theme">☾</button></div></div></header>
+<main>
+<div class="eyebrow">TIBYARA • PERSONAL SPACE</div><h1 data-en="My Account" data-bn="আমার অ্যাকাউন্ট">My Account</h1><p class="lead" data-en="Manage your profile and account security." data-bn="আপনার প্রোফাইল ও অ্যাকাউন্টের নিরাপত্তা পরিচালনা করুন।">Manage your profile and account security.</p>
+<section class="panel">
+<div class="profile-head"><div class="avatar" id="avatar">T</div><div><h2 id="displayName">Loading account…</h2><div class="muted" id="emailText">Please wait</div></div></div>
+<div class="status" id="mainStatus" role="status" aria-live="polite"></div>
+<div class="meta"><div><small data-en="EMAIL STATUS" data-bn="ইমেইল অবস্থা">EMAIL STATUS</small><strong id="verifyState">—</strong></div><div><small data-en="MEMBER SINCE" data-bn="সদস্য হওয়ার তারিখ">MEMBER SINCE</small><strong id="memberSince">—</strong></div></div>
+<div class="actions-row" id="verificationActions" hidden><button class="btn secondary" id="resendVerification" type="button" data-en="Send verification email" data-bn="ভেরিফিকেশন ইমেইল পাঠান">Send verification email</button></div>
+</section>
+<section class="panel"><h2 class="section-title" data-en="Profile details" data-bn="প্রোফাইলের তথ্য">Profile details</h2>
+<form id="profileForm"><div class="field"><label for="fullName" data-en="Display name" data-bn="নাম">Display name</label><input id="fullName" maxlength="80" autocomplete="name" required></div><div class="field"><label data-en="Email address" data-bn="ইমেইল ঠিকানা">Email address</label><input id="profileEmail" type="email" disabled></div><button class="btn" type="submit" data-en="Save profile" data-bn="প্রোফাইল সংরক্ষণ">Save profile</button></form>
+</section>
+<section class="panel"><h2 class="section-title" data-en="Change password" data-bn="পাসওয়ার্ড পরিবর্তন">Change password</h2>
+<form id="passwordForm"><div class="grid"><div class="field"><label for="currentPassword" data-en="Current password" data-bn="বর্তমান পাসওয়ার্ড">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" minlength="6" required></div><div class="field"><label for="newPassword" data-en="New password" data-bn="নতুন পাসওয়ার্ড">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="6" required></div></div><button class="btn" type="submit" data-en="Update password" data-bn="পাসওয়ার্ড আপডেট">Update password</button></form>
+<p class="muted" id="passwordNote" style="margin:12px 0 0" data-en="For Google-only accounts, manage your password through your Google account." data-bn="শুধু Google দিয়ে তৈরি অ্যাকাউন্টের পাসওয়ার্ড Google Account থেকে পরিচালনা করুন।">For Google-only accounts, manage your password through your Google account.</p>
+</section>
+<section class="panel"><h2 class="section-title" data-en="Session" data-bn="অ্যাকাউন্ট সেশন">Session</h2><button class="btn secondary" id="logoutBtn" type="button" data-en="Sign out" data-bn="লগআউট">Sign out</button></section>
+<section class="panel danger-zone"><h2 class="section-title" data-en="Delete account" data-bn="অ্যাকাউন্ট মুছে ফেলুন">Delete account</h2><p class="muted" data-en="This permanently deletes your Firebase Authentication account. This action cannot be undone." data-bn="এতে আপনার Firebase Authentication অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে। এই কাজ ফিরিয়ে নেওয়া যাবে না।">This permanently deletes your Firebase Authentication account. This action cannot be undone.</p><div class="actions-row"><button class="btn danger" id="deleteAccountBtn" type="button" data-en="Delete my account" data-bn="আমার অ্যাকাউন্ট মুছুন">Delete my account</button></div></section>
+</main><footer>A World of Islamic Knowledge • TIBYARA</footer>
+</body></html>
