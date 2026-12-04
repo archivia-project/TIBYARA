@@ -68,6 +68,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .audio-skip small{position:absolute;font-size:8px;font-weight:800;left:50%;top:53%;transform:translate(-50%,-50%);color:#f1f5ed}
 .audio-volume-row{display:flex;align-items:center;gap:12px;color:#c9d4c8;font-size:10px;letter-spacing:1px}
 .audio-volume-row input{width:100%;max-width:150px;height:4px}
+.video-player-shell{width:min(900px,100%);padding:26px}.video-track-info{text-align:left;margin:20px 0 14px}.premium-video{display:block;width:100%;max-height:min(62vh,620px);aspect-ratio:16/9;background:#050b07;border:1px solid rgba(211,183,125,.35);border-radius:16px;object-fit:contain}.video-player-shell .player-footnote{text-align:center}@media(max-width:520px){.video-player-shell{padding:22px 15px}.premium-video{border-radius:11px}}
 @media(max-width:480px){.player-brand{font-size:19px}.player-brand-tag{font-size:7px}.audio-main-controls{gap:9px}.audio-play-toggle{width:58px;height:58px}.audio-track-step{width:34px;height:34px}}
 @media(max-width:480px){.audio-player-shell{padding:25px 19px;border-radius:23px}.player-cover{margin:23px auto 19px}.player-track-info h2{font-size:19px}}
 .category-library{max-width:900px;margin:4px auto 35px;padding:clamp(22px,5vw,38px);background:var(--surface);border:1px solid var(--border);border-radius:21px;box-shadow:var(--shadow);min-height:320px}
@@ -273,6 +274,15 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
     <div class="player-footnote">A peaceful listening experience · TIBYARA</div>
   </div>
 </div>
+<div class="audio-player-overlay video-player-overlay" id="videoPlayerOverlay" hidden role="dialog" aria-modal="true" aria-label="TIBYARA Video Player">
+  <div class="audio-player-shell video-player-shell">
+    <button class="audio-player-close" type="button" onclick="closeVideoPlayer()" aria-label="Close video player">×</button>
+    <div class="player-brandbar"><a class="player-brand" href="./index.html">TIBYARA<span>.</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
+    <div class="player-track-info video-track-info"><div class="player-kicker">NOW PLAYING</div><h2 id="videoTrackTitle">Nasheed</h2><p id="videoTrackArtist">Artist</p></div>
+    <video id="premiumVideo" class="premium-video" controls playsinline preload="metadata"></video>
+    <div class="player-footnote">A peaceful viewing experience · TIBYARA</div>
+  </div>
+</div>
 </main>
 <footer><strong>TIBYARA</strong><p id="footerLine">A World of Islamic Knowledge</p></footer>
 <script>
@@ -286,7 +296,7 @@ const nasheeds = {
   {id:"raat",title:"কত রাত উবে গেছে জীবনের হায়",artist:"Hujaifa",video:"7BkpQeGzND0",search:"koto rat ube geche jiboner hay"},
   {id:"sukh",title:"যেখানে সুখের নেইকো শেষ",artist:"Mir Mumin",video:"UVhycZ7DNno",search:"jekhane sukher neiko shesh"},
   {id:"umar",title:"আমরা সবাই কেন উমার হইনা?",artist:"Rifat Ahmed",video:"4Js426_d4lU",search:"amra shobai keno umar hoina"},
-  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",audio:"./assets/audio/Bristi jhore adhar prantore  Full Version  Mir Mumin  বৃষ্টি ঝরে আঁধার প্রান্তরে  মীর মুমিন.mp3",search:"brishti jhore adhare prantore"}
+  {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",videoFile:"./assets/video/bristi-jhore-adhar-prantore-full-version-mir-mumin-brsstti-jhre-aandhaar-praantre-miir-mumin-ytmp4.savetube.vip.mp4",audio:"./assets/audio/Bristi jhore adhar prantore  Full Version  Mir Mumin  বৃষ্টি ঝরে আঁধার প্রান্তরে  মীর মুমিন.mp3",search:"brishti jhore adhare prantore"}
  ],
  ar: [
   {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",video:"sG_qlhDSrWQ",search:"haza salam"},
@@ -370,6 +380,17 @@ function changeAudioTrack(direction){
  const next=(current+direction+tracks.length)%tracks.length;
  openAudioPlayer(tracks[next]);
 }
+function openVideoPlayer(item){
+ const overlay=document.getElementById("videoPlayerOverlay"),video=document.getElementById("premiumVideo");
+ document.getElementById("videoTrackTitle").textContent=item.title+(item.latin?" · "+item.latin:"");
+ document.getElementById("videoTrackArtist").textContent=item.artist;
+ video.pause();video.src=item.videoFile;video.load();overlay.hidden=false;document.body.style.overflow="hidden";
+ video.play().catch(()=>{});
+}
+function closeVideoPlayer(){
+ const overlay=document.getElementById("videoPlayerOverlay"),video=document.getElementById("premiumVideo");
+ video.pause();video.removeAttribute("src");video.load();overlay.hidden=true;document.body.style.overflow="";
+}
 function closeAudioPlayer(){
  const overlay=document.getElementById("audioPlayerOverlay"),audio=document.getElementById("premiumAudio");
  audio.pause();audio.removeAttribute("src");audio.load();overlay.hidden=true;document.body.style.overflow="";
@@ -382,7 +403,7 @@ function cardMarkup(item,index,category){
  const artist=lang==="bn"?"শিল্পী · "+item.artist:"ARTIST · "+item.artist;
  const artistAr=isArabic&&item.artistAr?'<span class="artist-script" lang="ar" dir="rtl">'+item.artistAr+'</span>':"";
  const description=lang==="bn"?(isArabic?"আরবি / উর্দু নাশিদ • নির্বাচিত সংগ্রহ":"বাংলা নাশিদ • নির্বাচিত সংগ্রহ"):(isArabic?"Arabic / Urdu Nasheed • Curated collection":"Bangla Nasheed • Curated collection");
- const play=lang==="bn"?"▶ নাশিদ শুনুন (ভিডিও)":"▶ Listen to Nasheed (Video)";
+ const play=lang==="bn"?"▶ নাশিদ দেখুন (ভিডিও)":"▶ Watch Nasheed (Video)";
  const audio=lang==="bn"?"♫ অডিও চালান":"♫ Play Audio";
  const frameTitle=(item.latin||item.title).replace(/"/g,"");
  return '<article class="video-card nasheed-list-card" data-nasheed-id="'+item.id+'">'+
@@ -392,8 +413,8 @@ function cardMarkup(item,index,category){
   '<div class="video-caption"><span class="video-kicker">TIBYARA • '+(isArabic?"NASHEED":"BANGLA NASHEED")+'</span>'+
   '<h3 class="nasheed-title '+(isArabic?"arabic-title":"")+'">'+title+'</h3>'+
   '<p class="artist-credit">'+artist+artistAr+'</p><p class="card-description">'+description+'</p>'+
-  '<div class="nasheed-actions">'+(activeFormat==="audio"?'<button class="audio-nasheed" type="button" data-audio-track="'+item.id+'">'+audio+'</button>':'<button class="play-nasheed" type="button" data-player="'+item.id+'-player">'+play+'</button>')+'</div></div>'+
-  (activeFormat==="video"?'<div class="video-frame" id="'+item.id+'-player" hidden><iframe src="https://www.youtube-nocookie.com/embed/'+item.video+'" title="'+frameTitle+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>':'')+'</article>';
+  '<div class="nasheed-actions">'+(activeFormat==="audio"?'<button class="audio-nasheed" type="button" data-audio-track="'+item.id+'">'+audio+'</button>':(item.videoFile?'<button class="video-nasheed" type="button" data-video-track="'+item.id+'">'+play+'</button>':'<button class="play-nasheed" type="button" data-player="'+item.id+'-player">'+play+'</button>'))+'</div></div>'+
+  (activeFormat==="video"&&!item.videoFile?'<div class="video-frame" id="'+item.id+'-player" hidden><iframe src="https://www.youtube-nocookie.com/embed/'+item.video+'" title="'+frameTitle+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>':'')+'</article>';
 }
 function renderCategory(){
  const t=labels[lang],bangla=activeCategory==="bn";
@@ -409,6 +430,9 @@ function renderCategory(){
  document.querySelector(".empty-state").hidden=true;
  document.querySelectorAll(".audio-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
   const item=nasheeds[activeCategory].find(track=>track.id===btn.dataset.audioTrack);if(item)openAudioPlayer(item);
+ }));
+ document.querySelectorAll(".video-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
+  const item=nasheeds[activeCategory].find(track=>track.id===btn.dataset.videoTrack);if(item)openVideoPlayer(item);
  }));
  document.querySelectorAll(".play-nasheed").forEach(btn=>btn.addEventListener("click",()=>{
   const player=document.getElementById(btn.dataset.player),opening=player.hidden;player.hidden=!opening;
@@ -442,7 +466,8 @@ document.getElementById("audioVolume").addEventListener("input",event=>{premiumA
 premiumAudio.volume=0.85;
 document.getElementById("nasheedSearch").addEventListener("input",filterNasheeds);
 document.getElementById("audioPlayerOverlay").addEventListener("click",event=>{if(event.target.id==="audioPlayerOverlay")closeAudioPlayer();});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.getElementById("audioPlayerOverlay").hidden)closeAudioPlayer();});
+document.getElementById("videoPlayerOverlay").addEventListener("click",event=>{if(event.target.id==="videoPlayerOverlay")closeVideoPlayer();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!document.getElementById("audioPlayerOverlay").hidden)closeAudioPlayer();if(!document.getElementById("videoPlayerOverlay").hidden)closeVideoPlayer();}});
 document.getElementById("languageBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);renderLanguage();});
 document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("tibyara-theme",dark?"dark":"light");});
 if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}
