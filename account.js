@@ -2,12 +2,13 @@ import {auth,googleProvider} from "./firebase-config.js";
 import {onAuthStateChanged,updateProfile,sendEmailVerification,updatePassword,EmailAuthProvider,reauthenticateWithCredential,reauthenticateWithPopup,deleteUser,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 (()=>{
  const $=id=>document.getElementById(id);let currentUser=null;
- const lang=localStorage.getItem("tibyara-language")==="bn"?"bn":"en";
+ let lang=localStorage.getItem("tibyara-language")==="bn"?"bn":"en";
  const say=(en,bn,error=false)=>{const el=$("mainStatus");if(!el)return;el.textContent=lang==="bn"?bn:en;el.classList.add("show");el.classList.toggle("error",error);};
  const providers=()=>currentUser?.providerData?.map(p=>p.providerId)||[];
  const hasPassword=()=>providers().includes("password");
  const theme=()=>{const dark=localStorage.getItem("tibyara-theme")==="dark";document.body.classList.toggle("dark",dark);const b=$("themeBtn");if(b)b.textContent=dark?"☀":"☾";};
  $("themeBtn")?.addEventListener("click",()=>{localStorage.setItem("tibyara-theme",document.body.classList.contains("dark")?"light":"dark");theme();});theme();
+ $("langBtn")?.addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-bn]").forEach(el=>el.textContent=el.dataset[lang]);$("langBtn").textContent=lang==="en"?"বাংলা":"English";localStorage.setItem("tibyara-language",lang);});
  onAuthStateChanged(auth,user=>{
   if(!user){location.replace("./login.html");return;}
   currentUser=user;
@@ -15,7 +16,7 @@ import {onAuthStateChanged,updateProfile,sendEmailVerification,updatePassword,Em
   $("displayName").textContent=name;$("emailText").textContent=user.email||"";$("fullName").value=user.displayName||"";
   $("verifyState").textContent=user.emailVerified?"Verified":"Not verified";
   $("memberSince").textContent=user.metadata?.creationTime?new Date(user.metadata.creationTime).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"—";
-  $("resendVerification").hidden=user.emailVerified||!hasPassword();
+  $("resendVerification").hidden=user.emailVerified||!hasPassword();$("verificationActions").hidden=user.emailVerified||!hasPassword();$("profileEmail").value=user.email||"";
   $("passwordPanel").hidden=!hasPassword();
   $("passwordNote").hidden=hasPassword();
  });
