@@ -128,7 +128,62 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 
 
 
-</style>
+
+/* REFINED TIBYARA LISTENING ROOM */
+.audio-player-overlay{padding:12px;overflow-y:auto}
+.audio-player-shell{width:min(790px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;padding:24px 30px 20px;border-radius:26px;scrollbar-width:none}
+.audio-player-shell::-webkit-scrollbar{display:none}
+.player-brandbar{padding:0 48px 14px 0;align-items:center}
+.player-brand{display:inline-flex;align-items:center;gap:8px;font-size:24px;letter-spacing:1.5px}
+.player-brand-leaf{width:34px;height:34px;flex:0 0 34px;color:#c9d9b8;filter:drop-shadow(0 2px 8px rgba(183,211,157,.2))}
+.player-brand-tag{font-size:9px;letter-spacing:1.7px}
+.player-cover{width:168px;margin:17px auto 13px;aspect-ratio:1;border-radius:23px;gap:9px}
+.player-cover-ring{width:88px;height:88px;font-size:0;border-color:rgba(219,220,166,.65);color:#d6e1bd}
+.player-cover-ring svg{width:72px;height:72px;filter:drop-shadow(0 3px 8px rgba(190,215,166,.22))}
+.player-cover>span{font-size:8px;letter-spacing:2px}
+.player-track-info{margin-top:3px}
+.player-track-info h2{margin:6px 0 3px;font-size:21px}
+.player-track-info p{font-size:12px}
+.player-wave{height:25px;margin:9px auto 7px}
+.custom-audio-controls{max-width:580px;margin:8px auto 0}
+.audio-volume-row{justify-content:center;gap:10px;margin:0 auto 12px}
+.audio-volume-row input{max-width:190px}
+.audio-time-row{font-size:10px}
+.audio-main-controls{margin:15px 0 13px}
+.player-footnote{margin-top:12px;font-size:9px}
+@media(min-width:650px) and (min-height:620px){
+ .audio-player-shell{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:30px;align-items:center;text-align:left;padding:25px 32px}
+ .player-brandbar{grid-column:1/-1}
+ .player-cover{grid-column:1;grid-row:2/5;width:205px;margin:15px auto}
+ .player-track-info{grid-column:2;grid-row:2;text-align:left}
+ .player-wave{grid-column:2;grid-row:3;width:100%;margin:6px auto}
+ .custom-audio-controls{grid-column:2;grid-row:4;width:100%;margin:0}
+ .player-footnote{grid-column:1/-1;text-align:center}
+ .audio-main-controls{justify-content:flex-start;gap:15px}
+ .audio-volume-row{justify-content:flex-start}
+}
+@media(max-width:480px){
+ .audio-player-overlay{padding:8px}
+ .audio-player-shell{max-height:calc(100dvh - 16px);padding:19px 17px 15px;border-radius:22px}
+ .player-brandbar{padding-bottom:11px}
+ .player-brand{font-size:20px}
+ .player-brand-leaf{width:29px;height:29px;flex-basis:29px}
+ .player-brand-tag{font-size:7px;letter-spacing:1px}
+ .player-cover{width:125px;margin:12px auto 9px;border-radius:18px}
+ .player-cover-ring{width:68px;height:68px}
+ .player-cover-ring svg{width:58px;height:58px}
+ .player-cover>span{font-size:7px}
+ .player-track-info h2{font-size:17px;margin:4px 0 2px}
+ .player-track-info p{font-size:11px}
+ .player-wave{height:18px;margin:6px auto 5px}
+ .audio-volume-row{margin-bottom:9px}
+ .audio-main-controls{margin:11px 0 9px;gap:8px}
+ .audio-play-toggle{width:54px;height:54px}
+ .audio-track-step{width:32px;height:32px}
+ .audio-skip{width:30px;height:32px}
+ .player-footnote{margin-top:8px}
+}
+\n</style>
 </head>
 <body>
 <header><div class="container nav">
@@ -198,8 +253,8 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 <div class="audio-player-overlay" id="audioPlayerOverlay" hidden role="dialog" aria-modal="true" aria-label="TIBYARA Audio Player">
   <div class="audio-player-shell">
     <button class="audio-player-close" type="button" onclick="closeAudioPlayer()" aria-label="Close player">×</button>
-    <div class="player-brandbar"><a class="player-brand" href="./index.html">TIBY<span>ARA</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
-    <div class="player-cover"><div class="player-cover-ring">۞</div><span>NASHEED COLLECTION</span></div>
+    <div class="player-brandbar"><a class="player-brand" href="./index.html"><svg class="player-brand-leaf" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TIBY<span>ARA</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
+    <div class="player-cover"><div class="player-cover-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C48 67 51 40 50 13M50 63C32 62 20 50 15 34c18 0 30 11 35 29M50 48C68 47 80 35 85 19c-18 0-30 11-35 29M49 76C35 75 27 68 22 57c14-1 24 6 27 19M51 76C65 75 73 68 78 57c-14-1-24 6-27 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14C44 8 46 3 50 1c5 4 6 9 0 13Z" fill="currentColor"/></svg></div><span>NASHEED COLLECTION</span></div>
     <div class="player-track-info"><div class="player-kicker">NOW PLAYING</div><h2 id="playerTrackTitle">Nasheed</h2><p id="playerTrackArtist">Artist</p></div>
     <div class="player-wave" aria-hidden="true"><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i><i style="--h:33px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:28px"></i><i style="--h:17px"></i><i style="--h:34px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:29px"></i><i style="--h:18px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:13px"></i><i style="--h:30px"></i><i style="--h:19px"></i><i style="--h:36px"></i><i style="--h:25px"></i><i style="--h:14px"></i><i style="--h:31px"></i><i style="--h:20px"></i><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i></div>
     <audio id="premiumAudio" preload="metadata"></audio>
