@@ -82,6 +82,7 @@ header{
 }
 .navlinks a:hover{color:var(--primary)}
 .actions{display:flex;gap:9px;align-items:center}
+.account-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;color:var(--primary);white-space:nowrap}.account-link.primary{background:var(--primary);border-color:var(--primary);color:#fff}.account-link:hover{border-color:var(--gold)}@media(max-width:520px){.account-link{padding:8px 9px;font-size:11px}.actions{gap:6px}}
 .control{
   border:1px solid var(--border);
   background:var(--surface);
@@ -327,6 +328,8 @@ footer strong{color:var(--primary);font-size:19px}
     </nav>
 
     <div class="actions">
+      <a class="account-link" href="./login.html" data-en="Sign in" data-bn="লগইন">Sign in</a>
+      <a class="account-link primary" href="./signup.html" data-en="Join TIBYARA" data-bn="যোগ দিন">Join TIBYARA</a>
       <button class="control" id="languageBtn" onclick="toggleLanguage()">বাংলা</button>
       <button class="control" id="themeBtn" onclick="toggleTheme()">☾</button>
     </div>
