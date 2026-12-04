@@ -1,1 +1,152 @@
-(()=>{const body=document.body;const themeBtn=document.getElementById("themeBtn");const langBtn=document.getElementById("langBtn");let lang=localStorage.getItem("tibyara-language")==="bn"?"bn":"en";function setTheme(dark){body.classList.toggle("dark",dark);if(themeBtn)themeBtn.textContent=dark?"☀":"☾";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#101a16":"#f6f8f3";localStorage.setItem("tibyara-theme",dark?"dark":"light")}function setLanguage(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-bn]").forEach(el=>{el.innerHTML=el.dataset[lang]});if(langBtn)langBtn.textContent=lang==="en"?"বাংলা":"English";localStorage.setItem("tibyara-language",lang)}setTheme(localStorage.getItem("tibyara-theme")==="dark");setLanguage(lang);themeBtn?.addEventListener("click",()=>setTheme(!body.classList.contains("dark")));langBtn?.addEventListener("click",()=>setLanguage(lang==="en"?"bn":"en"));document.querySelectorAll(".show-pass").forEach(btn=>btn.addEventListener("click",()=>{const input=document.getElementById(btn.dataset.target);if(!input)return;const visible=input.type==="password";input.type=visible?"text":"password";btn.textContent=visible?(lang==="bn"?"লুকান":"Hide"):(lang==="bn"?"দেখুন":"Show")}));document.getElementById("confirmPassword")?.addEventListener("input",e=>e.target.setCustomValidity(""));const status=document.getElementById("formStatus");function message(en,bn){if(status){status.textContent=lang==="bn"?bn:en;status.classList.add("show")}}document.getElementById("googleBtn")?.addEventListener("click",()=>message("Google sign-in will be enabled after TIBYARA is securely connected to its own Firebase project.","TIBYARA-র নিজস্ব Firebase Project নিরাপদভাবে যুক্ত করার পর Google দিয়ে প্রবেশ চালু হবে।"));document.getElementById("authForm")?.addEventListener("submit",e=>{e.preventDefault();const p=document.getElementById("password");const cp=document.getElementById("confirmPassword");if(cp&&p.value!==cp.value){cp.setCustomValidity(lang==="bn"?"পাসওয়ার্ড দুটি মিলছে না।":"Passwords do not match.");cp.reportValidity();return}if(cp)cp.setCustomValidity("");message("Your form is ready. Account creation and login will be activated after Firebase Authentication is connected.","তোমার ফর্মটি প্রস্তুত। Firebase Authentication যুক্ত করার পর অ্যাকাউন্ট তৈরি ও লগইন চালু হবে।")});document.getElementById("forgotLink")?.addEventListener("click",e=>{e.preventDefault();message("Password recovery will be available after Firebase Authentication is connected.","Firebase Authentication যুক্ত হলে পাসওয়ার্ড পুনরুদ্ধারের সুবিধা চালু হবে।")});})();
+import { auth, googleProvider } from "./firebase-config.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  updateProfile,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+(() => {
+  const body = document.body;
+  const themeBtn = document.getElementById("themeBtn");
+  const langBtn = document.getElementById("langBtn");
+  let lang = localStorage.getItem("tibyara-language") === "bn" ? "bn" : "en";
+  const status = document.getElementById("formStatus");
+  const form = document.getElementById("authForm");
+  const googleBtn = document.getElementById("googleBtn");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const isSignup = Boolean(document.getElementById("confirmPassword"));
+
+  function setTheme(dark) {
+    body.classList.toggle("dark", dark);
+    if (themeBtn) themeBtn.textContent = dark ? "☀" : "☾";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101a16" : "#f6f8f3";
+    localStorage.setItem("tibyara-theme", dark ? "dark" : "light");
+  }
+
+  function setLanguage(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en][data-bn]").forEach(el => {
+      el.innerHTML = el.dataset[lang];
+    });
+    if (langBtn) langBtn.textContent = lang === "en" ? "বাংলা" : "English";
+    localStorage.setItem("tibyara-language", lang);
+  }
+
+  function message(en, bn, error = false) {
+    if (!status) return;
+    status.textContent = lang === "bn" ? bn : en;
+    status.classList.add("show");
+    status.classList.toggle("error", error);
+  }
+
+  function friendlyError(error) {
+    const code = error?.code || "";
+    const messages = {
+      "auth/email-already-in-use": ["This email already has an account. Please sign in.", "এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন।"],
+      "auth/invalid-email": ["Please enter a valid email address.", "সঠিক ইমেইল ঠিকানা লিখুন।"],
+      "auth/weak-password": ["Please choose a stronger password (at least 6 characters).", "আরও শক্তিশালী পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)।"],
+      "auth/user-not-found": ["No account was found with this email.", "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।"],
+      "auth/invalid-credential": ["Email or password is incorrect.", "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।"],
+      "auth/wrong-password": ["Email or password is incorrect.", "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।"],
+      "auth/popup-closed-by-user": ["The Google sign-in window was closed before finishing.", "Google লগইন সম্পন্ন হওয়ার আগে উইন্ডোটি বন্ধ হয়েছে।"],
+      "auth/popup-blocked": ["Your browser blocked the Google sign-in window. Allow pop-ups and try again.", "ব্রাউজার Google লগইন পপ-আপ আটকে দিয়েছে। Pop-up অনুমতি দিয়ে আবার চেষ্টা করুন।"],
+      "auth/unauthorized-domain": ["This website domain is not authorized in Firebase yet.", "এই ওয়েবসাইটের ডোমেইন Firebase-এ এখনো অনুমোদিত হয়নি।"],
+      "auth/operation-not-allowed": ["This sign-in method is not enabled in Firebase Authentication yet.", "এই লগইন পদ্ধতি Firebase Authentication-এ এখনো চালু করা হয়নি।"],
+      "auth/network-request-failed": ["Network error. Check your internet connection and try again.", "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"]
+    };
+    return messages[code] || [
+      "Something went wrong. Please try again.",
+      "সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+    ];
+  }
+
+  function showError(error) {
+    const text = friendlyError(error);
+    message(text[0], text[1], true);
+    console.error("TIBYARA Authentication:", error);
+  }
+
+  setTheme(localStorage.getItem("tibyara-theme") === "dark");
+  setLanguage(lang);
+  themeBtn?.addEventListener("click", () => setTheme(!body.classList.contains("dark")));
+  langBtn?.addEventListener("click", () => setLanguage(lang === "en" ? "bn" : "en"));
+
+  document.querySelectorAll(".show-pass").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      btn.textContent = visible ? (lang === "bn" ? "লুকান" : "Hide") : (lang === "bn" ? "দেখুন" : "Show");
+    });
+  });
+
+  document.getElementById("confirmPassword")?.addEventListener("input", e => e.target.setCustomValidity(""));
+
+  googleBtn?.addEventListener("click", async () => {
+    googleBtn.disabled = true;
+    message("Connecting to Google…", "Google-এর সঙ্গে সংযোগ করা হচ্ছে…");
+    try {
+      await signInWithPopup(auth, googleProvider);
+      window.location.href = "./index.html";
+    } catch (error) {
+      showError(error);
+    } finally {
+      googleBtn.disabled = false;
+    }
+  });
+
+  form?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const confirm = document.getElementById("confirmPassword");
+
+    if (isSignup && confirm && password !== confirm.value) {
+      confirm.setCustomValidity(lang === "bn" ? "পাসওয়ার্ড দুটি মিলছে না।" : "Passwords do not match.");
+      confirm.reportValidity();
+      return;
+    }
+    if (confirm) confirm.setCustomValidity("");
+
+    if (submitBtn) submitBtn.disabled = true;
+    message(isSignup ? "Creating your account…" : "Signing you in…", isSignup ? "অ্যাকাউন্ট তৈরি হচ্ছে…" : "লগইন করা হচ্ছে…");
+
+    try {
+      if (isSignup) {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        const fullName = document.getElementById("fullName")?.value.trim();
+        if (fullName) await updateProfile(credential.user, { displayName: fullName });
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+      }
+      window.location.href = "./index.html";
+    } catch (error) {
+      showError(error);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById("forgotLink")?.addEventListener("click", async event => {
+    event.preventDefault();
+    const email = emailInput?.value.trim();
+    if (!email) {
+      message("Enter your email address first, then choose Forgot password.", "প্রথমে ইমেইল ঠিকানা লিখে Forgot password চাপুন।", true);
+      emailInput?.focus();
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      message("Password reset email sent. Check your inbox.", "পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে। ইনবক্স দেখুন।");
+    } catch (error) {
+      showError(error);
+    }
+  });
+})();
