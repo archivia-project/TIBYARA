@@ -50,7 +50,26 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .category-copy strong{font-size:19px;font-weight:800}
 .category-copy small{font-size:12px;line-height:1.8;color:var(--muted)}
 .category-arrow{position:absolute;right:22px;top:20px;color:var(--gold);font-size:20px}
-.audio-player-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(5,18,12,.88);backdrop-filter:blur(14px)}.audio-player-shell{position:relative;width:min(520px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:30px;border:1px solid rgba(196,166,107,.35);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(76,125,88,.32),transparent 45%),linear-gradient(155deg,#172b20,#09150f 75%);color:#f2f5ed;box-shadow:0 30px 100px rgba(0,0,0,.5);text-align:center}.audio-player-close{position:absolute;right:18px;top:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:25px}.player-topline{display:flex;justify-content:center;gap:10px;align-items:center;font-size:13px;font-weight:900;letter-spacing:3px;color:#e8eadc}.player-topline span{font-size:9px;letter-spacing:1.5px;color:#c6ad78}.player-cover{width:min(245px,70vw);aspect-ratio:1;margin:28px auto 25px;border:1px solid rgba(209,190,137,.55);border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;background:radial-gradient(circle,rgba(154,185,139,.2),transparent 55%),linear-gradient(145deg,#294b35,#102519);box-shadow:inset 0 0 0 9px rgba(255,255,255,.025),0 18px 45px rgba(0,0,0,.3)}.player-cover-ring{width:112px;height:112px;border:1px solid rgba(219,198,145,.65);border-radius:50%;display:grid;place-items:center;color:#d8c18e;font-size:58px}.player-cover>span{font-size:9px;letter-spacing:2.5px;color:#c6d4c3}.player-track-info{margin-top:8px}.player-kicker{font-size:9px;letter-spacing:2.5px;color:#c7b17d;font-weight:800}.player-track-info h2{margin:9px 0 5px;font-size:22px;line-height:1.5}.player-track-info p{font-size:13px;color:#aebdaf}.player-wave{height:40px;display:flex;align-items:center;justify-content:center;gap:4px;margin:17px auto}.player-wave i{width:3px;height:var(--h);border-radius:4px;background:linear-gradient(#d6c18e,#6f9a78);opacity:.8;animation:wave 1s ease-in-out infinite alternate;animation-delay:calc(var(--h)*-25ms)}@keyframes wave{to{transform:scaleY(.35);opacity:.45}}#premiumAudio{width:100%;accent-color:#c6ad78;margin-top:5px}#premiumAudio::-webkit-media-controls-panel{background:#e8eadf}.player-footnote{margin-top:17px;color:#9eaf9f;font-size:10px;letter-spacing:.6px}@media(max-width:480px){.audio-player-shell{padding:25px 19px;border-radius:23px}.player-cover{margin:23px auto 19px}.player-track-info h2{font-size:19px}}
+.audio-player-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(5,18,12,.88);backdrop-filter:blur(14px)}.audio-player-shell{position:relative;width:min(520px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:30px;border:1px solid rgba(196,166,107,.35);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(76,125,88,.32),transparent 45%),linear-gradient(155deg,#172b20,#09150f 75%);color:#f2f5ed;box-shadow:0 30px 100px rgba(0,0,0,.5);text-align:center}.audio-player-close{position:absolute;right:18px;top:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:25px}.player-topline{display:flex;justify-content:center;gap:10px;align-items:center;font-size:13px;font-weight:900;letter-spacing:3px;color:#e8eadc}.player-topline span{font-size:9px;letter-spacing:1.5px;color:#c6ad78}.player-cover{width:min(245px,70vw);aspect-ratio:1;margin:28px auto 25px;border:1px solid rgba(209,190,137,.55);border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;background:radial-gradient(circle,rgba(154,185,139,.2),transparent 55%),linear-gradient(145deg,#294b35,#102519);box-shadow:inset 0 0 0 9px rgba(255,255,255,.025),0 18px 45px rgba(0,0,0,.3)}.player-cover-ring{width:112px;height:112px;border:1px solid rgba(219,198,145,.65);border-radius:50%;display:grid;place-items:center;color:#d8c18e;font-size:58px}.player-cover>span{font-size:9px;letter-spacing:2.5px;color:#c6d4c3}.player-track-info{margin-top:8px}.player-kicker{font-size:9px;letter-spacing:2.5px;color:#c7b17d;font-weight:800}.player-track-info h2{margin:9px 0 5px;font-size:22px;line-height:1.5}.player-track-info p{font-size:13px;color:#aebdaf}.player-wave{height:40px;display:flex;align-items:center;justify-content:center;gap:4px;margin:17px auto}.player-wave i{width:3px;height:var(--h);border-radius:4px;background:linear-gradient(#d6c18e,#6f9a78);opacity:.8;animation:wave 1s ease-in-out infinite alternate;animation-delay:calc(var(--h)*-25ms)}@keyframes wave{to{transform:scaleY(.35);opacity:.45}}#premiumAudio{width:100%;accent-color:#c6ad78;margin-top:5px}#premiumAudio::-webkit-media-controls-panel{background:#e8eadf}.player-footnote{margin-top:17px;color:#9eaf9f;font-size:10px;letter-spacing:.6px}
+.player-brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:0 42px 19px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.player-brand{font-size:22px;font-weight:900;letter-spacing:1.4px;color:#f1f5ed}.player-brand span{color:#d3b77d}
+.player-brand-tag{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#b9c9b8;text-align:right}
+#premiumAudio{display:none}
+.custom-audio-controls{margin-top:9px;padding:0 2px}
+.audio-time-row{display:flex;justify-content:space-between;color:#b9c9b8;font-size:11px;font-variant-numeric:tabular-nums}
+.audio-progress,.audio-volume-row input{width:100%;height:5px;appearance:none;border-radius:99px;outline:none;background:linear-gradient(90deg,#d3b77d 0%,#d3b77d 0%,rgba(255,255,255,.2) 0%);cursor:pointer}
+.audio-progress::-webkit-slider-thumb,.audio-volume-row input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#e3ca91;border:2px solid #172b20;box-shadow:0 0 0 2px rgba(227,202,145,.25)}
+.audio-progress::-moz-range-thumb,.audio-volume-row input::-moz-range-thumb{width:10px;height:10px;border:2px solid #172b20;border-radius:50%;background:#e3ca91}
+.audio-main-controls{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,20px);margin:21px 0 20px}
+.audio-main-controls button{border:0;display:grid;place-items:center;cursor:pointer}
+.audio-play-toggle{width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#e4cf9e,#b99b60);color:#173222;font-size:25px;box-shadow:0 8px 24px rgba(196,166,107,.25),inset 0 1px rgba(255,255,255,.55)}
+.audio-track-step{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.09);color:#e9eadf;font-size:18px;border:1px solid rgba(255,255,255,.12)!important}
+.audio-skip{position:relative;width:35px;height:35px;border-radius:50%;background:transparent;color:#d9c28f;font-size:23px}
+.audio-skip small{position:absolute;font-size:8px;font-weight:800;left:50%;top:53%;transform:translate(-50%,-50%);color:#f1f5ed}
+.audio-volume-row{display:flex;align-items:center;gap:12px;color:#c9d4c8;font-size:10px;letter-spacing:1px}
+.audio-volume-row input{width:100%;max-width:150px;height:4px}
+@media(max-width:480px){.player-brand{font-size:19px}.player-brand-tag{font-size:7px}.audio-main-controls{gap:9px}.audio-play-toggle{width:58px;height:58px}.audio-track-step{width:34px;height:34px}}
+@media(max-width:480px){.audio-player-shell{padding:25px 19px;border-radius:23px}.player-cover{margin:23px auto 19px}.player-track-info h2{font-size:19px}}
 .category-library{max-width:900px;margin:4px auto 35px;padding:clamp(22px,5vw,38px);background:var(--surface);border:1px solid var(--border);border-radius:21px;box-shadow:var(--shadow);min-height:320px}
 .back-categories{border:1px solid var(--border);background:var(--soft);color:var(--primary);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;margin-bottom:28px}
 .library-heading{display:flex;align-items:center;gap:17px;padding-bottom:23px;border-bottom:1px solid var(--border)}
@@ -179,11 +198,23 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 <div class="audio-player-overlay" id="audioPlayerOverlay" hidden role="dialog" aria-modal="true" aria-label="TIBYARA Audio Player">
   <div class="audio-player-shell">
     <button class="audio-player-close" type="button" onclick="closeAudioPlayer()" aria-label="Close player">×</button>
-    <div class="player-topline">TIBYARA <span>PREMIUM AUDIO</span></div>
+    <div class="player-brandbar"><a class="player-brand" href="./index.html">TIBY<span>ARA</span></a><span class="player-brand-tag">THE NASHEED EXPERIENCE</span></div>
     <div class="player-cover"><div class="player-cover-ring">۞</div><span>NASHEED COLLECTION</span></div>
     <div class="player-track-info"><div class="player-kicker">NOW PLAYING</div><h2 id="playerTrackTitle">Nasheed</h2><p id="playerTrackArtist">Artist</p></div>
     <div class="player-wave" aria-hidden="true"><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i><i style="--h:33px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:28px"></i><i style="--h:17px"></i><i style="--h:34px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:29px"></i><i style="--h:18px"></i><i style="--h:35px"></i><i style="--h:24px"></i><i style="--h:13px"></i><i style="--h:30px"></i><i style="--h:19px"></i><i style="--h:36px"></i><i style="--h:25px"></i><i style="--h:14px"></i><i style="--h:31px"></i><i style="--h:20px"></i><i style="--h:9px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:32px"></i><i style="--h:21px"></i><i style="--h:10px"></i><i style="--h:27px"></i><i style="--h:16px"></i></div>
-    <audio id="premiumAudio" controls preload="metadata"></audio>
+    <audio id="premiumAudio" preload="metadata"></audio>
+    <div class="custom-audio-controls">
+      <div class="audio-time-row"><span id="audioCurrentTime">0:00</span><span id="audioDuration">0:00</span></div>
+      <input class="audio-progress" id="audioProgress" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio progress">
+      <div class="audio-main-controls">
+        <button class="audio-skip" type="button" onclick="skipAudio(-10)" aria-label="Back 10 seconds">↶<small>10</small></button>
+        <button class="audio-track-step" type="button" onclick="changeAudioTrack(-1)" aria-label="Previous track">⏮</button>
+        <button class="audio-play-toggle" id="audioPlayToggle" type="button" onclick="toggleAudioPlayback()" aria-label="Play">▶</button>
+        <button class="audio-track-step" type="button" onclick="changeAudioTrack(1)" aria-label="Next track">⏭</button>
+        <button class="audio-skip" type="button" onclick="skipAudio(10)" aria-label="Forward 10 seconds">↷<small>10</small></button>
+      </div>
+      <div class="audio-volume-row"><span>VOL</span><input id="audioVolume" type="range" min="0" max="1" value="0.85" step="0.01" aria-label="Volume"><span>♫</span></div>
+    </div>
     <div class="player-footnote">A peaceful listening experience · TIBYARA</div>
   </div>
 </div>
@@ -247,8 +278,42 @@ function openAudioPlayer(item){
  const overlay=document.getElementById("audioPlayerOverlay"),audio=document.getElementById("premiumAudio");
  document.getElementById("playerTrackTitle").textContent=item.title+(item.latin?" · "+item.latin:"");
  document.getElementById("playerTrackArtist").textContent=item.artist;
- audio.pause();audio.src=item.audio;audio.load();overlay.hidden=false;document.body.style.overflow="hidden";
- audio.play().catch(()=>{});
+ audio.pause();audio.src=item.audio;audio.dataset.trackId=item.id;audio.load();overlay.hidden=false;document.body.style.overflow="hidden";
+ document.getElementById("audioPlayToggle").textContent="▶";audio.play().then(updateAudioUI).catch(updateAudioUI);
+}
+
+function formatAudioTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);
+ return mins+":"+String(secs).padStart(2,"0");
+}
+function updateAudioUI(){
+ const audio=document.getElementById("premiumAudio"),progress=document.getElementById("audioProgress");
+ const duration=audio.duration||0,current=audio.currentTime||0;
+ document.getElementById("audioCurrentTime").textContent=formatAudioTime(current);
+ document.getElementById("audioDuration").textContent=formatAudioTime(duration);
+ progress.value=duration?Math.round(current/duration*1000):0;
+ const pct=duration?current/duration*100:0;
+ progress.style.background="linear-gradient(90deg,#d3b77d "+pct+"%,rgba(255,255,255,.2) "+pct+"%)";
+ const play=document.getElementById("audioPlayToggle");
+ play.textContent=audio.paused?"▶":"Ⅱ";
+ play.setAttribute("aria-label",audio.paused?"Play":"Pause");
+}
+function toggleAudioPlayback(){
+ const audio=document.getElementById("premiumAudio");
+ if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+}
+function skipAudio(amount){
+ const audio=document.getElementById("premiumAudio");
+ if(Number.isFinite(audio.duration))audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+amount));
+}
+function changeAudioTrack(direction){
+ if(!activeCategory)return;
+ const tracks=nasheeds[activeCategory].filter(item=>Boolean(item.audio));
+ if(!tracks.length)return;
+ const current=tracks.findIndex(item=>item.id===document.getElementById("premiumAudio").dataset.trackId);
+ const next=(current+direction+tracks.length)%tracks.length;
+ openAudioPlayer(tracks[next]);
 }
 function closeAudioPlayer(){
  const overlay=document.getElementById("audioPlayerOverlay"),audio=document.getElementById("premiumAudio");
@@ -308,6 +373,18 @@ function filterNasheeds(){
  });
  document.getElementById("searchEmpty").style.display=matches?"none":"block";
 }
+
+const premiumAudio=document.getElementById("premiumAudio");
+premiumAudio.addEventListener("timeupdate",updateAudioUI);
+premiumAudio.addEventListener("loadedmetadata",updateAudioUI);
+premiumAudio.addEventListener("play",updateAudioUI);
+premiumAudio.addEventListener("pause",updateAudioUI);
+premiumAudio.addEventListener("ended",()=>{updateAudioUI();changeAudioTrack(1);});
+document.getElementById("audioProgress").addEventListener("input",event=>{
+ if(Number.isFinite(premiumAudio.duration))premiumAudio.currentTime=(Number(event.target.value)/1000)*premiumAudio.duration;
+});
+document.getElementById("audioVolume").addEventListener("input",event=>{premiumAudio.volume=Number(event.target.value);});
+premiumAudio.volume=0.85;
 document.getElementById("nasheedSearch").addEventListener("input",filterNasheeds);
 document.getElementById("audioPlayerOverlay").addEventListener("click",event=>{if(event.target.id==="audioPlayerOverlay")closeAudioPlayer();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.getElementById("audioPlayerOverlay").hidden)closeAudioPlayer();});
