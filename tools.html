@@ -8,7 +8,7 @@ body.single-tool .section-nav,body.single-tool .hero,body.single-tool .banner,bo
 body.single-tool #workspace{margin-top:0}
 body.single-tool .panel{display:none!important;background:var(--st-surface)!important;border:1px solid var(--st-line)!important;box-shadow:0 22px 55px rgba(30,60,45,.1)!important}
 body.single-tool .panel.active{display:block!important;margin:28px 0 55px!important}
-body.single-tool .box,body.single-tool .item{background:var(--st-soft)!important;border-color:var(--st-line)!important}
+body.single-tool .box,body.single-tool .item{background:var(--st-soft)!important;border-color:var(--st-line)!important}body.single-tool .btn{background:var(--st-accent)!important}body.single-tool .big,body.single-tool .tag{color:var(--st-accent)!important}body.single-tool .prayer strong{color:var(--st-accent)!important}body.single-tool .progress span{background:var(--st-gold)!important}
 body.single-tool .close{display:none!important}
 body.single-tool .logo{color:var(--st-accent)!important}
 body.single-tool.dark{--st-bg:#111b16;--st-surface:#192720;--st-soft:#22362b;--st-text:#edf4ee;--st-muted:#aab9ae;--st-line:#304137}
@@ -20,7 +20,7 @@ document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener(
 const id=new URLSearchParams(location.search).get("tool");
 if(id&&map[id]&&document.getElementById("p-"+id)){
 document.body.classList.add("single-tool");
-const t=map[id];document.body.style.setProperty("--st-accent",t[1]);document.body.style.setProperty("--st-gold",t[2]);document.body.style.setProperty("--st-soft",t[3]);document.body.style.setProperty("--st-line",t[2]+"44");
+const t=map[id];document.body.style.setProperty("--st-accent",t[1]);document.body.style.setProperty("--st-gold",t[2]);document.body.style.setProperty("--st-soft",t[3]);document.body.style.setProperty("--st-bg",t[3]);document.body.style.setProperty("--st-line",t[2]+"44");
 const home=document.getElementById("home");if(home){home.href="./tools.html";home.textContent="← All Tools";}
 document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")});
 document.getElementById("p-"+id).classList.add("active");
