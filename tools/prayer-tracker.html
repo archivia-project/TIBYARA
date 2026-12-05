@@ -105,23 +105,11 @@ async function startDeviceCompass(){
   return true;
  }catch(e){return false;}
 }
-$("loadQibla").onclick=async()=>{
- const button=$("loadQibla"),status=$("qiblaStatus");
- button.disabled=true;button.textContent="অবস্থান নির্ণয় হচ্ছে…";status.classList.remove("error");
- try{
-  const c=await position();
-  qiblaBearing=bearing(c.latitude,c.longitude,21.4225,39.8262);
-  const dirs=["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"];
-  $("bearing").textContent=Math.round(qiblaBearing)+"°";
-  updateQiblaNeedle();
-  $("qiblaText").textContent="উত্তর থেকে ঘড়ির কাঁটার দিকে "+Math.round(qiblaBearing)+"° ("+dirs[Math.round(qiblaBearing/45)%8]+")";
-  const active=await startDeviceCompass();
-  status.textContent=active?"কিবলার দিক হিসাব হয়েছে। ফোনের কম্পাস সেন্সর চালু হলে সূচক ফোনের সঙ্গে ঘুরবে।":"কিবলার দিক হিসাব হয়েছে। এই ডিভাইসে লাইভ কম্পাস সেন্সর পাওয়া যায়নি; দেখানো ডিগ্রি উত্তর দিক থেকে।";
- }catch(e){
-  status.textContent=e.code===1?"অবস্থান ব্যবহারের অনুমতি দিন, তারপর আবার চেষ্টা করুন।":"অবস্থান পাওয়া যায়নি। HTTPS ও Location permission চালু আছে কি না দেখুন।";
-  status.classList.add("error");
- }finally{button.disabled=false;button.textContent="কিবলার দিক নির্ণয় করুন";}
-};
+let qiblaBearing=null,deviceHeading=0;
+function updateQiblaNeedle(){if(qiblaBearing!==null)$("needle").style.transform="rotate("+(qiblaBearing-deviceHeading)+"deg)";}
+function handleDeviceHeading(e){let h=typeof e.webkitCompassHeading==="number"?e.webkitCompassHeading:(typeof e.alpha==="number"&&(e.absolute||e.type==="deviceorientationabsolute")?(360-e.alpha)%360:null);if(h!==null){deviceHeading=h;updateQiblaNeedle();$("qiblaStatus").textContent="লাইভ কম্পাস চালু আছে। ফোন ঘোরালে কিবলার দিকও ঘুরবে।";}}
+async function startDeviceCompass(){try{if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")throw Error("permission");}window.addEventListener("deviceorientationabsolute",handleDeviceHeading);window.addEventListener("deviceorientation",handleDeviceHeading);return true;}catch(e){return false;}}
+$("loadQibla").onclick=async()=>{const b=$("loadQibla"),s=$("qiblaStatus");b.disabled=true;b.textContent="অবস্থান নির্ণয় হচ্ছে…";s.classList.remove("error");try{const c=await position();qiblaBearing=bearing(c.latitude,c.longitude,21.4225,39.8262);const dirs=["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"];$("bearing").textContent=Math.round(qiblaBearing)+"°";updateQiblaNeedle();$("qiblaText").textContent="উত্তর থেকে ঘড়ির কাঁটার দিকে "+Math.round(qiblaBearing)+"° ("+dirs[Math.round(qiblaBearing/45)%8]+")";const active=await startDeviceCompass();s.textContent=active?"কিবলার দিক হিসাব হয়েছে। ফোনের কম্পাস সেন্সর চালু হলে সূচক ফোনের সঙ্গে ঘুরবে।":"কিবলার দিক হিসাব হয়েছে। এই ডিভাইসে লাইভ কম্পাস সেন্সর পাওয়া যায়নি; ডিগ্রি উত্তর দিক থেকে দেখানো হয়েছে।";}catch(e){s.textContent=e.code===1?"অবস্থান ব্যবহারের অনুমতি দিন, তারপর আবার চেষ্টা করুন।":"অবস্থান পাওয়া যায়নি। HTTPS ও Location permission চালু আছে কি না দেখুন।";s.classList.add("error");}finally{b.disabled=false;b.textContent="কিবলার দিক নির্ণয় করুন";}};
 let tasbih=load("tasbih",{count:0,target:33,dhikr:"سُبْحَانَ اللّٰهِ"});function drawTasbih(){$("count").textContent=tasbih.count;$("target").value=tasbih.target;$("dhikrChoice").value=tasbih.dhikr;$("bar").style.width=Math.min(100,tasbih.count/Math.max(1,tasbih.target)*100)+"%";$("progressText").textContent=tasbih.count+" / "+tasbih.target;}function saveTasbih(){save("tasbih",tasbih);drawTasbih();}$("tap").onclick=()=>{tasbih.count++;saveTasbih();};$("undo").onclick=()=>{tasbih.count=Math.max(0,tasbih.count-1);saveTasbih();};$("reset").onclick=()=>{if(confirm("কাউন্টার রিসেট করবেন?")){tasbih.count=0;saveTasbih();}};$("target").onchange=e=>{tasbih.target=Math.max(1,Number(e.target.value)||33);saveTasbih();};$("dhikrChoice").onchange=e=>{tasbih.dhikr=e.target.value;saveTasbih();};drawTasbih();
 function hijri(d){return new Intl.DateTimeFormat(lang==="bn"?"bn-BD-u-ca-islamic-umalqura":"en-US-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d);}function calendar(){let d=new Date();$("gregDate").textContent=new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{dateStyle:"full"}).format(d);$("hijriDate").textContent=hijri(d);}calendar();$("convertDate").value=new Date().toISOString().slice(0,10);$("convert").onclick=()=>{$("converted").textContent=hijri(new Date($("convertDate").value+"T12:00:00"));};
 $("calcZakat").onclick=()=>{let n=id=>Math.max(0,Number($(id).value)||0),net=Math.max(0,n("cash")+n("assets")+n("receivable")-n("debt")),nisab=n("nisab");$("net").textContent="৳"+Math.round(net).toLocaleString("en-IN");$("due").textContent="৳"+Math.round(net*.025).toLocaleString("en-IN");$("zakatStatus").textContent=nisab<=0?"যাচাইকৃত নিসাব সীমা লিখুন।":net>=nisab?"দেওয়া নিসাব অনুযায়ী সম্পদ সীমার সমান বা বেশি; হাওল ও অন্যান্য শর্ত যাচাই করুন।":"দেওয়া নিসাব অনুযায়ী সম্পদ সীমার নিচে। আলেমের কাছে যাচাই করুন।";};
