@@ -34,8 +34,68 @@
 <a href="./account.html"><span class="nav-icon">◉</span><span data-en="My Account" data-bn="আমার অ্যাকাউন্ট">আমার অ্যাকাউন্ট</span></a>
 </div></nav>
 
-<main class="container"><section class="hero"><div class="eyebrow">TIBYARA • BOOKS</div><h1 id="pageTitle">ইসলামিক বই</h1><p id="pageSub">ইসলামিক বই ও পাঠ্যসামগ্রীর একটি সাজানো সংগ্রহ।</p><div class="ornament"></div></section></main><footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
+<main class="container">
+<section class="hero">
+  <div class="eyebrow">TIBYARA • DIGITAL LIBRARY</div>
+  <h1 id="pageTitle">ইসলামিক বইয়ের লাইব্রেরি</h1>
+  <p id="pageSub">বাংলা ও English—দুই ভাষায় নির্বাচিত ইসলামিক বই ও জ্ঞানচর্চার সংগ্রহ।</p>
+  <div class="ornament"></div>
+</section>
+
+<section class="library-section" aria-labelledby="banglaHeading">
+  <div class="section-heading">
+    <div><span class="section-kicker">BANGLA LIBRARY</span><h2 id="banglaHeading">বাংলা বই</h2><p>বাংলা ভাষায় ইসলামি ইতিহাস ও জ্ঞানচর্চা</p></div>
+    <span class="count-pill">১টি বই</span>
+  </div>
+  <article class="book-card">
+    <div class="book-cover" aria-hidden="true"><span class="cover-mark">تاريخ</span><span class="cover-title">ইসলামের<br>ইতিহাস</span><span class="cover-author">আকবর শাহ খান নজিবাবাদী</span><span class="cover-publisher">ইসলামিক ফাউন্ডেশন</span></div>
+    <div class="book-info">
+      <span class="book-category">ইসলামী ইতিহাস ও ঐতিহ্য</span>
+      <h3>ইসলামের ইতিহাস (১ম–৩য় খণ্ড)</h3>
+      <p class="book-author">লেখক: মাওলানা আকবর শাহ খান নজিবাবাদী</p>
+      <p class="book-description">ইসলামের ইতিহাস নিয়ে তিন খণ্ডের একটি বিস্তৃত বাংলা গ্রন্থ। ইসলামিক ফাউন্ডেশন প্রকাশিত সংস্করণটির মোট ১,৬৪৬ পৃষ্ঠা।</p>
+      <div class="book-meta"><span>ভাষা: বাংলা</span><span>৩ খণ্ড</span><span>প্রকাশক: ইসলামিক ফাউন্ডেশন</span></div>
+      <div class="book-actions"><a class="book-button primary-book" href="https://www.kitabghor.com/product/133/islamer-itihas3" target="_blank" rel="noopener noreferrer">বইয়ের বিস্তারিত ও নমুনা পৃষ্ঠা ↗</a><a class="book-button secondary-book" href="https://sushikkha.in/view_more.php?id=1824" target="_blank" rel="noopener noreferrer">প্রকাশনা/সংস্করণের তথ্য ↗</a></div>
+      <p class="permission-note">পূর্ণ PDF-এর পুনঃপ্রকাশের অনুমতি নিশ্চিত করা যায়নি, তাই এখানে অনুমতিহীন কপি রাখা হয়নি। প্রকাশক/বিক্রেতার পৃষ্ঠায় বইয়ের তথ্য ও নমুনা পৃষ্ঠা দেখুন।</p>
+    </div>
+  </article>
+</section>
+
+<section class="library-section english-library" aria-labelledby="englishHeading">
+  <div class="section-heading">
+    <div><span class="section-kicker">ENGLISH LIBRARY</span><h2 id="englishHeading">English Books</h2><p>Selected Islamic history and learning resources</p></div>
+    <span class="count-pill">Coming soon</span>
+  </div>
+  <div class="empty-library"><span class="empty-icon">✦</span><h3>English collection is being curated</h3><p>We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.</p></div>
+</section>
+</main>
+<footer><strong>TIBYARA</strong><span id="footerText">ইসলামিক জ্ঞানের এক বিশ্ব</span></footer>
 <script>
-const translations={bn:{home:"← হোম",lang:"English",title:"ইসলামিক বই",sub:"ইসলামিক বই ও পাঠ্যসামগ্রীর একটি সাজানো সংগ্রহ।",head:"বইয়ের সংগ্রহ অন্বেষণ করুন",body:"বইগুলো ভাষা, লেখক ও বিষয় অনুযায়ী সাজানো হবে। প্রকাশনার অনুমতি থাকলেই অনলাইনে পড়া বা ডাউনলোডের ব্যবস্থা থাকবে।",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},en:{home:"← Home",lang:"বাংলা",title:"Islamic Books",sub:"A thoughtful library of Islamic reading resources.",head:"Explore the Book Library",body:"Books will be organized by language, author and subject. Online reading and downloadable formats will be added only where permission allows.",footer:"A World of Islamic Knowledge"}};
-let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";function applyLang(){const t=translations[lang];document.documentElement.lang=lang;document.getElementById("homeBtn").textContent=t.home;document.getElementById("langBtn").textContent=t.lang;document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSub").textContent=t.sub;document.getElementById("featureTitle").textContent=t.head;document.getElementById("featureBody").textContent=t.body;document.getElementById("footerText").textContent=t.footer;document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);}document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);applyLang();});document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("tibyara-theme",d?"dark":"light");});if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}applyLang();
-</script></body></html>
+const translations={
+ bn:{home:"← হোম",lang:"English",title:"ইসলামিক বইয়ের লাইব্রেরি",sub:"বাংলা ও English—দুই ভাষায় নির্বাচিত ইসলামিক বই ও জ্ঞানচর্চার সংগ্রহ।",bangla:"বাংলা বই",banglaSub:"বাংলা ভাষায় ইসলামি ইতিহাস ও জ্ঞানচর্চা",category:"ইসলামী ইতিহাস ও ঐতিহ্য",book:"ইসলামের ইতিহাস (১ম–৩য় খণ্ড)",author:"লেখক: মাওলানা আকবর শাহ খান নজিবাবাদী",description:"ইসলামের ইতিহাস নিয়ে তিন খণ্ডের একটি বিস্তৃত বাংলা গ্রন্থ। ইসলামিক ফাউন্ডেশন প্রকাশিত সংস্করণটির মোট ১,৬৪৬ পৃষ্ঠা।",meta:"ভাষা: বাংলা　•　৩ খণ্ড　•　প্রকাশক: ইসলামিক ফাউন্ডেশন",details:"বইয়ের বিস্তারিত ও নমুনা পৃষ্ঠা ↗",publisher:"প্রকাশনা/সংস্করণের তথ্য ↗",note:"পূর্ণ PDF-এর পুনঃপ্রকাশের অনুমতি নিশ্চিত করা যায়নি, তাই এখানে অনুমতিহীন কপি রাখা হয়নি। প্রকাশক/বিক্রেতার পৃষ্ঠায় বইয়ের তথ্য ও নমুনা পৃষ্ঠা দেখুন।",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"ইসলামিক জ্ঞানের এক বিশ্ব"},
+ en:{home:"← Home",lang:"বাংলা",title:"Islamic Book Library",sub:"A curated collection of Islamic books and learning resources in Bangla and English.",bangla:"Bangla Books",banglaSub:"Islamic history and learning in Bangla",category:"Islamic History & Heritage",book:"History of Islam (Volumes 1–3)",author:"Author: Maulana Akbar Shah Khan Najeebabadi",description:"A three-volume Bangla work on Islamic history. The edition published by Islamic Foundation contains 1,646 pages in total.",meta:"Language: Bangla　•　3 volumes　•　Publisher: Islamic Foundation",details:"Book details & sample pages ↗",publisher:"Publication / edition information ↗",note:"Permission to republish the complete PDF could not be verified, so an unauthorized copy has not been hosted here. Visit the publisher or bookseller page for details and sample pages.",english:"English Books",englishSub:"Selected Islamic history and learning resources",coming:"Coming soon",emptyTitle:"English collection is being curated",empty:"We’ll add English books with reliable sources and clear reading permissions. The collection will appear here once verified.",footer:"A World of Islamic Knowledge"}
+};
+let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
+function applyLang(){
+ const t=translations[lang];document.documentElement.lang=lang;
+ document.getElementById("homeBtn").textContent=t.home;document.getElementById("langBtn").textContent=t.lang;
+ document.getElementById("pageTitle").textContent=t.title;document.getElementById("pageSub").textContent=t.sub;
+ document.getElementById("banglaHeading").textContent=t.bangla;document.querySelector(".section-heading p").textContent=t.banglaSub;
+ document.querySelector(".book-category").textContent=t.category;document.querySelector(".book-info h3").textContent=t.book;
+ document.querySelector(".book-author").textContent=t.author;document.querySelector(".book-description").textContent=t.description;
+ document.querySelector(".book-meta").textContent=t.meta;document.querySelector(".primary-book").textContent=t.details;
+ document.querySelector(".secondary-book").textContent=t.publisher;document.querySelector(".permission-note").textContent=t.note;
+ document.getElementById("englishHeading").textContent=t.english;document.querySelector(".english-library .section-heading p").textContent=t.englishSub;
+ document.querySelector(".count-pill:last-child").textContent=t.coming;document.querySelector(".empty-library h3").textContent=t.emptyTitle;
+ document.querySelector(".empty-library p").textContent=t.empty;document.getElementById("footerText").textContent=t.footer;
+ document.querySelectorAll(".section-nav [data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+}
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("tibyara-language",lang);applyLang();});
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");document.getElementById("themeBtn").textContent=d?"☀":"☾";localStorage.setItem("tibyara-theme",d?"dark":"light");});
+if(localStorage.getItem("tibyara-theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀";}
+applyLang();
+</script>
+<style>
+.library-section{margin:0 0 64px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.section-heading h2{font-size:clamp(23px,3vw,30px);margin:7px 0 5px}.section-heading p{font-size:13px;color:var(--muted)}.section-kicker{font-size:10px;letter-spacing:2.4px;font-weight:800;color:var(--gold)}.count-pill{border:1px solid var(--border);background:var(--soft);color:var(--primary);border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;white-space:nowrap}.book-card{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:21px;box-shadow:var(--shadow)}.book-cover{min-height:285px;border-radius:12px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f7f2df;background:radial-gradient(circle at 50% 30%,#42765a,#173d2e 68%,#10291f);border:5px double #c7ad70;box-shadow:0 12px 25px rgba(0,0,0,.16);position:relative;overflow:hidden}.book-cover:before,.book-cover:after{content:"";position:absolute;inset:9px;border:1px solid rgba(218,190,126,.55);border-radius:5px}.book-cover:after{inset:16px;border-style:dashed;opacity:.55}.cover-mark{font-family:serif;font-size:30px;color:#e0c98e;margin-bottom:19px}.cover-title{font-family:"Noto Sans Bengali",serif;font-size:25px;font-weight:800;line-height:1.65}.cover-author{font-family:"Noto Sans Bengali",sans-serif;font-size:11px;margin-top:19px;line-height:1.7}.cover-publisher{font-size:9px;letter-spacing:1.5px;margin-top:13px;color:#e0c98e}.book-info{align-self:center}.book-category{display:inline-block;background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:7px;font-size:10px;font-weight:800}.book-info h3{font-size:clamp(20px,3vw,27px);margin:13px 0 7px}.book-author{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:13px}.book-description{font-size:13px;color:var(--muted);line-height:1.9;max-width:690px}.book-meta{display:flex;flex-wrap:wrap;gap:8px 17px;margin:17px 0;color:var(--muted);font-size:11px}.book-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.book-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:10px;font-size:11px;font-weight:800;transition:.2s}.primary-book{background:var(--primary);color:#fff}.secondary-book{border:1px solid var(--border);background:var(--soft);color:var(--primary)}.book-button:hover{transform:translateY(-2px);filter:brightness(1.05)}.permission-note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:15px;max-width:700px}.empty-library{border:1px dashed var(--border);background:var(--surface);border-radius:18px;text-align:center;padding:38px 22px}.empty-icon{font-size:27px;color:var(--gold)}.empty-library h3{font-size:17px;margin:12px 0 7px}.empty-library p{max-width:560px;margin:auto;color:var(--muted);font-size:12px;line-height:1.8}@media(max-width:650px){.book-card{grid-template-columns:1fr;padding:17px;gap:20px}.book-cover{width:min(210px,100%);min-height:270px;margin:auto}.section-heading{align-items:flex-start}.book-actions{flex-direction:column}.book-button{width:100%}.library-section{margin-bottom:48px}}
+</style>
+</body></html>
