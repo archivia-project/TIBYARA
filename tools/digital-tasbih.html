@@ -67,7 +67,7 @@ initPlan();initSad();
 <section class="panel" id="p-hifz"><div class="head"><div><h2>Hifz Progress Tracker</h2><p>Record memorised portions and plan your revision.</p></div><button class="close" data-close>✕</button></div><div class="cols"><div class="box"><div class="field"><label>Surah name</label><input id="hifzSurah" maxlength="60" placeholder="e.g. Al-Mulk"></div><div class="field"><label>Ayah range / portion</label><input id="hifzRange" maxlength="50" placeholder="e.g. 1–10"></div><div class="field"><label>Revision status</label><select id="hifzStatus"><option>New memorisation</option><option>Needs revision</option><option>Revised confidently</option></select></div><button class="btn" id="addHifz">Save progress</button></div><div class="box"><p class="muted">SAVED PORTIONS</p><div class="big" id="hifzCount">0</div><p class="muted">Your records stay in this browser.</p></div></div><div class="list" id="hifzList"></div></section><section class="panel" id="p-journal"><div class="head"><div><h2>Ibadah Journal</h2><p>A quiet space for personal reflections and daily notes.</p></div><button class="close" data-close>✕</button></div><div class="box"><div class="field"><label>Date</label><input type="date" id="journalDate"></div><div class="field"><label>Your reflection</label><textarea id="journalText" rows="4" maxlength="1200" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)"></textarea></div><button class="btn" id="saveJournal">Save journal entry</button></div><div class="list" id="journalList" style="margin-top:14px"></div><p class="muted">Private local notes — not uploaded to an account.</p></section><section class="panel" id="p-sadaqah"><div class="head"><div><h2>Sadaqah Tracker</h2><p>Keep a private record of your sadaqah and monthly goal.</p></div><button class="close" data-close>✕</button></div><div class="cols"><div class="box"><div class="field"><label>Monthly goal (৳)</label><input id="sadGoal" type="number" min="0" value="1000"></div><div class="field"><label>Amount (৳)</label><input id="sadAmount" type="number" min="1"></div><div class="field"><label>Date</label><input id="sadDate" type="date"></div><div class="field"><label>Note (optional)</label><input id="sadNote" maxlength="100"></div><button class="btn" id="addSad">Save record</button></div><div class="box"><p class="muted">RECORDED THIS MONTH</p><div class="big" id="sadSum">৳0</div><div class="progress"><span id="sadBar"></span></div><p class="muted" id="sadProgress"></p></div></div><div class="list" id="sadList"></div><p class="muted">Personal ledger only. No payments are processed by this tool.</p></section>
 </div></main><footer><strong>TIBYARA</strong><span id="footer">ইসলামিক জ্ঞানের এক বিশ্ব</span><p style="margin-top:6px">Verify religious dates and rulings with trusted local sources.</p></footer>
 <script type="module">
-import {auth} from "./firebase-config.js";
+import {auth} from "../firebase-config.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem("tibyara-tools-"+k))??d}catch{return d}},save=(k,v)=>localStorage.setItem("tibyara-tools-"+k,JSON.stringify(v));
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
@@ -86,7 +86,42 @@ document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>openTool(b.dat
 function position(){return new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>res(p.coords),rej,{enableHighAccuracy:true,timeout:15000,maximumAge:300000}):rej(Error("no geolocation")));}
 $("loadPrayer").onclick=async()=>{const s=$("prayerStatus");s.textContent=labels[lang].locating;try{const c=await position(),url="https://api.aladhan.com/v1/timings/"+Math.floor(Date.now()/1000)+"?latitude="+c.latitude+"&longitude="+c.longitude+"&method=3",r=await fetch(url),j=await r.json();if(j.code!==200)throw Error("api");const t=j.data.timings,keys=["Fajr","Dhuhr","Asr","Maghrib","Isha"],bn=["ফজর","যোহর","আসর","মাগরিব","ইশা"];$("prayerTimes").innerHTML=keys.map((k,i)=>'<div class="prayer"><small>'+(lang==="bn"?bn[i]:k)+'</small><strong>'+t[k]+'</strong></div>').join("");$("locationLabel").textContent="  "+c.latitude.toFixed(2)+", "+c.longitude.toFixed(2);let now=new Date(),mins=now.getHours()*60+now.getMinutes(),next=null;keys.some(k=>{let a=t[k].split(":").map(Number),m=a[0]*60+a[1];if(m>mins){next={k,m:m-mins};return true;}return false;});$("nextPrayer").textContent=next?(lang==="bn"?"পরবর্তী নামাজ: "+bn[keys.indexOf(next.k)]+" • প্রায় "+next.m+" মিনিট পরে":"Next: "+next.k+" • in about "+next.m+" minutes"):(lang==="bn"?"আজকের পাঁচ ওয়াক্তের সময় শেষ।":"Today's listed prayers have passed.");s.textContent="স্থানীয় সময়সূচি লোড হয়েছে।";}catch(e){s.textContent=e.code===1?labels[lang].locationFail:labels[lang].apiFail;s.classList.add("error");}};
 function bearing(a,b,c,d){let r=Math.PI/180,x=Math.sin((d-b)*r)*Math.cos(c*r),y=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return(Math.atan2(x,y)/r+360)%360;}
-$("loadQibla").onclick=async()=>{try{let c=await position(),d=bearing(c.latitude,c.longitude,21.4225,39.8262),dirs=["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"];$("bearing").textContent=Math.round(d)+"°";$("needle").style.transform="rotate("+d+"deg)";$("qiblaText").textContent="উত্তর থেকে ঘড়ির কাঁটার দিকে "+Math.round(d)+"° ("+dirs[Math.round(d/45)%8]+")";$("qiblaStatus").textContent="আপনার অবস্থান থেকে কিবলার bearing হিসাব করা হয়েছে।";}catch(e){$("qiblaStatus").textContent=labels[lang].locationFail;$("qiblaStatus").classList.add("error");}};
+let qiblaBearing=null,deviceHeading=0,compassActive=false;
+function updateQiblaNeedle(){if(qiblaBearing!==null)$("needle").style.transform="rotate("+(qiblaBearing-deviceHeading)+"deg)";}
+function handleDeviceHeading(e){
+ let heading=null;
+ if(typeof e.webkitCompassHeading==="number") heading=e.webkitCompassHeading;
+ else if(typeof e.alpha==="number"&&(e.absolute||e.type==="deviceorientationabsolute")) heading=(360-e.alpha)%360;
+ if(heading!==null){deviceHeading=heading;compassActive=true;updateQiblaNeedle();$("qiblaStatus").textContent="লাইভ কম্পাস চালু আছে। ফোন ঘোরালে কিবলার দিকও ঘুরবে।";}
+}
+async function startDeviceCompass(){
+ try{
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission!=="granted")throw Error("permission");
+  }
+  window.addEventListener("deviceorientationabsolute",handleDeviceHeading);
+  window.addEventListener("deviceorientation",handleDeviceHeading);
+  return true;
+ }catch(e){return false;}
+}
+$("loadQibla").onclick=async()=>{
+ const button=$("loadQibla"),status=$("qiblaStatus");
+ button.disabled=true;button.textContent="অবস্থান নির্ণয় হচ্ছে…";status.classList.remove("error");
+ try{
+  const c=await position();
+  qiblaBearing=bearing(c.latitude,c.longitude,21.4225,39.8262);
+  const dirs=["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"];
+  $("bearing").textContent=Math.round(qiblaBearing)+"°";
+  updateQiblaNeedle();
+  $("qiblaText").textContent="উত্তর থেকে ঘড়ির কাঁটার দিকে "+Math.round(qiblaBearing)+"° ("+dirs[Math.round(qiblaBearing/45)%8]+")";
+  const active=await startDeviceCompass();
+  status.textContent=active?"কিবলার দিক হিসাব হয়েছে। ফোনের কম্পাস সেন্সর চালু হলে সূচক ফোনের সঙ্গে ঘুরবে।":"কিবলার দিক হিসাব হয়েছে। এই ডিভাইসে লাইভ কম্পাস সেন্সর পাওয়া যায়নি; দেখানো ডিগ্রি উত্তর দিক থেকে।";
+ }catch(e){
+  status.textContent=e.code===1?"অবস্থান ব্যবহারের অনুমতি দিন, তারপর আবার চেষ্টা করুন।":"অবস্থান পাওয়া যায়নি। HTTPS ও Location permission চালু আছে কি না দেখুন।";
+  status.classList.add("error");
+ }finally{button.disabled=false;button.textContent="কিবলার দিক নির্ণয় করুন";}
+};
 let tasbih=load("tasbih",{count:0,target:33,dhikr:"سُبْحَانَ اللّٰهِ"});function drawTasbih(){$("count").textContent=tasbih.count;$("target").value=tasbih.target;$("dhikrChoice").value=tasbih.dhikr;$("bar").style.width=Math.min(100,tasbih.count/Math.max(1,tasbih.target)*100)+"%";$("progressText").textContent=tasbih.count+" / "+tasbih.target;}function saveTasbih(){save("tasbih",tasbih);drawTasbih();}$("tap").onclick=()=>{tasbih.count++;saveTasbih();};$("undo").onclick=()=>{tasbih.count=Math.max(0,tasbih.count-1);saveTasbih();};$("reset").onclick=()=>{if(confirm("কাউন্টার রিসেট করবেন?")){tasbih.count=0;saveTasbih();}};$("target").onchange=e=>{tasbih.target=Math.max(1,Number(e.target.value)||33);saveTasbih();};$("dhikrChoice").onchange=e=>{tasbih.dhikr=e.target.value;saveTasbih();};drawTasbih();
 function hijri(d){return new Intl.DateTimeFormat(lang==="bn"?"bn-BD-u-ca-islamic-umalqura":"en-US-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d);}function calendar(){let d=new Date();$("gregDate").textContent=new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{dateStyle:"full"}).format(d);$("hijriDate").textContent=hijri(d);}calendar();$("convertDate").value=new Date().toISOString().slice(0,10);$("convert").onclick=()=>{$("converted").textContent=hijri(new Date($("convertDate").value+"T12:00:00"));};
 $("calcZakat").onclick=()=>{let n=id=>Math.max(0,Number($(id).value)||0),net=Math.max(0,n("cash")+n("assets")+n("receivable")-n("debt")),nisab=n("nisab");$("net").textContent="৳"+Math.round(net).toLocaleString("en-IN");$("due").textContent="৳"+Math.round(net*.025).toLocaleString("en-IN");$("zakatStatus").textContent=nisab<=0?"যাচাইকৃত নিসাব সীমা লিখুন।":net>=nisab?"দেওয়া নিসাব অনুযায়ী সম্পদ সীমার সমান বা বেশি; হাওল ও অন্যান্য শর্ত যাচাই করুন।":"দেওয়া নিসাব অনুযায়ী সম্পদ সীমার নিচে। আলেমের কাছে যাচাই করুন।";};
