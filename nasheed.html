@@ -112,13 +112,13 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .artist-credit{display:inline-flex;align-items:center;gap:7px;margin:0 0 11px;padding:6px 10px;border:1px solid rgba(196,166,107,.48);border-radius:999px;background:linear-gradient(120deg,rgba(196,166,107,.13),rgba(110,146,117,.08));color:var(--primary);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.artist-credit::before{content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(196,166,107,.13)}
 .card-description{font-size:12px;color:var(--muted);margin:0 0 17px}
 .nasheed-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
-.play-nasheed,.audio-nasheed{border:1px solid #91a88e;background:#426c50;color:#fff;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s}
+.play-nasheed,.audio-nasheed{border:1px solid #b8cbb8;background:linear-gradient(135deg,#edf5ec,#dcebdc);color:#315b40;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s,box-shadow .2s}
 .audio-nasheed{background:transparent;color:var(--primary);border-color:var(--gold)}
 .play-nasheed:hover,.audio-nasheed:hover{transform:translateY(-2px);opacity:.92}
-.video-nasheed{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 21px;border:1px solid rgba(211,183,125,.78);border-radius:12px;background:linear-gradient(135deg,#285b40 0%,#17432f 58%,#102f22 100%);color:#fff;font-size:12px;font-weight:800;letter-spacing:.25px;box-shadow:0 7px 18px rgba(25,75,48,.2),inset 0 1px rgba(255,255,255,.16);transition:transform .22s,box-shadow .22s,border-color .22s,filter .22s}
-.video-nasheed:before{content:"";width:7px;height:7px;border-radius:50%;background:#e2c98f;box-shadow:0 0 0 4px rgba(226,201,143,.14)}
-.video-nasheed:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.09);border-radius:9px;pointer-events:none}
-.video-nasheed:hover{transform:translateY(-3px);border-color:#e2c98f;box-shadow:0 12px 25px rgba(25,75,48,.28),0 0 0 3px rgba(196,166,107,.1),inset 0 1px rgba(255,255,255,.2);filter:brightness(1.08)}
+.video-nasheed{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 21px;border:1px solid #b7cdb7;border-radius:12px;background:linear-gradient(135deg,#f0f7ed 0%,#e2efdf 58%,#d7e8d5 100%);color:#315b40;font-size:12px;font-weight:800;letter-spacing:.25px;box-shadow:0 6px 16px rgba(65,105,73,.11),inset 0 1px rgba(255,255,255,.8);transition:transform .22s,box-shadow .22s,border-color .22s,filter .22s}
+.video-nasheed:before{content:"";width:7px;height:7px;border-radius:50%;background:#86a987;box-shadow:0 0 0 4px rgba(134,169,135,.16)}
+.video-nasheed:after{content:"";position:absolute;inset:3px;border:1px solid rgba(76,119,82,.12);border-radius:9px;pointer-events:none}
+.video-nasheed:hover{transform:translateY(-3px);border-color:#91b394;box-shadow:0 10px 22px rgba(65,105,73,.16),0 0 0 3px rgba(145,179,148,.12),inset 0 1px rgba(255,255,255,.9);filter:brightness(1.015)}
 .video-nasheed:active{transform:translateY(-1px)}
 .video-nasheed:focus-visible{outline:3px solid rgba(196,166,107,.48);outline-offset:3px}
 .audio-nasheed{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 21px;border:1px solid rgba(211,183,125,.78);border-radius:12px;background:linear-gradient(135deg,#b99b60 0%,#d7bd85 55%,#b99b60 100%);color:#173222;font-size:12px;font-weight:900;letter-spacing:.2px;box-shadow:0 7px 18px rgba(145,116,57,.18),inset 0 1px rgba(255,255,255,.5);transition:transform .22s,box-shadow .22s,border-color .22s,filter .22s}
@@ -129,7 +129,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:v
 .audio-nasheed:focus-visible{outline:3px solid rgba(196,166,107,.48);outline-offset:3px}
 body.dark .audio-nasheed{background:linear-gradient(135deg,#d5bc87,#ead8ad 55%,#c6a96c);color:#183323}
 
-body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#193728);box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.15)}
+body.dark .video-nasheed{background:linear-gradient(135deg,#d8e8d5,#bcd4bd 58%,#a9c8ad);border-color:#8eae92;color:#203f2c;box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.7)}
 
 .audio-coming-soon{margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.7}
 .premium-nasheed-card .video-frame{grid-column:1/-1}
