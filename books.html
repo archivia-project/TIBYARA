@@ -86,7 +86,7 @@ function applyLang(){
  document.querySelector(".book-meta").textContent=t.meta;document.querySelector(".primary-book").textContent=t.details;
  document.querySelector(".secondary-book").textContent=t.publisher;document.querySelector(".permission-note").textContent=t.note;
  document.getElementById("englishHeading").textContent=t.english;document.querySelector(".english-library .section-heading p").textContent=t.englishSub;
- document.querySelector(".count-pill:last-child").textContent=t.coming;document.querySelector(".empty-library h3").textContent=t.emptyTitle;
+ document.querySelector(".english-library .count-pill").textContent=t.coming;document.querySelector(".empty-library h3").textContent=t.emptyTitle;
  document.querySelector(".empty-library p").textContent=t.empty;document.getElementById("footerText").textContent=t.footer;
  document.querySelectorAll(".section-nav [data-en]").forEach(el=>el.textContent=el.dataset[lang]);
 }
