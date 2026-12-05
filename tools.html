@@ -20,7 +20,7 @@ document.querySelectorAll("[data-tool]").forEach(function(b){b.addEventListener(
 const id=new URLSearchParams(location.search).get("tool");
 if(id&&map[id]&&document.getElementById("p-"+id)){
 document.body.classList.add("single-tool");
-const t=map[id];document.body.style.setProperty("--st-accent",t[1]);document.body.style.setProperty("--st-gold",t[2]);document.body.style.setProperty("--st-soft",t[3]);document.body.style.setProperty("--st-bg",t[3]);document.body.style.setProperty("--st-line",t[2]+"44");
+const t=map[id];document.body.style.setProperty("--st-accent",t[1]);document.body.style.setProperty("--st-gold",t[2]);document.body.style.setProperty("--st-soft",t[3]);document.body.style.setProperty("--st-bg",t[3]);document.body.style.setProperty("--st-line",t[2]+"44");function syncToolTheme(){const dark=document.body.classList.contains("dark");document.body.style.setProperty("--st-bg",dark?"#101a16":t[3]);document.body.style.setProperty("--st-soft",dark?"#22362b":t[3]);document.body.style.setProperty("--st-surface",dark?"#192720":"#ffffff");document.body.style.setProperty("--st-text",dark?"#eef5ef":"#193b30");document.body.style.setProperty("--st-line",dark?"#304137":t[2]+"44")}syncToolTheme();const themeButton=document.getElementById("theme");if(themeButton)themeButton.addEventListener("click",syncToolTheme);
 const home=document.getElementById("home");if(home){home.href="./tools.html";home.textContent="← All Tools";}
 document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active")});
 document.getElementById("p-"+id).classList.add("active");
