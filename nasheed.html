@@ -200,7 +200,83 @@ body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#
  .audio-skip{width:30px;height:32px}
  .player-footnote{margin-top:8px}
 }
-\n</style>
+\n
+/* TIBYARA LIGHT BOTANICAL PLAYER THEME */
+.audio-player-overlay{
+ background:rgba(226,235,222,.82)!important;
+ backdrop-filter:blur(18px)!important;
+}
+.audio-player-shell{
+ color:#34483b!important;
+ border:1px solid #d7c69a!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(188,211,177,.62),transparent 52%),linear-gradient(150deg,#fbfcf6 0%,#edf3e9 58%,#e3ecdf 100%)!important;
+ box-shadow:0 28px 90px rgba(48,72,54,.22),inset 0 1px rgba(255,255,255,.9)!important;
+}
+.audio-player-close{
+ color:#526b57!important;
+ border-color:#d8e2d4!important;
+ background:rgba(255,255,255,.72)!important;
+}
+.player-topline{color:#526b57!important}
+.player-topline span,.player-kicker{color:#a4874f!important}
+.player-cover{
+ border-color:#d8c89e!important;
+ background:radial-gradient(circle,rgba(255,255,255,.9),transparent 60%),linear-gradient(145deg,#dce9d6,#f7f7ed)!important;
+ box-shadow:inset 0 0 0 9px rgba(255,255,255,.45),0 18px 42px rgba(65,91,65,.13)!important;
+}
+.player-cover-ring{color:#789579!important;border-color:#b9c9ad!important}
+.player-cover>span{color:#758b74!important}
+.player-track-info h2{color:#34483b!important}
+.player-track-info p,.audio-time-row,.audio-volume-row{color:#718274!important}
+.player-wave i{background:linear-gradient(#b79a61,#8cae8b)!important}
+.audio-progress,.audio-volume-row input{
+ background:linear-gradient(90deg,#b69b65 0%,#b69b65 0%,#d8e2d4 0%)!important;
+}
+.audio-progress::-webkit-slider-thumb,.audio-volume-row input::-webkit-slider-thumb{
+ background:#b99d68!important;border:2px solid #f5f7ef!important;
+ box-shadow:0 0 0 2px rgba(185,157,104,.2)!important;
+}
+.audio-progress::-moz-range-thumb,.audio-volume-row input::-moz-range-thumb{
+ background:#b99d68!important;border-color:#f5f7ef!important;
+}
+.audio-play-toggle{
+ color:#fff!important;
+ background:linear-gradient(145deg,#9fba9b,#6f9477)!important;
+ box-shadow:0 8px 24px rgba(111,148,119,.25),inset 0 1px rgba(255,255,255,.5)!important;
+}
+.audio-track-step{
+ color:#607b64!important;background:rgba(255,255,255,.76)!important;
+ border:1px solid #d6e1d2!important;
+}
+.audio-skip,.audio-skip small{color:#9a8050!important}
+.player-footnote{color:#829283!important}
+.video-player-overlay{
+ background:rgba(225,234,222,.88)!important;
+ backdrop-filter:blur(18px)!important;
+}
+.video-player-shell{
+ color:#34483b!important;
+ border:1px solid #d7c69a!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(190,211,179,.58),transparent 52%),linear-gradient(150deg,#fbfcf6 0%,#edf3e9 62%,#e4ecdf 100%)!important;
+ box-shadow:0 30px 100px rgba(48,72,54,.23),inset 0 1px rgba(255,255,255,.9)!important;
+}
+.video-brandbar{border-bottom-color:#d9e2d5!important}
+.video-brandbar .player-brand{color:#405b45!important}
+.video-brandbar .player-brand span{color:#aa8d58!important}
+.video-brandbar .player-brand-leaf{color:#789879!important;filter:none!important}
+.video-player-heading h2{color:#34483b!important}
+.video-player-heading p{color:#718274!important}
+.video-player-heading .player-kicker{color:#9c8050!important}
+.video-stage{
+ border-color:#d7c69a!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(217,231,211,.72))!important;
+ box-shadow:0 15px 42px rgba(65,91,65,.12)!important;
+}
+.premium-video{background:#e3e9df!important;border-color:#d2ddce!important}
+.video-player-footer{color:#829283!important}
+.video-player-footer span:first-child{color:#9c8050!important}
+
+</style>
 </head>
 <body>
 <header><div class="container nav">
@@ -309,18 +385,18 @@ const labels={
 const nasheeds = {
  bn: [
   {id:"bristi",title:"বৃষ্টি ঝরে আঁধার প্রান্তরে",artist:"Mir Mumin",video:"N_P3VbNvZ3Y",videoFile:"./assets/video/bristi-jhore-adhar-prantore-full-version-mir-mumin-brsstti-jhre-aandhaar-praantre-miir-mumin-ytmp4.savetube.vip.mp4",audio:"./assets/audio/Bristi jhore adhar prantore  Full Version  Mir Mumin  বৃষ্টি ঝরে আঁধার প্রান্তরে  মীর মুমিন.mp3",search:"brishti jhore adhare prantore"},
-  {id:"fulbagicha",title:"থাকবো পড়ে ফুল বাগিচায়",artist:"Mir Mumin",video:"l_wAFpf9_Ls",videoFile:"./assets/video/naashidh-thaakbeaa-pdde-phul-baagicaay-mir-mumin-new-vocal-nasheed-1080-ytshorts.savetube.me.mp4",search:"thakbo pore phul bagichay"},
-  {id:"raat",title:"কত রাত উবে গেছে জীবনের হায়",artist:"Hujaifa",video:"7BkpQeGzND0",videoFile:"./assets/video/Koto%20rat%20ube%20gece.mp4",search:"koto rat ube geche jiboner hay"},
-  {id:"sukh",title:"যেখানে সুখের নেইকো শেষ",artist:"Mir Mumin",video:"UVhycZ7DNno",videoFile:"./assets/video/nasheed-yekhaane-sukher-neikeaa-shess-kntth-miir-mumin-720-ytshorts.savetube.me.mp4",search:"jekhane sukher neiko shesh"},
-  {id:"umar",title:"আমরা সবাই কেন উমার হইনা?",artist:"Rifat Ahmed",video:"4Js426_d4lU",videoFile:"./assets/video/naashidh-aamraa-sbaai-ken-umaar-hinaa-riphaat-aahmed-lost-pearl-2160-ytshorts.savetube.me.mp4",search:"amra shobai keno umar hoina"},
+  {id:"fulbagicha",title:"থাকবো পড়ে ফুল বাগিচায়",artist:"Mir Mumin",audio:"./assets/audio/নাশিদঃ থাকবো পড়ে ফুল বাগিচায় _ Mir Mumin _ New Vocal Nasheed [l_wAFpf9_Ls].mp3",video:"l_wAFpf9_Ls",videoFile:"./assets/video/naashidh-thaakbeaa-pdde-phul-baagicaay-mir-mumin-new-vocal-nasheed-1080-ytshorts.savetube.me.mp4",search:"thakbo pore phul bagichay"},
+  {id:"raat",title:"কত রাত উবে গেছে জীবনের হায়",artist:"Hujaifa",audio:"./assets/audio/কত রাত উবে গেছে জীবনের হায়[[হুজাইফা]] [7BkpQeGzND0].mp3",video:"7BkpQeGzND0",videoFile:"./assets/video/Koto%20rat%20ube%20gece.mp4",search:"koto rat ube geche jiboner hay"},
+  {id:"sukh",title:"যেখানে সুখের নেইকো শেষ",artist:"Mir Mumin",audio:"./assets/audio/Nasheed_যেখানে সুখের নেইকো শেষ _কন্ঠ_মীর মুমিন_ [UVhycZ7DNno].mp3",video:"UVhycZ7DNno",videoFile:"./assets/video/nasheed-yekhaane-sukher-neikeaa-shess-kntth-miir-mumin-720-ytshorts.savetube.me.mp4",search:"jekhane sukher neiko shesh"},
+  {id:"umar",title:"আমরা সবাই কেন উমার হইনা?",artist:"Rifat Ahmed",audio:"./assets/audio/নাশিদঃ আমরা সবাই কেন উমার হইনা_ ┇রিফাত আহমেদ┇Lost Pearl [4Js426_d4lU].mp3",video:"4Js426_d4lU",videoFile:"./assets/video/naashidh-aamraa-sbaai-ken-umaar-hinaa-riphaat-aahmed-lost-pearl-2160-ytshorts.savetube.me.mp4",search:"amra shobai keno umar hoina"},
   
  ],
  ar: [
-  {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",video:"sG_qlhDSrWQ",videoFile:"./assets/video/haza-salam-no-music-vocal-only-ytmp4.savetube.vip.mp4",search:"haza salam"},
-  {id:"love-life",title:"حب وحياة",latin:"Love and Life",artist:"Baraa Masoud",artistAr:"براء مسعود",video:"JDQ0p64xrlQ",videoFile:"./assets/video/love-and-life-nasheed-only-vocals-without-music-by-baraa-masoud-468-ytshorts.savetube.me.mp4",search:"love and life hubb wa hayat"},
-  {id:"adheeman",title:"يا عظيما",latin:"Nasheed Ya Adheeman",artist:"Ahmed Bukhatir",artistAr:"أحمد بوخاطر",video:"71hi9H6fZuc",videoFile:"./assets/video/nasheed-ya-adheeman-ahmed-bukhatir-nshyd-y-zym-hmd-bwkhtr-arabic-music-video-ytmp4.savetube.vip.mp4",search:"ya adheeman"},
+  {id:"salam",title:"هذا سلام",latin:"Haza Salam",artist:"Maryam Shihab",artistAr:"مريم شهاب",audio:"./assets/audio/Haza Salam - No Music [Vocal Only].mp3",video:"sG_qlhDSrWQ",videoFile:"./assets/video/haza-salam-no-music-vocal-only-ytmp4.savetube.vip.mp4",search:"haza salam"},
+  {id:"love-life",title:"حب وحياة",latin:"Love and Life",artist:"Baraa Masoud",artistAr:"براء مسعود",audio:"./assets/audio/Love and Life - Nasheed  Only Vocals (without Music)  By Baraa Masoud.mp3",video:"JDQ0p64xrlQ",videoFile:"./assets/video/love-and-life-nasheed-only-vocals-without-music-by-baraa-masoud-468-ytshorts.savetube.me.mp4",search:"love and life hubb wa hayat"},
+  {id:"adheeman",title:"يا عظيما",latin:"Nasheed Ya Adheeman",artist:"Ahmed Bukhatir",artistAr:"أحمد بوخاطر",audio:"./assets/audio/Nasheed Ya Adheeman - Ahmed Bukhatir نشيد يا عظيما - أحمد بوخاطر - Arabic Music Video [71hi9H6fZuc].mp3",video:"71hi9H6fZuc",videoFile:"./assets/video/nasheed-ya-adheeman-ahmed-bukhatir-nshyd-y-zym-hmd-bwkhtr-arabic-music-video-ytmp4.savetube.vip.mp4",search:"ya adheeman"},
   {id:"faslon",title:"فاصلوں کو تکلف ہے ہم سے اگر",latin:"Faslon Ko Takalluf Hai Humse Agar",artist:"Syed Iqbal Azeem",artistAr:"سید اقبال عظیم",video:"GZkbK1NXuas",videoFile:"./assets/video/faslon-ko-takalluf-hai-hamse-agar-slowed-reverb-with-lyrics-zaid-writex-1080-ytshorts.savetube.me.mp4",audio:"./assets/audio/Hum Madine mai tanha nikal jaye ge  Faslon ko Takalluf Hai humse Agar Lyrics  old Memories lyrics.mp3",search:"faslon takalluf syed iqbal azeem urdu"},
-  {id:"taweel",title:"نشيد طويل الشوق",latin:"Nasheed Taweel Alshawq",artist:"Ahmed Bukhatir",artistAr:"أحمد بوخاطر",video:"o2W8_mvLuxU",videoFile:"./assets/video/nasheed-taweel-alshawq-ahmed-bukhatir-hmd-bwkhtr-nshyd-twyl-lshwq-720-ytshorts.savetube.me.mp4",search:"taweel alshawq"}
+  {id:"taweel",title:"نشيد طويل الشوق",latin:"Nasheed Taweel Alshawq",artist:"Ahmed Bukhatir",artistAr:"أحمد بوخاطر",audio:"./assets/audio/Nasheed Taweel Alshawq - Ahmed Bukhatir - أحمد بوخاطر - نشيد طويل الشوق [o2W8_mvLuxU].mp3",video:"o2W8_mvLuxU",videoFile:"./assets/video/nasheed-taweel-alshawq-ahmed-bukhatir-hmd-bwkhtr-nshyd-twyl-lshwq-720-ytshorts.savetube.me.mp4",search:"taweel alshawq"}
  ]
 };;
 let lang=localStorage.getItem("tibyara-language")==="en"?"en":"bn";
