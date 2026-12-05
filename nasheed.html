@@ -281,6 +281,29 @@ body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#
 .video-player-footer{color:#829283!important}
 .video-player-footer span:first-child{color:#9c8050!important}
 
+
+/* DISTINCT LIGHT TONE CATEGORY + FORMAT BUTTONS */
+.tibyara-leaf-mark{width:34px;height:34px;display:block;overflow:visible}
+.category-card{border-radius:22px;min-height:154px;padding:24px 26px;box-shadow:0 9px 25px rgba(40,72,52,.055)}
+.category-card:focus-visible{outline:3px solid rgba(91,135,105,.32);outline-offset:3px}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(40,72,52,.10)}
+.category-mark{width:68px;height:68px;flex:0 0 68px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:inherit;font-size:inherit;box-shadow:none}
+.category-mark small{font-size:8px;font-weight:900;letter-spacing:1.2px;margin-top:-1px}
+.category-mark-bangla{background:linear-gradient(145deg,#e5f0e6,#d5e6d8);color:#47785a;border:1px solid #c8ddcb}
+.category-mark-arabic{background:linear-gradient(145deg,#e7eef7,#d8e5f2);color:#557b9e;border:1px solid #cbdbea}
+.category-mark-audio{background:linear-gradient(145deg,#eee9f8,#e1daf1);color:#78659b;border:1px solid #d9d0ec}
+.category-mark-video{background:linear-gradient(145deg,#faeee5,#f4dfd0);color:#b57955;border:1px solid #edd4c1}
+.category-mark-audio small,.category-mark-video small{font-size:13px;margin-top:-3px}
+.category-mark-audio .tibyara-leaf-mark,.category-mark-video .tibyara-leaf-mark{width:29px;height:29px}
+.category-copy strong{font-size:18px}
+.category-copy small{font-size:12px}
+.category-arrow{color:#9b9b75}
+body.dark .category-mark-bangla{background:linear-gradient(145deg,#294334,#20382b);color:#b6d5b9;border-color:#3b5945}
+body.dark .category-mark-arabic{background:linear-gradient(145deg,#293c50,#203348);color:#b7d0e6;border-color:#3c5268}
+body.dark .category-mark-audio{background:linear-gradient(145deg,#3a3150,#2c2640);color:#d3c4f0;border-color:#514568}
+body.dark .category-mark-video{background:linear-gradient(145deg,#503a30,#3d2d26);color:#f0c5a7;border-color:#694b3b}
+body.dark .category-card{background:linear-gradient(145deg,#1b2b22,#1d2b25)}
+@media(max-width:650px){.category-card{min-height:125px;padding:18px}.category-mark{width:59px;height:59px;flex-basis:59px}.category-mark .tibyara-leaf-mark{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -309,12 +332,12 @@ body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#
 
 <section class="category-grid" id="categoryGrid" aria-label="Nasheed categories">
 <button class="category-card" type="button" onclick="openCategory('bn')">
-  <span class="category-mark">ب</span>
+  <span class="category-mark category-mark-bangla"><svg class="tibyara-leaf-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>বাংলা</small></span>
   <span class="category-copy"><strong data-bn="বাংলা নাশিদ" data-en="Bangla Nasheeds">বাংলা নাশিদ</strong><small data-bn="বাংলা ভাষার নাশিদের সংগ্রহ" data-en="A collection of Bangla-language Nasheeds">বাংলা ভাষার নাশিদের সংগ্রহ</small></span>
   <span class="category-arrow">↗</span>
 </button>
 <button class="category-card" type="button" onclick="openCategory('ar')">
-  <span class="category-mark arabic-mark" lang="ar">نشيد</span>
+  <span class="category-mark category-mark-arabic"><svg class="tibyara-leaf-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>عربي</small></span>
   <span class="category-copy"><strong data-bn="আরবি নাশিদ" data-en="Arabic Nasheeds">আরবি নাশিদ</strong><small data-bn="আরবি ভাষার নাশিদের সংগ্রহ" data-en="A collection of Arabic-language Nasheeds">আরবি ভাষার নাশিদের সংগ্রহ</small></span>
   <span class="category-arrow">↗</span>
 </button>
@@ -322,12 +345,12 @@ body.dark .video-nasheed{background:linear-gradient(135deg,#426e50,#244a36 58%,#
 
 <section class="category-grid" id="formatGrid" aria-label="Choose audio or video" hidden>
 <button class="category-card" type="button" onclick="openFormat('audio')">
-  <span class="category-mark">♫</span>
+  <span class="category-mark category-mark-audio"><svg class="tibyara-leaf-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>♫</small></span>
   <span class="category-copy"><strong data-bn="অডিও" data-en="Audio">অডিও</strong><small data-bn="শুধু অডিও নাশিদ শুনুন" data-en="Listen to audio Nasheeds">শুধু অডিও নাশিদ শুনুন</small></span>
   <span class="category-arrow">↗</span>
 </button>
 <button class="category-card" type="button" onclick="openFormat('video')">
-  <span class="category-mark">▶</span>
+  <span class="category-mark category-mark-video"><svg class="tibyara-leaf-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C19 24 20 14 21 5M20 24C10 23 6 17 5 10c9 0 14 5 15 14M21 18C29 17 34 11 35 5c-8 0-13 5-14 13M20 29C13 28 10 25 8 20c7 0 11 3 12 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>▶</small></span>
   <span class="category-copy"><strong data-bn="ভিডিও" data-en="Video">ভিডিও</strong><small data-bn="ভিডিও নাশিদ দেখুন ও শুনুন" data-en="Watch and listen to video Nasheeds">ভিডিও নাশিদ দেখুন ও শুনুন</small></span>
   <span class="category-arrow">↗</span>
 </button>
