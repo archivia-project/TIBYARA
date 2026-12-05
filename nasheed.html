@@ -452,7 +452,7 @@ function updateAudioUI(){
  document.getElementById("audioDuration").textContent=formatAudioTime(duration);
  progress.value=duration?Math.round(current/duration*1000):0;
  const pct=duration?current/duration*100:0;
- progress.style.background="linear-gradient(90deg,#d3b77d "+pct+"%,rgba(255,255,255,.2) "+pct+"%)";
+ progress.style.background="linear-gradient(90deg,#b69b65 "+pct+"%,#d9e3d5 "+pct+"%)";
  const play=document.getElementById("audioPlayToggle");
  play.textContent=audio.paused?"▶":"Ⅱ";
  play.setAttribute("aria-label",audio.paused?"Play":"Pause");
